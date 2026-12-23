@@ -68,7 +68,7 @@ export class BeneficiaryHistoryItemDto {
   @ApiPropertyOptional({ example: 'user-uuid-123', nullable: true })
   actorId: string | null;
 
-  @ApiPropertyOptional({ example: 'admin@lumenpulse.io', nullable: true })
+  @ApiPropertyOptional({ example: 'admin@vanguard.io', nullable: true })
   actorEmail: string | null;
 
   @ApiProperty({ example: '2026-07-26T05:00:00.000Z' })

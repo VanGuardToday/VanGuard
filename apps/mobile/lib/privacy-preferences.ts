@@ -1,7 +1,7 @@
 /**
  * Analytics and crash-reporting opt-out preferences.
  *
- * These live under the `lumenpulse.privacy.` namespace, which
+ * These live under the `vanguard.privacy.` namespace, which
  * {@link ./local-data} treats as protected: clearing local data must never
  * silently opt a user back in to reporting they had turned off.
  *
@@ -12,7 +12,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { errorReporter } from './error-reporting';
 
-export const PRIVACY_KEY_PREFIX = 'lumenpulse.privacy.';
+export const PRIVACY_KEY_PREFIX = 'vanguard.privacy.';
 
 const ANALYTICS_ENABLED_KEY = `${PRIVACY_KEY_PREFIX}analytics_enabled`;
 const CRASH_REPORTING_ENABLED_KEY = `${PRIVACY_KEY_PREFIX}crash_reporting_enabled`;

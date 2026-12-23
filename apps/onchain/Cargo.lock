@@ -943,7 +943,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "lumenpulse-community-curation"
+name = "vanguard-community-curation"
 version = "0.1.0"
 dependencies = [
  "event-golden",

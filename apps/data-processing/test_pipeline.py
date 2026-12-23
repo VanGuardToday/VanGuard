@@ -162,7 +162,7 @@ def run_full_pipeline():
 
 if __name__ == "__main__":
     print("\n" + "#" * 70)
-    print("# LumenPulse Data Processing - Component Test Suite")
+    print("# VanGuard Data Processing - Component Test Suite")
     print("#" * 70)
 
     # Ensure logs directory exists

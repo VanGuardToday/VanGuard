@@ -18,7 +18,7 @@ Active cargo workspace members (these are what `cargo build` / CI compile):
 | `reentrancy-guard` | Shared reentrancy protection helpers |
 | `upgradable-contract` | Contract upgrade pattern utilities |
 | `vesting-wallet` | Token vesting schedules |
-| `lumenpulse-curation` | Content/news curation and rewards |
+| `vanguard-curation` | Content/news curation and rewards |
 | `pricing_adapter` | Oracle price adapter |
 | `treasury` | Protocol treasury management |
 | `idempotency-guard` | Idempotency helper for contract operations |

@@ -8,7 +8,7 @@ onboarding guide for contributors working on the data-processing module.
 
 ## What is lineage and why does it matter?
 
-Every number that LumenPulse shows a user — a market health score, a
+Every number that VanGuard shows a user — a market health score, a
 sentiment badge, a cohort retention rate — is derived from raw data through
 a chain of transformations.  Without documentation of that chain:
 
@@ -65,7 +65,7 @@ The manifest is a YAML file with four top-level sections:
 
 ```yaml
 manifest_version: "1.2"
-project: lumenpulse
+project: vanguard
 module: data-processing
 
 ml_feature_sets:    # ML input features
@@ -303,7 +303,7 @@ an unsupported retention period.
     "source_system": ["src/analytics/market_analyzer.py"],
     "transformation": "market_health_score = (sentiment_score × 0.7) + (tanh(volume_change) × 0.3)",
     "owning_module": "data-processing",
-    "owner": "data-team@lumenpulse.io"
+    "owner": "data-team@vanguard.io"
   },
   "upstream": [
     { "id": "price_predictor_features", "kind": "ml_feature_set", "distance": 1, "...": "..." },
@@ -404,6 +404,6 @@ Exit code 0 = valid.  Exit code 1 = errors; details in stdout JSON.
 
 ## Who to contact
 
-All entries are owned by `data-team@lumenpulse.io`.  For feature-specific
+All entries are owned by `data-team@vanguard.io`.  For feature-specific
 questions, check the `owner` field in the manifest or look at the
 `source_file` for the Git blame trail.

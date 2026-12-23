@@ -10,7 +10,7 @@ import {
 } from '../lib/config';
 import { CacheManager } from '../lib/cache';
 
-const STORAGE_KEY = '@lumenpulse_environment';
+const STORAGE_KEY = '@vanguard_environment';
 
 interface EnvironmentContextType {
   environment: AppEnvironment;

@@ -96,10 +96,10 @@ def test_profile_stage_exports_prometheus_metrics():
     stage = "test.stage_metrics"
     stage_labels = {"stage": stage}
     success_labels = {"stage": stage, "status": "success"}
-    count_metric = "lumenpulse_pipeline_stage_runs_total"
-    wall_metric = "lumenpulse_pipeline_stage_wall_seconds_count"
-    cpu_metric = "lumenpulse_pipeline_stage_cpu_seconds_count"
-    memory_metric = "lumenpulse_pipeline_stage_peak_memory_bytes_count"
+    count_metric = "vanguard_pipeline_stage_runs_total"
+    wall_metric = "vanguard_pipeline_stage_wall_seconds_count"
+    cpu_metric = "vanguard_pipeline_stage_cpu_seconds_count"
+    memory_metric = "vanguard_pipeline_stage_peak_memory_bytes_count"
 
     def sample(metric, labels):
         return REGISTRY.get_sample_value(metric, labels) or 0.0

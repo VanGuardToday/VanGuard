@@ -1,7 +1,7 @@
 # Accessibility & Localization Implementation Summary
 
 ## Overview
-This implementation addresses two GitHub issues for the Lumenpulse Mobile app:
+This implementation addresses two GitHub issues for the Vanguard Mobile app:
 
 - **#533**: Accessibility Pass for Core Mobile Flows (150 points)
 - **#534**: Localization Framework and Initial i18n Setup (150 points)

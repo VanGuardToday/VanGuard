@@ -12,7 +12,7 @@ Usage:
     python scripts/backfill.py --days 30 --save-to-db  # Save to PostgreSQL
 
 GitHub Issue: #456
-Author: LumenPulse Team
+Author: VanGuard Team
 """
 
 import os

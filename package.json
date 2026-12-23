@@ -1,5 +1,5 @@
 {
-  "name": "lumenpulse",
+  "name": "vanguard",
   "private": true,
   "scripts": {
     "lint": "node scripts/lint.mjs",

@@ -104,7 +104,7 @@ describe('Tracing Infrastructure (#1588)', () => {
 
       const spans = tracer.getRecentSpans();
       expect(spans).toHaveLength(1);
-      expect(spans[0].attributes['lumenpulse.correlation_id']).toBe(corrId);
+      expect(spans[0].attributes['vanguard.correlation_id']).toBe(corrId);
     });
 
     it('captures exceptions and sets status to ERROR', async () => {

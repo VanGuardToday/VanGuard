@@ -37,7 +37,7 @@ async function bootstrap() {
 
   console.log(`
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│                       LUMENPULSE BACKEND API BOOT                            │
+│                       VANGUARD BACKEND API BOOT                            │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │  Active Network:    ${network.padEnd(54)}│
 │  Environment:       ${env.padEnd(54)}│

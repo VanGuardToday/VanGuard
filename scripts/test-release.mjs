@@ -47,7 +47,7 @@ test('changelog: grouped by app, ordered, links to PRs', () => {
   assert.ok(md.startsWith('## v1.0.0 - 2026-01-01'));
   assert.ok(md.indexOf('### Backend') < md.indexOf('### Webapp'));
   assert.ok(md.indexOf('first') < md.indexOf('second'));
-  assert.ok(md.includes('https://github.com/Pulsefy/Lumenpulse/pull/3'));
+  assert.ok(md.includes('https://github.com/Pulsefy/Vanguard/pull/3'));
   assert.ok(md.includes('compare/v0.9.0...v1.0.0'));
 });
 
@@ -72,10 +72,10 @@ test('release manifest: records commit, images, contract hashes and the SBOM', (
   const manifest = buildManifest({
     version: 'v1.2.0',
     sha: 'abc123',
-    repo: 'Pulsefy/Lumenpulse',
+    repo: 'Pulsefy/Vanguard',
     images: [
-      { app: 'backend', image: 'ghcr.io/pulsefy/lumenpulse-backend', tag: 'v1.2.0', digest: 'sha256:aa' },
-      { app: 'webapp', image: 'ghcr.io/pulsefy/lumenpulse-webapp', tag: 'v1.2.0', digest: 'sha256:bb' },
+      { app: 'backend', image: 'ghcr.io/pulsefy/vanguard-backend', tag: 'v1.2.0', digest: 'sha256:aa' },
+      { app: 'webapp', image: 'ghcr.io/pulsefy/vanguard-webapp', tag: 'v1.2.0', digest: 'sha256:bb' },
     ],
     wasm: { contracts: { 'treasury.wasm': { sha256: 'ff', bytes: 10 } } },
     sbom: 'sbom.cdx.json',
@@ -86,5 +86,5 @@ test('release manifest: records commit, images, contract hashes and the SBOM', (
   assert.equal(manifest.images.backend.digest, 'sha256:aa');
   assert.equal(manifest.contracts['treasury.wasm'].sha256, 'ff');
   assert.equal(manifest.sbom, 'sbom.cdx.json');
-  assert.equal(manifest.release, 'https://github.com/Pulsefy/Lumenpulse/releases/tag/v1.2.0');
+  assert.equal(manifest.release, 'https://github.com/Pulsefy/Vanguard/releases/tag/v1.2.0');
 });

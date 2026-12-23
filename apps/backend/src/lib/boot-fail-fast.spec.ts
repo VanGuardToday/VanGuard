@@ -28,7 +28,7 @@ describe('fail-fast boot behavior', () => {
     process['env']['DB_PORT'] = '5432';
     process['env']['DB_USERNAME'] = 'postgres';
     process['env']['DB_PASSWORD'] = 'postgres';
-    process['env']['DB_DATABASE'] = 'lumenpulse';
+    process['env']['DB_DATABASE'] = 'vanguard';
     process['env']['STELLAR_SERVER_SECRET'] =
       'SB6RIPM3GJQ7RP3Q6R5F3QIBYZHP4N27SGGCQ3R4LWA2ZKXZWQ3NU3G4';
     process['env']['JWT_SECRET'] = '';

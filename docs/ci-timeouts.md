@@ -7,7 +7,7 @@ of guessed.
 
 | | |
 |---|---|
-| Issue | [#1714](https://github.com/Pulsefy/Lumenpulse/issues/1714) |
+| Issue | [#1714](https://github.com/Pulsefy/Vanguard/issues/1714) |
 | Applies to | all jobs under `.github/workflows/` |
 | Introduced | 2026-10-18 |
 
@@ -150,7 +150,7 @@ the job and what to look at:
 1. Run the measurement and read the job's current p50/p90:
 
    ```bash
-   GITHUB_TOKEN=<token> node scripts/ci-queue-stats.mjs --repo Pulsefy/Lumenpulse --limit 40
+   GITHUB_TOKEN=<token> node scripts/ci-queue-stats.mjs --repo Pulsefy/Vanguard --limit 40
    ```
 
 2. Set `timeout-minutes` to roughly 3-8x the p90, or to the observed maximum

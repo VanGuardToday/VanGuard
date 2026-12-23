@@ -16,8 +16,8 @@ each request and exports the result to Prometheus:
 
 | Metric | Type | Meaning |
 | --- | --- | --- |
-| `lumenpulse_inference_latency_seconds` | histogram | Request processing latency, labelled by `endpoint` and `method`. |
-| `lumenpulse_inference_latency_budget_breaches_total` | counter | Requests that exceeded their endpoint budget. |
+| `vanguard_inference_latency_seconds` | histogram | Request processing latency, labelled by `endpoint` and `method`. |
+| `vanguard_inference_latency_budget_breaches_total` | counter | Requests that exceeded their endpoint budget. |
 
 ### Budgets per endpoint
 
@@ -45,7 +45,7 @@ Budgets are resolved in `src/config/latency_budget.py`:
 
 A request is a **breach** when its measured duration (in ms) is strictly
 greater than the configured budget. Breaches increment
-`lumenpulse_inference_latency_budget_breaches_total{endpoint,method}` and are
+`vanguard_inference_latency_budget_breaches_total{endpoint,method}` and are
 therefore visible in `/metrics` and alertable via Prometheus.
 
 ### Per-token explanations (`explain: true`)
@@ -108,8 +108,8 @@ Every lookup is counted and exported:
 
 | Metric | Type | Meaning |
 | --- | --- | --- |
-| `lumenpulse_cache_operations_total` | counter | Lookups labelled by `namespace` and `outcome` (`hit` / `miss`). |
-| `lumenpulse_cache_hit_rate` | gauge | `hits / (hits + misses)` per namespace. |
+| `vanguard_cache_operations_total` | counter | Lookups labelled by `namespace` and `outcome` (`hit` / `miss`). |
+| `vanguard_cache_hit_rate` | gauge | `hits / (hits + misses)` per namespace. |
 
 The `/metrics` endpoint exposes both, so the hit rate can be tracked over time
 and compared before/after a deployment. `CacheManager.hit_rate()` also returns

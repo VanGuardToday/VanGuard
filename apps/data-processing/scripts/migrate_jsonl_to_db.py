@@ -10,7 +10,7 @@ Usage:
     python scripts/migrate_jsonl_to_db.py --file data/analytics.jsonl
 
 GitHub Issue: #456
-Author: LumenPulse Team
+Author: VanGuard Team
 """
 
 import os

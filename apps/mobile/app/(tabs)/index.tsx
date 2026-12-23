@@ -46,7 +46,7 @@ export default function HomeScreen() {
               accessible
               accessibilityRole="header"
             >
-              Lumenpulse Mobile
+              Vanguard Mobile
             </Text>
             <Text style={[styles.subtitle, { color: colors.accent }]} accessible>
               Decentralized Crypto Insights

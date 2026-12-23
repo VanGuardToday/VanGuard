@@ -1,5 +1,5 @@
 /**
- * Centralized, validated configuration for the LumenPulse webapp.
+ * Centralized, validated configuration for the VanGuard webapp.
  *
  * All `process.env` reads for API and explorer URLs are migrated here.
  * Server-only values are in `serverConfig`; client-safe values are in

@@ -1,6 +1,6 @@
 # Local stack
 
-The full Lumenpulse stack in one command. This is the Docker path;
+The full Vanguard stack in one command. This is the Docker path;
 [LOCAL_SETUP.md](LOCAL_SETUP.md) covers running each service directly from source.
 
 | | |
@@ -145,7 +145,7 @@ development. To override, put the variables in a `.env` next to
 | `WEBAPP_HOST_PORT` | `3000` | Where the browser reaches the webapp |
 | `BACKEND_HOST_PORT` | `3001` | Matches `apps/webapp/.env.local.example` |
 | `POSTGRES_PORT` | `5433` | Container listens on 5432 |
-| `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | `lumenpulse` | |
+| `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | `vanguard` | |
 | `JWT_SECRET` | dev placeholder | **Change it.** Anything set here signs tokens. |
 | `STELLAR_SERVER_SECRET` | testnet dev key | Testnet only. Never put a mainnet key here. |
 | `STELLAR_NETWORK` | `testnet` | |
@@ -197,12 +197,12 @@ from the builder stage and exits. Nothing serves traffic from it.
 Build and run it alone:
 
 ```bash
-docker build -f apps/backend/Dockerfile -t lumenpulse-backend apps/backend
+docker build -f apps/backend/Dockerfile -t vanguard-backend apps/backend
 docker run --rm -p 3000:3000 \
-  -e DB_HOST=host.docker.internal -e DB_USERNAME=lumenpulse \
-  -e DB_PASSWORD=lumenpulse -e DB_DATABASE=lumenpulse \
+  -e DB_HOST=host.docker.internal -e DB_USERNAME=vanguard \
+  -e DB_PASSWORD=vanguard -e DB_DATABASE=vanguard \
   -e JWT_SECRET=dev -e STELLAR_SERVER_SECRET=SB6RIPM3GJQ7RP3Q6R5F3QIBYZHP4N27SGGCQ3R4LWA2ZKXZWQ3NU3G4 \
-  lumenpulse-backend
+  vanguard-backend
 ```
 
 ### Webapp
@@ -212,8 +212,8 @@ runtime stage installs `--omit=dev` and copies `.next`, `public/` and
 `next.config.js`. Runs as uid 10001 on port 3000.
 
 ```bash
-docker build -f apps/webapp/Dockerfile -t lumenpulse-webapp apps/webapp
-docker run --rm -p 3000:3000 -e BACKEND_API_URL=http://host.docker.internal:3001 lumenpulse-webapp
+docker build -f apps/webapp/Dockerfile -t vanguard-webapp apps/webapp
+docker run --rm -p 3000:3000 -e BACKEND_API_URL=http://host.docker.internal:3001 vanguard-webapp
 ```
 
 ### Measuring size and cold start
@@ -223,7 +223,7 @@ re-measure after a dependency bump:
 
 ```bash
 # Image size
-docker images --format '{{.Repository}}:{{.Tag}}\t{{.Size}}' | grep lumenpulse
+docker images --format '{{.Repository}}:{{.Tag}}\t{{.Size}}' | grep vanguard
 
 # Cold start: time from `docker run` to the first successful /health response.
 # Warm it first so the measurement is container start-up, not image pull.

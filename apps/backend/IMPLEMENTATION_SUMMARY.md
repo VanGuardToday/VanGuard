@@ -1,6 +1,6 @@
 # Implementation Summary
 
-This document summarizes the implementation of two major features for the Lumenpulse platform:
+This document summarizes the implementation of two major features for the Vanguard platform:
 
 1. **Inbound Webhook Signature Verification Framework** (150 points)
 2. **Notification Preferences and Delivery Orchestration API** (150 points)

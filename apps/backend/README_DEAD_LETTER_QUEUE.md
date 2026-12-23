@@ -2,7 +2,7 @@
 
 ## 🎯 Mission Accomplished
 
-A production-ready **Dead Letter Queue (DLQ) system** has been implemented for the LumenPulse platform's Soroban chain event processing. This system captures, preserves, inspects, and enables safe replay of failed events.
+A production-ready **Dead Letter Queue (DLQ) system** has been implemented for the VanGuard platform's Soroban chain event processing. This system captures, preserves, inspects, and enables safe replay of failed events.
 
 ## ✅ What Has Been Delivered
 
@@ -459,7 +459,7 @@ grep "dlqService" apps/backend/src/soroban-events/soroban-events.processor.ts
 ### If Events Aren't Being Captured
 ```bash
 # Verify processor is running
-docker logs lumenpulse-backend | grep "dead letter"
+docker logs vanguard-backend | grep "dead letter"
 
 # Check table exists
 psql -c "SELECT COUNT(*) FROM soroban_event_dead_letter;"

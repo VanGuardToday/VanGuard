@@ -24,7 +24,7 @@ describe('Auth (db e2e)', () => {
       .get(DataSource)
       .query('SELECT current_database()');
     const db = rows[0].current_database;
-    expect(db).toMatch(/^lumenpulse_e2e_/);
+    expect(db).toMatch(/^vanguard_e2e_/);
   });
 
   it('registers, logs in and reads the profile', async () => {

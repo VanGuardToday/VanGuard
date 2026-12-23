@@ -2,7 +2,7 @@
   {
     "post_id": "synthetic_post_00001",
     "platform": "reddit",
-    "content": "Users are discussing projected staking yields. #BTC #LumenPulse",
+    "content": "Users are discussing projected staking yields. #BTC #VanGuard",
     "author": "synthetic_user_1",
     "url": "https://synthetic.social/reddit/00001",
     "likes": 932,
@@ -14,7 +14,7 @@
     "primary_asset": "BTC",
     "hashtags": [
       "BTC",
-      "LumenPulse",
+      "VanGuard",
       "synthetic"
     ],
     "sentiment_score": 0.132,
@@ -29,7 +29,7 @@
   {
     "post_id": "synthetic_post_00002",
     "platform": "twitter",
-    "content": "A new dApp proposal is driving positive momentum. #BTC #LumenPulse",
+    "content": "A new dApp proposal is driving positive momentum. #BTC #VanGuard",
     "author": "synthetic_user_2",
     "url": "https://synthetic.social/twitter/00002",
     "likes": 118,
@@ -41,7 +41,7 @@
     "primary_asset": "BTC",
     "hashtags": [
       "BTC",
-      "LumenPulse",
+      "VanGuard",
       "synthetic"
     ],
     "sentiment_score": 0.582,

@@ -18,7 +18,7 @@ describe("RouteErrorBoundary", () => {
     vi.clearAllMocks();
     // Reset the global error reporting seam
     // @ts-expect-error — testing the seam
-    window.__lumenpulse_reportError = undefined;
+    window.__vanguard_reportError = undefined;
   });
 
   it("renders a recoverable error message instead of crashing", () => {
@@ -72,7 +72,7 @@ describe("RouteErrorBoundary", () => {
   it("forwards the segment to the error-reporting seam", () => {
     const reportError = vi.fn();
     // @ts-expect-error — testing the seam
-    window.__lumenpulse_reportError = reportError;
+    window.__vanguard_reportError = reportError;
 
     render(<RouteErrorBoundary {...defaultProps} segment="grants" />);
 

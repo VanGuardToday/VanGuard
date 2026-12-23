@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Historical Backfill Script for LumenPulse Analytics Pipeline
+Historical Backfill Script for VanGuard Analytics Pipeline
 
 This script backfills historical data for the last N days to ensure
 fresh deployments have populated charts and analytics data.
@@ -235,7 +235,7 @@ class HistoricalBackfill:
 def parse_arguments():
     """Parse command line arguments."""
     parser = argparse.ArgumentParser(
-        description="Historical backfill script for LumenPulse analytics pipeline",
+        description="Historical backfill script for VanGuard analytics pipeline",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -285,7 +285,7 @@ def main():
         logger.warning("Backfilling more than 365 days may take a very long time")
     
     logger.info("=" * 60)
-    logger.info("LUMENPULSE HISTORICAL BACKFILL")
+    logger.info("VANGUARD HISTORICAL BACKFILL")
     logger.info("=" * 60)
     logger.info(f"Configuration:")
     logger.info(f"  - Days to backfill: {args.days}")

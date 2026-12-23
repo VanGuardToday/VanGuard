@@ -29,7 +29,7 @@ const HTTP_METHODS = [
   'trace',
 ] as const;
 
-const API_DESCRIPTION = `Comprehensive API documentation for LumenPulse - A decentralized crypto news aggregator and portfolio management platform built on Stellar blockchain.
+const API_DESCRIPTION = `Comprehensive API documentation for VanGuard - A decentralized crypto news aggregator and portfolio management platform built on Stellar blockchain.
 
 ## Authentication
 - **${JWT_SECURITY_SCHEME}**: \`Authorization: Bearer <jwt>\` obtained from \`POST /auth/login\`. Required on every operation that lists it under *security*.
@@ -47,7 +47,7 @@ Send \`${REQUEST_ID_RESPONSE_HEADER}\` to propagate your own correlation id; oth
 
 export function buildSwaggerConfig(): Omit<OpenAPIObject, 'paths'> {
   return new DocumentBuilder()
-    .setTitle('LumenPulse API')
+    .setTitle('VanGuard API')
     .setDescription(API_DESCRIPTION)
     .setVersion('1.0')
     .addBearerAuth(
@@ -102,7 +102,7 @@ export function buildSwaggerConfig(): Omit<OpenAPIObject, 'paths'> {
     .addTag('admin-audit', 'Blockchain admin action audit log (admin only)')
     .addTag('crowdfund-sync', 'Crowdfund vault event sync and dead letters')
     .addServer('http://localhost:3000', 'Development')
-    .addServer('https://api.lumenpulse.io', 'Production')
+    .addServer('https://api.vanguard.io', 'Production')
     .build();
 }
 

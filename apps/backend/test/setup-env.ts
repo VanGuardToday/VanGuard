@@ -6,7 +6,7 @@ const defaults: Record<string, string> = {
   DB_PORT: '5432',
   DB_USERNAME: 'postgres',
   DB_PASSWORD: 'postgres',
-  DB_DATABASE: 'lumenpulse',
+  DB_DATABASE: 'vanguard',
   JWT_SECRET: 'test-jwt-secret',
   STELLAR_SERVER_SECRET:
     'SB6RIPM3GJQ7RP3Q6R5F3QIBYZHP4N27SGGCQ3R4LWA2ZKXZWQ3NU3G4',

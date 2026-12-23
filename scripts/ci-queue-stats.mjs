@@ -22,7 +22,7 @@ const argValue = (name, fallback) => {
   return i !== -1 && args[i + 1] ? args[i + 1] : fallback;
 };
 
-const repo = argValue('--repo', process.env.GITHUB_REPOSITORY || 'Pulsefy/Lumenpulse');
+const repo = argValue('--repo', process.env.GITHUB_REPOSITORY || 'Pulsefy/Vanguard');
 const limit = Number(argValue('--limit', '40'));
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
@@ -35,7 +35,7 @@ const headers = {
   accept: 'application/vnd.github+json',
   authorization: `Bearer ${token}`,
   'x-github-api-version': '2022-11-28',
-  'user-agent': 'lumenpulse-ci-queue-stats',
+  'user-agent': 'vanguard-ci-queue-stats',
 };
 
 async function api(path, attempt = 0) {

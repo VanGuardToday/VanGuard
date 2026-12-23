@@ -85,7 +85,7 @@ const { signature, timestamp, nonce } = signSorobanEvent(
   process.env.SOROBAN_INGEST_SECRET,
 );
 
-const response = await fetch('https://api.lumenpulse.io/soroban-events/ingest', {
+const response = await fetch('https://api.vanguard.io/soroban-events/ingest', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -134,7 +134,7 @@ headers = sign_soroban_event(
 headers['Content-Type'] = 'application/json'
 
 response = requests.post(
-    'https://api.lumenpulse.io/soroban-events/ingest',
+    'https://api.vanguard.io/soroban-events/ingest',
     headers=headers,
     data=json.dumps(body),
 )

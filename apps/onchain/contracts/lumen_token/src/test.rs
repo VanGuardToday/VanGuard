@@ -22,12 +22,12 @@ fn test_token() {
     client.initialize(
         &admin,
         &7,
-        &String::from_str(&env, "LumenPulse"),
+        &String::from_str(&env, "VanGuard"),
         &String::from_str(&env, "LMN"),
     );
 
     assert_eq!(client.decimals(), 7);
-    assert_eq!(client.name(), String::from_str(&env, "LumenPulse"));
+    assert_eq!(client.name(), String::from_str(&env, "VanGuard"));
     assert_eq!(client.symbol(), String::from_str(&env, "LMN"));
 
     client.mint(&user1, &1000);
@@ -56,7 +56,7 @@ fn test_freeze() {
     client.initialize(
         &admin,
         &7,
-        &String::from_str(&env, "LumenPulse"),
+        &String::from_str(&env, "VanGuard"),
         &String::from_str(&env, "LMN"),
     );
 
@@ -83,7 +83,7 @@ fn test_set_admin_transfers_role() {
     client.initialize(
         &admin,
         &7,
-        &String::from_str(&env, "LumenPulse"),
+        &String::from_str(&env, "VanGuard"),
         &String::from_str(&env, "LMN"),
     );
 
@@ -109,7 +109,7 @@ fn test_only_admin_can_upgrade() {
     client.initialize(
         &admin,
         &7,
-        &String::from_str(&env, "LumenPulse"),
+        &String::from_str(&env, "VanGuard"),
         &String::from_str(&env, "LMN"),
     );
 
@@ -136,7 +136,7 @@ fn test_balance_entry_accessible_after_ledger_advance() {
     client.initialize(
         &admin,
         &7,
-        &String::from_str(&env, "LumenPulse"),
+        &String::from_str(&env, "VanGuard"),
         &String::from_str(&env, "LMN"),
     );
 
@@ -164,7 +164,7 @@ fn test_ttl_extended_after_read_write() {
     client.initialize(
         &admin,
         &7,
-        &String::from_str(&env, "LumenPulse"),
+        &String::from_str(&env, "VanGuard"),
         &String::from_str(&env, "LMN"),
     );
 
@@ -199,7 +199,7 @@ fn test_allowance_ttl_extended_to_expiration_ledger() {
     client.initialize(
         &admin,
         &7,
-        &String::from_str(&env, "LumenPulse"),
+        &String::from_str(&env, "VanGuard"),
         &String::from_str(&env, "LMN"),
     );
     client.mint(&owner, &1_000);
@@ -230,7 +230,7 @@ fn test_mint_emits_event() {
     client.initialize(
         &admin,
         &7,
-        &String::from_str(&env, "LumenPulse"),
+        &String::from_str(&env, "VanGuard"),
         &String::from_str(&env, "LMN"),
     );
 
@@ -249,7 +249,7 @@ fn test_freeze_and_unfreeze_emit_events() {
     client.initialize(
         &admin,
         &7,
-        &String::from_str(&env, "LumenPulse"),
+        &String::from_str(&env, "VanGuard"),
         &String::from_str(&env, "LMN"),
     );
 
@@ -275,7 +275,7 @@ fn test_approve_emits_event() {
     client.initialize(
         &admin,
         &7,
-        &String::from_str(&env, "LumenPulse"),
+        &String::from_str(&env, "VanGuard"),
         &String::from_str(&env, "LMN"),
     );
 
@@ -295,7 +295,7 @@ fn test_transfer_emits_event() {
     client.initialize(
         &admin,
         &7,
-        &String::from_str(&env, "LumenPulse"),
+        &String::from_str(&env, "VanGuard"),
         &String::from_str(&env, "LMN"),
     );
     client.mint(&user1, &1_000);
@@ -318,7 +318,7 @@ fn test_transfer_from_emits_event() {
     client.initialize(
         &admin,
         &7,
-        &String::from_str(&env, "LumenPulse"),
+        &String::from_str(&env, "VanGuard"),
         &String::from_str(&env, "LMN"),
     );
     client.mint(&owner, &1_000);

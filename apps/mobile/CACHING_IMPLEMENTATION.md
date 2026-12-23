@@ -2,7 +2,7 @@
 
 ## Overview
 
-This implementation provides offline-first data caching for the Lumenpulse mobile app, improving perceived speed and enabling offline functionality for key screens.
+This implementation provides offline-first data caching for the Vanguard mobile app, improving perceived speed and enabling offline functionality for key screens.
 
 ## Key Features
 

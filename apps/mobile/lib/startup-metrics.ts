@@ -2,7 +2,7 @@
  * Cold / warm startup instrumentation (issue #1576).
  *
  * Marks are monotonic wall-clock ms from the first `jsEvaluated` mark. The Expo
- * web E2E suite reads `globalThis.__LUMENPULSE_STARTUP__` on a throttled
+ * web E2E suite reads `globalThis.__VANGUARD_STARTUP__` on a throttled
  * low-end profile; native builds use the same marks for local profiling.
  */
 
@@ -64,7 +64,7 @@ export function resetStartupMetricsForTests(): void {
 function publish(): void {
   const snapshot = getStartupMetrics();
   const g = globalThis as typeof globalThis & {
-    __LUMENPULSE_STARTUP__?: StartupMetricsPublic;
+    __VANGUARD_STARTUP__?: StartupMetricsPublic;
   };
-  g.__LUMENPULSE_STARTUP__ = snapshot;
+  g.__VANGUARD_STARTUP__ = snapshot;
 }

@@ -280,7 +280,7 @@ def test_prometheus_gauge_updated():
         _publish_snapshot(snap)
 
     value = REGISTRY.get_sample_value(
-        "lumenpulse_contract_ingestion_lag_seconds",
+        "vanguard_contract_ingestion_lag_seconds",
         {"domain": "vault"},
     )
     assert value == pytest.approx(42.0, abs=1.0)

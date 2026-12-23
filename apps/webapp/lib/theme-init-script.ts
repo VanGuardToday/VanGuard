@@ -27,7 +27,7 @@ export function getThemeInitScript(): string {
 (function() {
   try {
     // Constants (inlined for performance)
-    var STORAGE_KEY = 'lumenpulse-theme-preference';
+    var STORAGE_KEY = 'vanguard-theme-preference';
     var THEME_ATTRIBUTE = 'data-theme';
     var MEDIA_QUERY = '(prefers-color-scheme: dark)';
     

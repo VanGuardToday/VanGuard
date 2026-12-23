@@ -138,9 +138,9 @@ interface StellarWalletState {
   signXdr: (xdr: string, options?: WalletSignOptions) => Promise<WalletSigningResult>;
 }
 
-const STORAGE_KEY = "lumenpulse_wallet_previously_connected";
-const STORAGE_ADDRESS_KEY = "lumenpulse_wallet_last_address";
-const STORAGE_ADAPTER_KEY = "lumenpulse_wallet_adapter";
+const STORAGE_KEY = "vanguard_wallet_previously_connected";
+const STORAGE_ADDRESS_KEY = "vanguard_wallet_last_address";
+const STORAGE_ADAPTER_KEY = "vanguard_wallet_adapter";
 const DEFAULT_ADAPTER_ID = "freighter";
 
 const NO_WALLET_MESSAGE =
@@ -335,7 +335,7 @@ export function StellarProvider({
   const disconnect = useCallback(() => {
     // Clean up wallet-scoped localStorage entries before clearing state
     if (publicKey) {
-      localStorage.removeItem(`lumenpulse_watchlist_${publicKey}`);
+      localStorage.removeItem(`vanguard_watchlist_${publicKey}`);
     }
     localStorage.removeItem("activeWalletId");
     setPublicKey(null);

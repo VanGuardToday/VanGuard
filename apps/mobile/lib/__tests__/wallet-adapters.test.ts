@@ -16,7 +16,7 @@ import { NETWORK_PASSPHRASES, submitSignedXdr } from '../wallet/submit';
 import { WalletAdapter } from '../wallet/types';
 
 jest.mock('expo-linking', () => ({
-  createURL: (path: string) => `lumenpulse://${path}`,
+  createURL: (path: string) => `vanguard://${path}`,
   canOpenURL: jest.fn(),
   openURL: jest.fn(),
 }));
@@ -25,7 +25,7 @@ const linking = Linking as unknown as { canOpenURL: jest.Mock; openURL: jest.Moc
 const globalWithSdk = globalThis as unknown as { xBullSDK?: unknown };
 const originalFetch = global.fetch;
 
-const CALLBACK = encodeURIComponent('lumenpulse://wallet-callback');
+const CALLBACK = encodeURIComponent('vanguard://wallet-callback');
 const XDR = 'AAAAAgAAAAA+test/envelope==';
 const PUBKEY = 'GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF';
 

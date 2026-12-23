@@ -67,7 +67,7 @@ describe('RootLayout - Theme Script Injection', () => {
     expect(firstChild.tagName.toLowerCase()).toBe('script');
     
     // Verify it contains theme initialization code
-    expect(firstChild.innerHTML).toContain('lumenpulse-theme-preference');
+    expect(firstChild.innerHTML).toContain('vanguard-theme-preference');
     expect(firstChild.innerHTML).toContain('data-theme');
   });
 
@@ -90,7 +90,7 @@ describe('RootLayout - Theme Script Injection', () => {
     const expectedContent = getThemeInitScript();
     
     // Verify key parts of the script are present
-    expect(scriptContent).toContain('lumenpulse-theme-preference');
+    expect(scriptContent).toContain('vanguard-theme-preference');
     expect(scriptContent).toContain('data-theme');
     expect(scriptContent).toContain('prefers-color-scheme: dark');
     expect(scriptContent).toContain('localStorage.getItem');

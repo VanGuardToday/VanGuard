@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document summarizes the comprehensive Swagger/OpenAPI documentation implementation for the LumenPulse backend API.
+This document summarizes the comprehensive Swagger/OpenAPI documentation implementation for the VanGuard backend API.
 
 ## Implementation Status
 
@@ -198,7 +198,7 @@ http://localhost:3000/api/docs
 
 **Production**:
 ```
-https://api.lumenpulse.io/api/docs
+https://api.vanguard.io/api/docs
 ```
 
 ### Export OpenAPI Spec
@@ -339,7 +339,7 @@ openapi-generator-cli generate \
 
 ## Conclusion
 
-The LumenPulse backend API now has comprehensive, production-ready Swagger/OpenAPI documentation covering:
+The VanGuard backend API now has comprehensive, production-ready Swagger/OpenAPI documentation covering:
 
 - ✅ 100% endpoint coverage
 - ✅ 100% DTO coverage

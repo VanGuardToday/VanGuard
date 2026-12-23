@@ -1,6 +1,6 @@
-# LumenPulse Data Processing Service
+# VanGuard Data Processing Service
 
-This service handles compute-heavy tasks such as sentiment analysis and market trend prediction for the LumenPulse project.
+This service handles compute-heavy tasks such as sentiment analysis and market trend prediction for the VanGuard project.
 
 ## Project Structure
 
@@ -164,7 +164,7 @@ Run the integration test to verify setup:
 from src.alertbot import AlertBot
 
 bot = AlertBot()
-bot.send_alert("🧪 Test: Hello World from Lumenpulse!")
+bot.send_alert("🧪 Test: Hello World from Vanguard!")
 ```
 
 ### Alert Configuration

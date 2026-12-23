@@ -469,7 +469,7 @@
       "title": "proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet",
       "range": ">=1.1.0 <2.0.8",
       "url": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h",
-      "reason": "Transitive dependency of express under @nestjs/platform-express. Upgrading requires upstream @nestjs/platform-express release with updated express tree. Lumenpulse runs behind reverse proxy with strict trusted header handling.",
+      "reason": "Transitive dependency of express under @nestjs/platform-express. Upgrading requires upstream @nestjs/platform-express release with updated express tree. Vanguard runs behind reverse proxy with strict trusted header handling.",
       "expiresAt": "2026-12-01"
     },
     {

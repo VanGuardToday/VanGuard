@@ -5,7 +5,7 @@ filters are right; for a while they were not, and pull requests merged with no c
 
 | | |
 |---|---|
-| Issue | [#1723](https://github.com/Pulsefy/Lumenpulse/issues/1723) |
+| Issue | [#1723](https://github.com/Pulsefy/Vanguard/issues/1723) |
 | Source of truth | [`.github/ci-paths.json`](../.github/ci-paths.json) |
 | Gate | [`ci-gate.yml`](../.github/workflows/ci-gate.yml) → [`scripts/ci-coverage.mjs`](../scripts/ci-coverage.mjs) |
 | Tests | [`scripts/test-ci-coverage.mjs`](../scripts/test-ci-coverage.mjs) |

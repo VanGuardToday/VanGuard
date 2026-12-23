@@ -1,7 +1,7 @@
 # Network Safety Implementation Summary
 
 ## Overview
-This implementation addresses a critical security and data integrity issue in the Lumenpulse mobile app where environment switching could silently cause data mismatches. The changes ensure that:
+This implementation addresses a critical security and data integrity issue in the Vanguard mobile app where environment switching could silently cause data mismatches. The changes ensure that:
 
 1. ✅ Switching environments clears cached data and requires wallet re-selection
 2. ✅ Release builds fail fast if API endpoints are misconfigured (localhost/unset)

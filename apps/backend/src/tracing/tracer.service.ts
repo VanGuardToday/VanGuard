@@ -127,7 +127,7 @@ export class TracerService {
     };
 
     if (correlationId && correlationId !== 'unknown') {
-      initialAttributes['lumenpulse.correlation_id'] = correlationId;
+      initialAttributes['vanguard.correlation_id'] = correlationId;
       initialAttributes['correlation_id'] = correlationId;
     }
 
@@ -159,7 +159,7 @@ export class TracerService {
       spanId: span.spanId,
       sampled: span.sampled,
       correlationId:
-        (span.toRecord().attributes['lumenpulse.correlation_id'] as string) ||
+        (span.toRecord().attributes['vanguard.correlation_id'] as string) ||
         undefined,
       activeSpan: span,
     };

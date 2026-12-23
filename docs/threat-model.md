@@ -1,4 +1,4 @@
-# LumenPulse Threat Model
+# VanGuard Threat Model
 
 **Version**: 1.0.0  
 **Last Updated**: 2026-09-26  
@@ -82,7 +82,7 @@ WebSocket channel is subject to the same origin restrictions as the HTTP API.
 - The `Server` header is not stripped; a follow-up can remove it once a custom
   value is acceptable for this service.
 
-LumenPulse is a decentralised crypto news aggregator and portfolio management platform built on the Stellar/Soroban blockchain. The system spans five layers:
+VanGuard is a decentralised crypto news aggregator and portfolio management platform built on the Stellar/Soroban blockchain. The system spans five layers:
 
 - **Webapp** (Next.js) — browser-based UI
 - **Mobile** (React Native / Expo) — iOS and Android client
@@ -471,10 +471,10 @@ The following risks are known and explicitly accepted. Each has a rationale and 
 
 ### Contact
 
-If you discover a security vulnerability in LumenPulse, please report it **privately** before public disclosure.
+If you discover a security vulnerability in VanGuard, please report it **privately** before public disclosure.
 
-- **Primary contact**: Open a [GitHub Security Advisory](https://github.com/Pulsefy/Lumenpulse/security/advisories/new) on the upstream repository (`Pulsefy/Lumenpulse`). This is the preferred channel; it keeps the report confidential until a fix is released.
-- **Community**: Join the [LumenPulse Discord](https://discord.gg/gBmApTNVV) and DM **@pulsefy** for urgent issues.
+- **Primary contact**: Open a [GitHub Security Advisory](https://github.com/Pulsefy/Vanguard/security/advisories/new) on the upstream repository (`Pulsefy/Vanguard`). This is the preferred channel; it keeps the report confidential until a fix is released.
+- **Community**: Join the [VanGuard Discord](https://discord.gg/gBmApTNVV) and DM **@pulsefy** for urgent issues.
 
 ### Scope
 

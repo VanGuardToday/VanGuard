@@ -6,7 +6,7 @@ same pull request.
 
 | | |
 |---|---|
-| Issue | [#1713](https://github.com/Pulsefy/Lumenpulse/issues/1713) |
+| Issue | [#1713](https://github.com/Pulsefy/Vanguard/issues/1713) |
 | Applies to | all files under `.github/workflows/` |
 | Introduced | 2026-10-18 |
 
@@ -83,7 +83,7 @@ Not yet measurable — the change has to be on `main` and accumulate pushes befo
 the comparison is meaningful. Re-run the script and record the result here:
 
 ```bash
-GITHUB_TOKEN=<token> node scripts/ci-queue-stats.mjs --repo Pulsefy/Lumenpulse --limit 40
+GITHUB_TOKEN=<token> node scripts/ci-queue-stats.mjs --repo Pulsefy/Vanguard --limit 40
 ```
 
 | Metric | Value |

@@ -21,7 +21,7 @@ export function adminConn(): AdminConn {
 }
 
 export function ephemeralDbName(): string {
-  return `lumenpulse_e2e_${randomBytes(4).toString('hex')}`;
+  return `vanguard_e2e_${randomBytes(4).toString('hex')}`;
 }
 
 export async function withAdmin<T>(

@@ -14,7 +14,7 @@ import {
   type ReviewMetricsResponse,
 } from "@/lib/review-metrics-service";
 
-const THRESHOLD_STORAGE_KEY = "lumenpulse_review_aging_threshold_hours";
+const THRESHOLD_STORAGE_KEY = "vanguard_review_aging_threshold_hours";
 const THRESHOLD_OPTIONS = [6, 24, 72, 168];
 
 function readStoredThreshold(fallback: number): number {

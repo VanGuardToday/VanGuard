@@ -360,7 +360,7 @@ class RedditFetcher:
         self.session = RobustHTTPClient()
         self.session.headers.update(
             {
-                "User-Agent": "LumenPulseSentimentBot/1.0 (cryptocurrency sentiment analysis)"
+                "User-Agent": "VanGuardSentimentBot/1.0 (cryptocurrency sentiment analysis)"
             }
         )
 

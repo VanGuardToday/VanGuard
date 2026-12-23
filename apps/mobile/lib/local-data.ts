@@ -72,7 +72,7 @@ const PROTECTED_KEY_PREFIXES = [
   'wallet_metadata',
   'biometric_lock_enabled',
   // Stable device identity for push delivery — not user content.
-  'lumenpulse.push.device-id',
+  'vanguard.push.device-id',
 ];
 
 const CACHE_KEY_PREFIX = 'cache_';
@@ -82,7 +82,7 @@ const WATCHLIST_LOCAL_PREFIX = 'watchlist_local_cache';
 const WATCHLIST_LAST_SYNCED_PREFIX = 'watchlist_last_synced';
 const WATCHLIST_PENDING_PREFIX = 'watchlist_pending_sync';
 const MUTATION_QUEUE_KEY = 'pending_mutation_queue';
-const DIAGNOSTICS_KEY_PREFIXES = ['lumenpulse.analytics.', 'lumenpulse.diagnostics.'];
+const DIAGNOSTICS_KEY_PREFIXES = ['vanguard.analytics.', 'vanguard.diagnostics.'];
 
 export function isProtectedKey(key: string): boolean {
   return PROTECTED_KEY_PREFIXES.some((prefix) => key.startsWith(prefix));

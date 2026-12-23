@@ -4,7 +4,7 @@ mod reentrancy_tests {
     use soroban_sdk::{
         contract, contractimpl, testutils::Address as _, Address, Env,
     };
-    use lumenpulse_reentrancy_guard::{acquire, is_locked, release, ReentrancyGuard};
+    use vanguard_reentrancy_guard::{acquire, is_locked, release, ReentrancyGuard};
 
     // ── Guard unit tests (mirrors crate tests but run in contract context) ──
 
@@ -47,7 +47,7 @@ mod reentrancy_tests {
     /// the guard check directly to verify the lock is held during transfers.
     mod mock_reentrant_token {
         use soroban_sdk::{contract, contractimpl, Address, Env};
-        use lumenpulse_reentrancy_guard::is_locked;
+        use vanguard_reentrancy_guard::is_locked;
 
         #[contract]
         pub struct ReentrantToken;
@@ -73,7 +73,7 @@ mod reentrancy_tests {
 
     mod simulated_vault {
         use soroban_sdk::Env;
-        use lumenpulse_reentrancy_guard::{is_locked, ReentrancyGuard};
+        use vanguard_reentrancy_guard::{is_locked, ReentrancyGuard};
 
         #[derive(Copy, Clone, Debug, PartialEq)]
         pub enum VaultError { Reentrant, Other }

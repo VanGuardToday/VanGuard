@@ -66,7 +66,7 @@ describe('TreasuryService Beneficiary History', () => {
           amount: '1000000',
           txHash: 'txhash123',
           actorId: 'admin-1',
-          actorEmail: 'admin@lumenpulse.io',
+          actorEmail: 'admin@vanguard.io',
           createdAt: new Date(),
           metadata: null,
         },
@@ -102,7 +102,7 @@ describe('TreasuryService Beneficiary History', () => {
         {
           id: 'audit-1',
           actorId: 'admin-actor',
-          actorEmail: 'admin@lumenpulse.io',
+          actorEmail: 'admin@vanguard.io',
           endpoint: 'POST /treasury/streams',
           targetContract: 'treasury',
           paramsSummary: { beneficiary: 'GAUDIT123', amount: '500' },

@@ -47,12 +47,12 @@ Prometheus registry as the latency-budget and stage-profiling metrics.
 
 | Metric | Type | Meaning |
 | --- | --- | --- |
-| `lumenpulse_serving_inferences_total` | counter | Inferences served, per model version and endpoint. |
-| `lumenpulse_serving_compute_cost_usd_total` | counter | Attributed compute cost in USD, per model version and endpoint. |
-| `lumenpulse_serving_cost_per_1k_inferences_usd` | gauge | Cost per thousand inferences, per model version **and** endpoint. |
-| `lumenpulse_serving_model_cost_per_1k_inferences_usd` | gauge | Cost per thousand inferences, per model version across all endpoints. |
-| `lumenpulse_serving_path_cost_usd_total` | counter | Attributed cost per serving path (endpoint). |
-| `lumenpulse_serving_promotion_cost_delta_usd_per_1k` | gauge | Cost-per-1k delta of a promoted version against its predecessor (positive = more expensive). |
+| `vanguard_serving_inferences_total` | counter | Inferences served, per model version and endpoint. |
+| `vanguard_serving_compute_cost_usd_total` | counter | Attributed compute cost in USD, per model version and endpoint. |
+| `vanguard_serving_cost_per_1k_inferences_usd` | gauge | Cost per thousand inferences, per model version **and** endpoint. |
+| `vanguard_serving_model_cost_per_1k_inferences_usd` | gauge | Cost per thousand inferences, per model version across all endpoints. |
+| `vanguard_serving_path_cost_usd_total` | counter | Attributed cost per serving path (endpoint). |
+| `vanguard_serving_promotion_cost_delta_usd_per_1k` | gauge | Cost-per-1k delta of a promoted version against its predecessor (positive = more expensive). |
 
 ### Promotion cost delta
 

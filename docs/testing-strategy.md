@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document defines the expected test types, minimum coverage bar, and run commands for every application and library in the Lumenpulse monorepo. It serves two goals:
+This document defines the expected test types, minimum coverage bar, and run commands for every application and library in the Vanguard monorepo. It serves two goals:
 
 1. **Set expectations for contributors** — every change author knows how much and what kind of testing their PR must carry before review.
 2. **Provide a single operational reference** — anyone can reproduce, locally, the exact suites that CI runs.
@@ -162,7 +162,7 @@ This section records the *current* state of test investment across the monorepo 
 |---------------------------|:---------:|--------------------------------------------------------|
 | idempotency-guard         |    ✅     | Tiny guard crate; needs at least acquire/release tests |
 | liquidity_pool            |    ✗      | Not in workspace, has Cargo.toml + src/*.rs            |
-| lumenpulse-curation       |    ✅     | Full crate (errors/events/storage/types/lib) — no tests|
+| vanguard-curation       |    ✅     | Full crate (errors/events/storage/types/lib) — no tests|
 | notification_broker       |    ✗      | Not in workspace, has Cargo.toml + src/*.rs            |
 | notification_interface    |    ✅     | Trait-only interface crate; at minimum doctests needed |
 | stable_swap_pool          |    ✗      | Not in workspace, has Cargo.toml + src/*.rs            |

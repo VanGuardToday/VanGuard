@@ -126,7 +126,7 @@ export class SupportModeService {
       severity: NotificationSeverity.HIGH,
       title: 'Your account was accessed by support',
       message:
-        'A Lumenpulse administrator opened a read-only support session on your account to investigate a report. No changes were made.',
+        'A Vanguard administrator opened a read-only support session on your account to investigate a report. No changes were made.',
       userId: subjectId,
       metadata: {
         supportSessionId: session.id,

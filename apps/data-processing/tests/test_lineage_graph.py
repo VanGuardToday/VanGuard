@@ -76,14 +76,14 @@ def test_entry_feature_names():
 def synthetic_manifest():
     return {
         "manifest_version": "1.0",
-        "project": "lumenpulse",
+        "project": "vanguard",
         "module": "data-processing",
         "ml_feature_sets": [
             {
                 "id": "raw_features",
                 "display_name": "Raw Features",
                 "description": "Base features.",
-                "owner": "team@lumenpulse.io",
+                "owner": "team@vanguard.io",
                 "source_file": "src/ml/raw.py",
                 "features": [
                     {
@@ -99,7 +99,7 @@ def synthetic_manifest():
                 "id": "derived_kpi",
                 "display_name": "Derived KPI",
                 "description": "A KPI derived from raw_features.",
-                "owner": "team@lumenpulse.io",
+                "owner": "team@vanguard.io",
                 "source_file": "src/analytics/derive.py",
                 "formula": "derived_kpi = score * 2",
                 "inputs": [
@@ -114,7 +114,7 @@ def synthetic_manifest():
                 "id": "second_order_kpi",
                 "display_name": "Second Order KPI",
                 "description": "Depends on derived_kpi only via downstream declaration.",
-                "owner": "team@lumenpulse.io",
+                "owner": "team@vanguard.io",
                 "source_file": "src/analytics/second_order.py",
             },
         ],
@@ -147,7 +147,7 @@ def test_get_lineage_node_metadata_includes_source_and_owner(synthetic_manifest)
     result = get_lineage("raw_features", manifest=synthetic_manifest)
     node = result["node"]
     assert node["source_system"] == ["score_view"]
-    assert node["owner"] == "team@lumenpulse.io"
+    assert node["owner"] == "team@vanguard.io"
     assert node["owning_module"] == "data-processing"
 
 

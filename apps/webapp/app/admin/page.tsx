@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import AdminConsoleClient from './AdminConsoleClient';
 
 export const metadata: Metadata = {
-  title: 'Admin Console | Lumenpulse',
+  title: 'Admin Console | Vanguard',
   description: 'Secure admin interface for contract operations.',
 };
 

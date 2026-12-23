@@ -59,9 +59,9 @@ jobs:
           printf '%s' "$PAGERDUTY_KEY" > secrets/pagerduty-key
           rsync -az -e "ssh -i ~/.ssh/id_deploy" \
             docker-compose.monitoring.yml prometheus.yml prometheus-rules.yml monitoring \
-            "deploy@${DEPLOY_HOST}:lumenpulse-monitoring/"
+            "deploy@${DEPLOY_HOST}:vanguard-monitoring/"
           rsync -az -e "ssh -i ~/.ssh/id_deploy" secrets/ \
-            "deploy@${DEPLOY_HOST}:lumenpulse-monitoring/monitoring/secrets/"
+            "deploy@${DEPLOY_HOST}:vanguard-monitoring/monitoring/secrets/"
 
       - name: Apply
         env:
@@ -69,4 +69,4 @@ jobs:
         run: |
           if [ "$ACTION" = down ]; then cmd='down'; else cmd='up -d --wait'; fi
           ssh -i ~/.ssh/id_deploy "deploy@${DEPLOY_HOST}" \
-            "cd lumenpulse-monitoring && docker compose -f docker-compose.monitoring.yml $cmd"
+            "cd vanguard-monitoring && docker compose -f docker-compose.monitoring.yml $cmd"

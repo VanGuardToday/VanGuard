@@ -4,11 +4,11 @@ Prometheus, Alertmanager and Grafana are defined as code:
 
 | Path | Purpose |
 | --- | --- |
-| `docker-compose.monitoring.yml` | The three services, persistent volumes, healthchecks; shares the `lumenpulse` compose network |
+| `docker-compose.monitoring.yml` | The three services, persistent volumes, healthchecks; shares the `vanguard` compose network |
 | `prometheus.yml`, `prometheus-rules.yml` | Scrape config, alert rules, recording rules |
 | `monitoring/alertmanager.yml` | Routing and receivers |
 | `monitoring/grafana/provisioning/` | Datasource (uid `prometheus`) and dashboard provider |
-| `monitoring/grafana/dashboards/` | Dashboard rendered from `lumenpulse-grafana-dashboard.json` |
+| `monitoring/grafana/dashboards/` | Dashboard rendered from `vanguard-grafana-dashboard.json` |
 | `monitoring/tests/alerts.test.yml` | `promtool` unit tests for the alert rules |
 
 ## Running it

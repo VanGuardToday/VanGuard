@@ -64,7 +64,7 @@ describe("StellarProvider wallet selection", () => {
     await waitFor(() => expect(screen.getByTestId("pk").textContent).toBe("G_FREIGHTER"));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(freighter.connect).toHaveBeenCalledTimes(1);
-    expect(localStorage.getItem("lumenpulse_wallet_adapter")).toBe("freighter");
+    expect(localStorage.getItem("vanguard_wallet_adapter")).toBe("freighter");
   });
 
   it("shows a picker when several wallets are installed and routes signing to the choice", async () => {

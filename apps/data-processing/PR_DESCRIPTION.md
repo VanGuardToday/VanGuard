@@ -107,7 +107,7 @@ Updated package exports to include new models:
 ### Database Configuration
 The service reads database configuration from environment variables:
 ```bash
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/lumenpulse
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/vanguard
 ```
 
 ### Connection Pooling

@@ -17,7 +17,7 @@ interface Props {
 const STATUS_CONFIG = {
   VERIFIED: {
     icon: ShieldCheck,
-    label: "Lumenpulse Verified",
+    label: "Vanguard Verified",
     color: "text-emerald-400",
     bar: "bg-emerald-400",
     border: "border-emerald-400/20",

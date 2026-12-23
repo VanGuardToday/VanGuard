@@ -1,6 +1,6 @@
-# Lumenpulse Mobile 🚀
+# Vanguard Mobile 🚀
 
-Lumenpulse Mobile is the cross-platform mobile client for the Lumenpulse ecosystem, built with Expo and TypeScript. It provides real-time crypto news aggregation and portfolio tracking on the go.
+Vanguard Mobile is the cross-platform mobile client for the Vanguard ecosystem, built with Expo and TypeScript. It provides real-time crypto news aggregation and portfolio tracking on the go.
 
 ## Features (In Progress)
 

@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import AuthGate from '@/components/auth/AuthGate';
 
 export const metadata: Metadata = {
-  title: 'Admin Console | Lumenpulse',
+  title: 'Admin Console | Vanguard',
   description: 'Secure admin interface for contract operations with environment safety rails.',
 };
 

@@ -4,7 +4,7 @@
 //
 //   GITHUB_TOKEN=<token> node scripts/ci-run-time.mjs [options]
 //
-//   --repo owner/name      default: $GITHUB_REPOSITORY or Pulsefy/Lumenpulse
+//   --repo owner/name      default: $GITHUB_REPOSITORY or Pulsefy/Vanguard
 //   --limit N              successful runs sampled per workflow (default 30)
 //   --budgets <file>       default .github/ci-budgets.json
 //   --json <file>          write the machine-readable result (the baseline)
@@ -115,7 +115,7 @@ async function main() {
     const i = args.indexOf(name);
     return i !== -1 && args[i + 1] ? args[i + 1] : fallback;
   };
-  const repo = arg('--repo', process.env.GITHUB_REPOSITORY || 'Pulsefy/Lumenpulse');
+  const repo = arg('--repo', process.env.GITHUB_REPOSITORY || 'Pulsefy/Vanguard');
   const limit = Number(arg('--limit', '30'));
   const budgetsFile = arg('--budgets', '.github/ci-budgets.json');
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
@@ -128,7 +128,7 @@ async function main() {
     accept: 'application/vnd.github+json',
     authorization: `Bearer ${token}`,
     'x-github-api-version': '2022-11-28',
-    'user-agent': 'lumenpulse-ci-run-time',
+    'user-agent': 'vanguard-ci-run-time',
   };
   const api = async (path, attempt = 0) => {
     const res = await fetch(`https://api.github.com${path}`, { headers });

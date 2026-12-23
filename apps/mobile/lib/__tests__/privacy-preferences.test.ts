@@ -20,8 +20,8 @@ const mockedStorage = AsyncStorage as unknown as {
   multiGet: jest.Mock;
 };
 
-const ANALYTICS_KEY = 'lumenpulse.privacy.analytics_enabled';
-const CRASH_KEY = 'lumenpulse.privacy.crash_reporting_enabled';
+const ANALYTICS_KEY = 'vanguard.privacy.analytics_enabled';
+const CRASH_KEY = 'vanguard.privacy.crash_reporting_enabled';
 
 function primePreferences(analytics: string | null, crash: string | null) {
   mockedStorage.multiGet.mockResolvedValue([

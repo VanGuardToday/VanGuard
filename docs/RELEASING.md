@@ -19,7 +19,7 @@ and the chosen bump (`scripts/release/next-version.mjs`); the first release is
 | Output | Where |
 | --- | --- |
 | Contract WASM files and their SHA-256 hashes (`wasm-hashes.json`) | GitHub release assets |
-| Container images `lumenpulse-backend`, `-webapp`, `-data-processing` tagged with the version | `ghcr.io/<owner>/` |
+| Container images `vanguard-backend`, `-webapp`, `-data-processing` tagged with the version | `ghcr.io/<owner>/` |
 | SBOM (SPDX) | GitHub release assets |
 | Changelog grouped by app (`scripts/release/changelog.mjs`, built from merged PRs and the files they touch) | Release notes |
 | Release manifest (`release-manifest.json`) tying version, commit, images and WASM hashes together | GitHub release assets |

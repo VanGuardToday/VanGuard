@@ -15,7 +15,7 @@ members = [
   "contracts/version-interface",
   "contracts/event-versioning",
   "contracts/vesting-wallet",
-  "contracts/lumenpulse-curation",
+  "contracts/vanguard-curation",
   "contracts/pricing_adapter",
   "contracts/treasury",
   "contracts/idempotency-guard",

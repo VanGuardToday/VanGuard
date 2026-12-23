@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import ProjectsPageClient from "./ProjectsPageClient";
 
 export const metadata: Metadata = {
-  title: "Projects | Lumenpulse",
+  title: "Projects | Vanguard",
   description: "Browse and contribute to community-funded projects.",
 };
 

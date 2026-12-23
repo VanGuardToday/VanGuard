@@ -42,7 +42,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem('lumenpulse_onboarding');
+        const saved = localStorage.getItem('vanguard_onboarding');
         if (saved) {
           const parsed = JSON.parse(saved);
           setState({
@@ -54,7 +54,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
         }
       } catch {
         // Invalid storage, reset to defaults
-        localStorage.removeItem('lumenpulse_onboarding');
+        localStorage.removeItem('vanguard_onboarding');
       }
     }
   }, []);
@@ -63,7 +63,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
-        localStorage.setItem('lumenpulse_onboarding', JSON.stringify(state));
+        localStorage.setItem('vanguard_onboarding', JSON.stringify(state));
       } catch {
         // Ignore storage errors
       }
@@ -99,7 +99,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
   };
 
   const resetOnboarding = () => {
-    localStorage.removeItem('lumenpulse_onboarding');
+    localStorage.removeItem('vanguard_onboarding');
     setState({ isFirstTime: true, step: 0, isOpen: false, progress: 0 });
   };
 

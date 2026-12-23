@@ -1,6 +1,6 @@
 # Pricing Adapter Contract
 
-A foundational on-chain asset oracle and data normalization module for the Lumenpulse network. This contract maintains historical base asset valuations scaled to standard engine units, allowing downstream matching pools and application modules to compute relative quadratic weighting factors uniformly across multiple diverse collateral types.
+A foundational on-chain asset oracle and data normalization module for the Vanguard network. This contract maintains historical base asset valuations scaled to standard engine units, allowing downstream matching pools and application modules to compute relative quadratic weighting factors uniformly across multiple diverse collateral types.
 
 ---
 
