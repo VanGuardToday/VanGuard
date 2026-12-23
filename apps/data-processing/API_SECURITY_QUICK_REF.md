@@ -222,4 +222,4 @@ openssl rand -base64 32
 
 ---
 
-**Quick Reference Card | LumenPulse Data Processing API**
+**Quick Reference Card | VanGuard Data Processing API**

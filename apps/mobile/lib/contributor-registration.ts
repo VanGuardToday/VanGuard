@@ -121,7 +121,7 @@ export function isValidGithubHandle(handle: string): boolean {
  */
 export function buildRegistrationMessage(request: RegistrationIntent): string {
   return [
-    'Lumenpulse contributor registration',
+    'Vanguard contributor registration',
     `contract: contributor-registry`,
     `method: register_contributor_with_sig`,
     `address: ${request.address}`,

@@ -1,7 +1,7 @@
 const Constants = {
   expoConfig: {
     extra: { backendUrl: 'http://localhost:3000' },
-    name: 'Lumenpulse',
+    name: 'Vanguard',
     version: '1.0.0',
   },
 };

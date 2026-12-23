@@ -67,7 +67,7 @@ describe('event golden fixtures (contract -> backend mapper)', () => {
     expect(fixtures.length).toBeGreaterThanOrEqual(18);
 
     const contracts = new Set(fixtures.map(({ fixture }) => fixture.contract));
-    expect(contracts).toEqual(new Set(['treasury', 'lumenpulse-curation']));
+    expect(contracts).toEqual(new Set(['treasury', 'vanguard-curation']));
   });
 
   it('uses unique (contract, event, version) fixture coordinates', () => {

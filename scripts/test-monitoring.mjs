@@ -9,14 +9,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
 
 test('rendered dashboard has no unresolved datasource placeholders', () => {
-  const out = JSON.stringify(renderDashboard(JSON.parse(read('lumenpulse-grafana-dashboard.json'))));
+  const out = JSON.stringify(renderDashboard(JSON.parse(read('vanguard-grafana-dashboard.json'))));
   assert.ok(!out.includes('DS_PROMETHEUS'));
   assert.ok(!out.includes('__inputs'));
 });
 
 test('committed dashboard matches the rendered source', () => {
-  const rendered = renderDashboard(JSON.parse(read('lumenpulse-grafana-dashboard.json')));
-  const committed = JSON.parse(read('monitoring/grafana/dashboards/lumenpulse-pipeline-metrics.json'));
+  const rendered = renderDashboard(JSON.parse(read('vanguard-grafana-dashboard.json')));
+  const committed = JSON.parse(read('monitoring/grafana/dashboards/vanguard-pipeline-metrics.json'));
   assert.deepEqual(committed, rendered);
 });
 

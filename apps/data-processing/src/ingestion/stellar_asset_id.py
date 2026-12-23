@@ -1,7 +1,7 @@
 """
 stellar_asset_id.py
 
-Canonical asset identifier helpers for the LumenPulse data-processing pipeline.
+Canonical asset identifier helpers for the VanGuard data-processing pipeline.
 
 Problem
 -------

@@ -7,7 +7,7 @@ file. They now live in two composite actions.
 
 | | |
 |---|---|
-| Issue | [#1721](https://github.com/Pulsefy/Lumenpulse/issues/1721) |
+| Issue | [#1721](https://github.com/Pulsefy/Vanguard/issues/1721) |
 | Actions | [`setup-node-app`](../.github/actions/setup-node-app/action.yml), [`setup-python-app`](../.github/actions/setup-python-app/action.yml) |
 | Version files | [`.nvmrc`](../.nvmrc) (`20`), [`.python-version`](../.python-version) (`3.9`) |
 

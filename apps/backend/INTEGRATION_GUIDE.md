@@ -80,7 +80,7 @@ def send_webhook(payload: dict, secret: str):
     
     # Send request
     response = requests.post(
-        'https://api.lumenpulse.com/webhooks/data-processing',
+        'https://api.vanguard.com/webhooks/data-processing',
         headers={
             'Content-Type': 'application/json',
             'X-Webhook-Signature': f'sha256={signature}'

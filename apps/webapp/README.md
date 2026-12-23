@@ -1,6 +1,6 @@
-# LumenPulse Webapp
+# VanGuard Webapp
 
-Next.js frontend for the LumenPulse decentralized crypto news and crowdfunding platform.
+Next.js frontend for the VanGuard decentralized crypto news and crowdfunding platform.
 
 ## Environment Variables
 
@@ -72,8 +72,8 @@ depend on any platform. It exists so the webapp is not tied to one vendor, and
 so the local stack can run it.
 
 ```bash
-docker build -f apps/webapp/Dockerfile -t lumenpulse-webapp apps/webapp
-docker run --rm -p 3000:3000 -e BACKEND_API_URL=http://localhost:3001 lumenpulse-webapp
+docker build -f apps/webapp/Dockerfile -t vanguard-webapp apps/webapp
+docker run --rm -p 3000:3000 -e BACKEND_API_URL=http://localhost:3001 vanguard-webapp
 ```
 
 Or as part of the full stack — see [docs/LOCAL_STACK.md](../../docs/LOCAL_STACK.md):

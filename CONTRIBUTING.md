@@ -1,4 +1,4 @@
-# Contributing to LumenPulse
+# Contributing to VanGuard
 
 Thanks for contributing. This guide defines the standards expected before review so PRs can be merged faster.
 
@@ -22,7 +22,7 @@ For area-specific commands and architecture notes:
 
 ## Platform Direction
 
-LumenPulse operates on Stellar/Soroban. All new work should align with Stellar-first principles. See [Stellar Migration Notes](docs/STELLAR_MIGRATION_NOTES.md) for details on migration from prior chain assumptions and guidance for contributors.
+VanGuard operates on Stellar/Soroban. All new work should align with Stellar-first principles. See [Stellar Migration Notes](docs/STELLAR_MIGRATION_NOTES.md) for details on migration from prior chain assumptions and guidance for contributors.
 
 ## How to Contribute
 

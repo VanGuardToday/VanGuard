@@ -11,7 +11,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   return {
-    title: `Project ${id} | Lumenpulse`,
+    title: `Project ${id} | Vanguard`,
     description: "View project details, funding progress, and milestone timeline.",
   };
 }

@@ -1,4 +1,4 @@
-# docker-compose.yml — Lumenpulse data-processing (issue #1628)
+# docker-compose.yml — Vanguard data-processing (issue #1628)
 #
 # Three deployment profiles:
 #
@@ -24,10 +24,10 @@ version: "3.9"
 # Shared configuration anchors
 # ---------------------------------------------------------------------------
 x-common-env: &common-env
-  DATABASE_URL: "${DATABASE_URL:-postgresql://postgres:postgres@postgres:5432/lumenpulse}"
+  DATABASE_URL: "${DATABASE_URL:-postgresql://postgres:postgres@postgres:5432/vanguard}"
   DB_HOST: "${DB_HOST:-postgres}"
   DB_PORT: "${DB_PORT:-5432}"
-  DB_NAME: "${DB_NAME:-lumenpulse}"
+  DB_NAME: "${DB_NAME:-vanguard}"
   DB_USER: "${DB_USER:-postgres}"
   DB_PASSWORD: "${DB_PASSWORD:-postgres}"
   REDIS_HOST: "${REDIS_HOST:-redis}"
@@ -54,7 +54,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.inference
-    image: lumenpulse-inference:latest
+    image: vanguard-inference:latest
     profiles: ["split", "inference-only"]
     ports:
       - "${SERVICE_PORT:-8000}:8000"
@@ -83,7 +83,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.batch
-    image: lumenpulse-batch:latest
+    image: vanguard-batch:latest
     profiles: ["split", "batch-only"]
     ports:
       - "${METRICS_PORT:-9091}:9091"   # Prometheus metrics only
@@ -103,7 +103,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: lumenpulse-data-processing:latest
+    image: vanguard-data-processing:latest
     profiles: ["combined"]
     ports:
       - "${SERVICE_PORT:-8000}:8000"
@@ -125,7 +125,7 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: "${DB_NAME:-lumenpulse}"
+      POSTGRES_DB: "${DB_NAME:-vanguard}"
       POSTGRES_USER: "${DB_USER:-postgres}"
       POSTGRES_PASSWORD: "${DB_PASSWORD:-postgres}"
     ports:

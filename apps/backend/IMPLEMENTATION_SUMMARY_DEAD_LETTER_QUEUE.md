@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This implementation adds a complete Dead Letter Queue (DLQ) system for handling failed Soroban chain event processing in LumenPulse. Failed events are captured, preserved, inspected, and can be safely replayed by maintainers.
+This implementation adds a complete Dead Letter Queue (DLQ) system for handling failed Soroban chain event processing in VanGuard. Failed events are captured, preserved, inspected, and can be safely replayed by maintainers.
 
 ## ✅ Implementation Complete
 
@@ -444,7 +444,7 @@ Result:          Single record with complete failure history
 
 ## Contact
 
-For questions or issues, refer to the comprehensive documentation or reach out to the LumenPulse team.
+For questions or issues, refer to the comprehensive documentation or reach out to the VanGuard team.
 
 ---
 

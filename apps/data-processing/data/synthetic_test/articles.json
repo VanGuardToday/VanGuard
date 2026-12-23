@@ -5,7 +5,7 @@
     "content": "Community sentiment remains upbeat after the most recent protocol upgrade. This synthetic article is designed for local development and stress testing.",
     "summary": "Synthetic news item about XLM and community contributions.",
     "source": "SyntheticDataGenerator",
-    "url": "https://synthetic.lumenpulse.dev/article/00001",
+    "url": "https://synthetic.vanguard.dev/article/00001",
     "asset_codes": [
       "XLM"
     ],
@@ -53,7 +53,7 @@
     "content": "Developers are closely watching liquidity metrics and reward incentives. This synthetic article is designed for local development and stress testing.",
     "summary": "Synthetic news item about XLM and community contributions.",
     "source": "SyntheticDataGenerator",
-    "url": "https://synthetic.lumenpulse.dev/article/00002",
+    "url": "https://synthetic.vanguard.dev/article/00002",
     "asset_codes": [
       "XLM"
     ],
@@ -101,7 +101,7 @@
     "content": "New wallet inflows signal investor interest ahead of the next governance vote. This synthetic article is designed for local development and stress testing.",
     "summary": "Synthetic news item about BTC and community contributions.",
     "source": "SyntheticDataGenerator",
-    "url": "https://synthetic.lumenpulse.dev/article/00003",
+    "url": "https://synthetic.vanguard.dev/article/00003",
     "asset_codes": [
       "BTC"
     ],

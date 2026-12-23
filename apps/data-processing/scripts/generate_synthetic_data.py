@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Synthetic dataset generator for LumenPulse data processing.
+Synthetic dataset generator for VanGuard data processing.
 
 Usage:
     python scripts/generate_synthetic_data.py --seed 42 --project-count 10 \
@@ -41,7 +41,7 @@ TREND_WINDOWS = ["1h", "24h", "7d"]
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Generate repeatable synthetic datasets for LumenPulse dashboards and APIs."
+        description="Generate repeatable synthetic datasets for VanGuard dashboards and APIs."
     )
     parser.add_argument("--seed", type=int, default=42, help="Random seed for repeatable data")
     parser.add_argument("--project-count", type=int, default=8, help="Number of synthetic projects to create")
@@ -254,7 +254,7 @@ def build_articles(projects: List[Dict[str, Any]], total_articles: int) -> List[
                 "content": f"{sentences[idx % len(sentences)]} This synthetic article is designed for local development and stress testing.",
                 "summary": f"Synthetic news item about {symbol} and community contributions.",
                 "source": SYNTHETIC_SOURCE,
-                "url": f"https://synthetic.lumenpulse.dev/article/{idx:05d}",
+                "url": f"https://synthetic.vanguard.dev/article/{idx:05d}",
                 "asset_codes": [symbol],
                 "primary_asset": symbol,
                 "categories": ["synthetic", "news", "crypto"],
@@ -308,7 +308,7 @@ def build_social_posts(projects: List[Dict[str, Any]], total_posts: int) -> List
             {
                 "post_id": f"synthetic_post_{idx:05d}",
                 "platform": platform,
-                "content": f"{messages[idx % len(messages)]} #{symbol} #LumenPulse",
+                "content": f"{messages[idx % len(messages)]} #{symbol} #VanGuard",
                 "author": f"synthetic_user_{idx}",
                 "url": f"https://synthetic.social/{platform}/{idx:05d}",
                 "likes": random.randint(0, 1500),
@@ -316,7 +316,7 @@ def build_social_posts(projects: List[Dict[str, Any]], total_posts: int) -> List
                 "shares": random.randint(0, 500),
                 "asset_codes": [symbol],
                 "primary_asset": symbol,
-                "hashtags": [symbol, "LumenPulse", "synthetic"],
+                "hashtags": [symbol, "VanGuard", "synthetic"],
                 "sentiment_score": sentiment_score,
                 "positive_score": round(max(0.0, sentiment_score), 3),
                 "negative_score": round(max(0.0, -sentiment_score), 3),

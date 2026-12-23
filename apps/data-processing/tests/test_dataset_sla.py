@@ -63,19 +63,19 @@ def test_evaluate_dataset_slas_publishes_current_and_target_metrics():
 
     assert breaches == []
     assert REGISTRY.get_sample_value(
-        "lumenpulse_ingestion_dataset_freshness_seconds",
+        "vanguard_ingestion_dataset_freshness_seconds",
         {"dataset": "price_ticks"},
     ) == 120.0
     assert REGISTRY.get_sample_value(
-        "lumenpulse_ingestion_dataset_completeness_ratio",
+        "vanguard_ingestion_dataset_completeness_ratio",
         {"dataset": "price_ticks"},
     ) == pytest.approx(0.995)
     assert REGISTRY.get_sample_value(
-        "lumenpulse_ingestion_dataset_freshness_target_seconds",
+        "vanguard_ingestion_dataset_freshness_target_seconds",
         {"dataset": "price_ticks"},
     ) == 900.0
     assert REGISTRY.get_sample_value(
-        "lumenpulse_ingestion_dataset_completeness_target_ratio",
+        "vanguard_ingestion_dataset_completeness_target_ratio",
         {"dataset": "price_ticks"},
     ) == pytest.approx(0.99)
 
@@ -93,7 +93,7 @@ def test_evaluate_dataset_slas_returns_freshness_and_completeness_breaches():
     assert breach_types == {"freshness", "completeness"}
     assert all(breach.severity == "critical" for breach in breaches)
     assert REGISTRY.get_sample_value(
-        "lumenpulse_ingestion_dataset_sla_breach",
+        "vanguard_ingestion_dataset_sla_breach",
         {
             "dataset": "news_articles",
             "sla_type": "freshness",

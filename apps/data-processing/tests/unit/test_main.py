@@ -30,7 +30,7 @@ class TestMain:
     @pytest.mark.unit
     def test_string_operations(self):
         """Test string operations for data processing."""
-        test_string = "LumenPulse"
-        assert test_string.lower() == "lumenpulse"
-        assert test_string.upper() == "LUMENPULSE"
+        test_string = "VanGuard"
+        assert test_string.lower() == "vanguard"
+        assert test_string.upper() == "VANGUARD"
         assert len(test_string) == 10

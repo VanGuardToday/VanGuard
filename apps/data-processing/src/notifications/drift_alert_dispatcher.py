@@ -34,7 +34,7 @@ from src.utils.metrics import (
     DRIFT_ALERTS_DELIVERED_TOTAL,
 )
 
-logger = setup_logger("lumenpulse.drift_alerts")
+logger = setup_logger("vanguard.drift_alerts")
 
 # Alert types routed by this dispatcher, used as suppression rule keys.
 FEATURE_DRIFT_ALERT_TYPE = "feature_drift"

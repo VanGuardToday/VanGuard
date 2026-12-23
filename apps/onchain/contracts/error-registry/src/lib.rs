@@ -1,4 +1,4 @@
-//! Standardized Error Code Registry for LumenPulse Contracts
+//! Standardized Error Code Registry for VanGuard Contracts
 //!
 //! This module defines a documented allocation scheme that assigns each contract
 //! a distinct error code range. This prevents overlapping error codes across
@@ -31,7 +31,7 @@
 //! | 11 | project_registry | 11000-11999 | 11000, 11001, 11002 |
 //! | 12 | protocol_registry | 12000-12999 | 12000, 12001, 12002 |
 //! | 13 | notification_broker | 13000-13999 | 13000, 13001, 13002 |
-//! | 14 | lumenpulse_curation | 14000-14999 | 14000, 14001, 14002 |
+//! | 14 | vanguard_curation | 14000-14999 | 14000, 14001, 14002 |
 //! | 15 | feature_flags | 15000-15999 | 15000, 15001, 15002 |
 //! | 16 | idempotency_guard | 16000-16999 | 16000, 16001, 16002 |
 //! | 17 | reentrancy_guard | 17000-17999 | 17000, 17001, 17002 |
@@ -96,7 +96,7 @@ pub enum ContractId {
     ProjectRegistry = 11,
     ProtocolRegistry = 12,
     NotificationBroker = 13,
-    LumenpulseCuration = 14,
+    VanguardCuration = 14,
     FeatureFlags = 15,
     IdempotencyGuard = 16,
     ReentrancyGuard = 17,
@@ -129,7 +129,7 @@ impl ContractId {
             ContractId::ProjectRegistry => "project_registry",
             ContractId::ProtocolRegistry => "protocol_registry",
             ContractId::NotificationBroker => "notification_broker",
-            ContractId::LumenpulseCuration => "lumenpulse_curation",
+            ContractId::VanguardCuration => "vanguard_curation",
             ContractId::FeatureFlags => "feature_flags",
             ContractId::IdempotencyGuard => "idempotency_guard",
             ContractId::ReentrancyGuard => "reentrancy_guard",
@@ -157,7 +157,7 @@ impl ContractId {
             ContractId::ProjectRegistry,
             ContractId::ProtocolRegistry,
             ContractId::NotificationBroker,
-            ContractId::LumenpulseCuration,
+            ContractId::VanguardCuration,
             ContractId::FeatureFlags,
             ContractId::IdempotencyGuard,
             ContractId::ReentrancyGuard,

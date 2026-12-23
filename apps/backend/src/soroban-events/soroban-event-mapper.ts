@@ -28,7 +28,7 @@ import {
 // (`contractId`, captured separately by the indexer) disambiguates which
 // contract fired it. Do not key this map by a symbol a contract doesn't
 // actually publish (see issue #1231 — a prior `CURATION_EVENT_MAP` here
-// assumed `lumenpulse-curation` used short symbol topics like
+// assumed `vanguard-curation` used short symbol topics like
 // `proposed`/`voted`; it never did, so those events were silently
 // unmapped since they were introduced).
 const RAW_EVENT_MAP: Record<string, CanonicalEventType> = {

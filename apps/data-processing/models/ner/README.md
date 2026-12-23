@@ -30,7 +30,7 @@ the service never resolves a floating "latest".
    downloads and vendors the new exact version and fails the build on mismatch.
 
 ```bash
-docker build -f apps/data-processing/Dockerfile -t lumenpulse-data-processing apps/data-processing
+docker build -f apps/data-processing/Dockerfile -t vanguard-data-processing apps/data-processing
 ```
 
 ## Verifying at runtime

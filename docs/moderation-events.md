@@ -4,7 +4,7 @@ This document describes the moderation decision event stream for downstream cons
 
 ## Overview
 
-The LumenPulse backend publishes structured events to a BullMQ queue whenever a moderation decision state changes. Downstream services and dashboards can subscribe to this queue to react to moderation decisions without polling the API.
+The VanGuard backend publishes structured events to a BullMQ queue whenever a moderation decision state changes. Downstream services and dashboards can subscribe to this queue to react to moderation decisions without polling the API.
 
 ## Event Schema
 

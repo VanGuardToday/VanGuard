@@ -11,9 +11,9 @@
 **Steps:**
 1. Connect a Stellar wallet via Freighter
 2. Verify these keys exist in `localStorage` (via DevTools → Application → Local Storage):
-   - `lumenpulse_wallet_previously_connected` = `"true"`
-   - `lumenpulse_wallet_last_address` = `"<your-public-key>"`
-   - `lumenpulse_watchlist_<your-public-key>` (after saving at least one project to watchlist)
+   - `vanguard_wallet_previously_connected` = `"true"`
+   - `vanguard_wallet_last_address` = `"<your-public-key>"`
+   - `vanguard_watchlist_<your-public-key>` (after saving at least one project to watchlist)
    - `activeWalletId`
 3. Click the disconnect button in the UI header
 4. Verify all of the above keys are **removed** from `localStorage`
@@ -82,7 +82,7 @@
 4. Verify the app does **not** show "previously_connected" banner/status
 5. Verify the button shows "Connect Wallet", not "Reconnect"
 
-**Expected:** Disconnect fully resets the persisted `lumenpulse_wallet_previously_connected` flag.
+**Expected:** Disconnect fully resets the persisted `vanguard_wallet_previously_connected` flag.
 
 ---
 

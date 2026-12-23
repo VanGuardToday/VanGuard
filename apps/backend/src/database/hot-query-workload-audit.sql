@@ -1,5 +1,5 @@
 -- =============================================================================
--- Lumenpulse Database Index & Hot Query Workload Audit Script
+-- Vanguard Database Index & Hot Query Workload Audit Script
 -- Issue #1422: Audit database indexes against hot queries (Wave 9)
 -- =============================================================================
 -- This script contains:

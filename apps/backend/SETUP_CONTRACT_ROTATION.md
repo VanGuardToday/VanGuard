@@ -49,7 +49,7 @@ DB_HOST=localhost
 DB_PORT=5432
 DB_USERNAME=postgres
 DB_PASSWORD=your_password
-DB_DATABASE=lumenpulse
+DB_DATABASE=vanguard
 
 # Stellar Configuration (existing)
 STELLAR_NETWORK=testnet  # or mainnet
@@ -210,7 +210,7 @@ npm run start:dev
 npm run typeorm migration:show  # Should show migrations
 
 # Or check directly
-psql -h localhost -U postgres -d lumenpulse -c "SELECT COUNT(*) FROM audit_logs;"
+psql -h localhost -U postgres -d vanguard -c "SELECT COUNT(*) FROM audit_logs;"
 ```
 
 ### Step 3: Test Stellar Connection
@@ -261,7 +261,7 @@ curl -X POST http://localhost:3000/v1/stellar/admin/rotate-contract-ids \
 ### Step 6: Verify Audit Logging
 ```bash
 # Check audit logs were created
-psql -h localhost -U postgres -d lumenpulse << EOF
+psql -h localhost -U postgres -d vanguard << EOF
 SELECT action, userId, metadata 
 FROM audit_logs 
 WHERE action = 'contracts.rotate_testnet' 
@@ -343,10 +343,10 @@ curl http://localhost:3000/v1/health
 ### Issue: Audit Logs Not Created
 ```bash
 # Check audit_logs table exists
-psql -h localhost -U postgres -d lumenpulse -c "\dt audit_logs"
+psql -h localhost -U postgres -d vanguard -c "\dt audit_logs"
 
 # Check table is empty
-psql -h localhost -U postgres -d lumenpulse -c "SELECT COUNT(*) FROM audit_logs"
+psql -h localhost -U postgres -d vanguard -c "SELECT COUNT(*) FROM audit_logs"
 
 # Check for database errors in application logs
 tail -f logs/application.log | grep -i audit

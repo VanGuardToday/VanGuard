@@ -97,7 +97,7 @@ rather than mutating the existing struct in place — consistent with how
 
 ### 4. Two contracts adopt the pattern now
 
-`treasury::events` (12 events) and `lumenpulse-curation::events` (5 events)
+`treasury::events` (12 events) and `vanguard-curation::events` (5 events)
 — both contracts that already isolate their event definitions in a
 dedicated `events.rs` module — are fully migrated to the pattern in this
 change, and serve as the copy-from reference for new events elsewhere in
@@ -122,7 +122,7 @@ two contracts or any other.
 - New public dependency: `event-versioning`, path-dependable by any
   contract crate (`event-versioning = { path = "../event-versioning" }`),
   added to the workspace `members` list.
-- `treasury` and `lumenpulse-curation` events now carry one additional topic
+- `treasury` and `vanguard-curation` events now carry one additional topic
   (`version: u32`) that they didn't before. This is a topic-shape change
   for their existing events: off-chain indexers for these two contracts
   should expect the extra topic once this change deploys. Existing
@@ -130,5 +130,5 @@ two contracts or any other.
   workspace that assert on it, are unaffected — the version topic is
   additional, not a replacement.
 - No changes to any publish helper's public signature; callers in
-  `treasury::lib`, `treasury::multisig`, and `lumenpulse-curation::lib`
+  `treasury::lib`, `treasury::multisig`, and `vanguard-curation::lib`
   needed no changes.

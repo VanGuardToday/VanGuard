@@ -2,7 +2,7 @@
 
 ## Summary
 
-Successfully implemented both GitHub issues for the Lumenpulse Mobile app:
+Successfully implemented both GitHub issues for the Vanguard Mobile app:
 
 ### Issue #533 - Accessibility Pass (150 points) ✅
 - **400+** accessibility attributes added across all screens

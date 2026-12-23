@@ -114,7 +114,7 @@ After a signed build:
 ```sh
 cd apps/mobile
 npm run size:record-binary -- android=android/app/build/outputs/bundle/release/app-release.aab
-npm run size:record-binary -- ios=/path/to/Lumenpulse.ipa
+npm run size:record-binary -- ios=/path/to/Vanguard.ipa
 ```
 
 That fills the `binary` block in `mobile-baseline.json`, which the report then
@@ -145,7 +145,7 @@ same reason - they are platform peers pulled in by configuration rather than by
 | `react-native-safe-area-context`                      | Peer of `react-native-screens` and the navigation stack.                                                 |
 | `react-native-worklets`, `react-native-worklets-core` | Peer dependencies of `react-native-reanimated` under the new architecture (`newArchEnabled: true`).      |
 | `expo-dev-client`                                     | Dev builds only; not imported by application code but needed for `expo run:*`.                           |
-| `lumenpulse` (`file:../..`)                           | The monorepo root; Metro resolves the workspace through it (see the comment in `mobile.yml`).            |
+| `vanguard` (`file:../..`)                           | The monorepo root; Metro resolves the workspace through it (see the comment in `mobile.yml`).            |
 
 ### Removed as unused
 

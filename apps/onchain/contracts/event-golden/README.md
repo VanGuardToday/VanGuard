@@ -27,7 +27,7 @@ calls `event_golden::assert_golden(...)`.
 It is used by:
 
 - `contracts/treasury/src/golden.rs` — 13 events.
-- `contracts/lumenpulse-curation/src/golden.rs` — 5 events.
+- `contracts/vanguard-curation/src/golden.rs` — 5 events.
 - `apps/backend/src/soroban-events/event-golden-fixtures.spec.ts` — consumes
   the same fixtures to prove the backend mapper still recognises every event.
 
@@ -80,7 +80,7 @@ events can be added here.
    ```sh
    cd apps/onchain
    UPDATE_GOLDEN=1 cargo test -p treasury
-   UPDATE_GOLDEN=1 cargo test -p lumenpulse-community-curation
+   UPDATE_GOLDEN=1 cargo test -p vanguard-community-curation
    ```
 
    Regeneration writes a new `<event>.v<N>.json`. It **refuses** to overwrite

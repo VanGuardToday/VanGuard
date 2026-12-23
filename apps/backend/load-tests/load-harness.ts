@@ -80,7 +80,7 @@ export class LoadHarness {
         {
           method: scenario.method,
           headers: {
-            'User-Agent': 'LumenPulse-LoadHarness/1.0',
+            'User-Agent': 'VanGuard-LoadHarness/1.0',
             ...scenario.headers,
           },
         },

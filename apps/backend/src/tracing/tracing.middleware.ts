@@ -32,7 +32,7 @@ export class TracingMiddleware implements NestMiddleware {
         'http.target': req.url,
         'http.host': req.headers.host,
         'http.user_agent': req.headers['user-agent'],
-        'lumenpulse.correlation_id': correlationId,
+        'vanguard.correlation_id': correlationId,
       },
     });
 

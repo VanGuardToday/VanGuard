@@ -147,7 +147,7 @@ describe('Theme Initialization Script', () => {
 
     it('should apply stored light preference', () => {
       // Stored preference is light
-      mockLocalStorage['lumenpulse-theme-preference'] = 'light';
+      mockLocalStorage['vanguard-theme-preference'] = 'light';
 
       // Execute the script
       const script = getThemeInitScript();
@@ -159,7 +159,7 @@ describe('Theme Initialization Script', () => {
 
     it('should apply stored dark preference', () => {
       // Stored preference is dark
-      mockLocalStorage['lumenpulse-theme-preference'] = 'dark';
+      mockLocalStorage['vanguard-theme-preference'] = 'dark';
 
       // Execute the script
       const script = getThemeInitScript();
@@ -171,7 +171,7 @@ describe('Theme Initialization Script', () => {
 
     it('should detect system theme when preference is system and system is dark', () => {
       // Stored preference is system
-      mockLocalStorage['lumenpulse-theme-preference'] = 'system';
+      mockLocalStorage['vanguard-theme-preference'] = 'system';
       
       // System prefers dark
       mockMatchMedia.mockReturnValue({ matches: true });
@@ -186,7 +186,7 @@ describe('Theme Initialization Script', () => {
 
     it('should detect system theme when preference is system and system is light', () => {
       // Stored preference is system
-      mockLocalStorage['lumenpulse-theme-preference'] = 'system';
+      mockLocalStorage['vanguard-theme-preference'] = 'system';
       
       // System prefers light
       mockMatchMedia.mockReturnValue({ matches: false });
@@ -201,7 +201,7 @@ describe('Theme Initialization Script', () => {
 
     it('should default to system (light) when stored preference is invalid', () => {
       // Invalid stored preference
-      mockLocalStorage['lumenpulse-theme-preference'] = 'invalid-value';
+      mockLocalStorage['vanguard-theme-preference'] = 'invalid-value';
       
       // System prefers light
       mockMatchMedia.mockReturnValue({ matches: false });
@@ -233,7 +233,7 @@ describe('Theme Initialization Script', () => {
 
     it('should handle matchMedia errors gracefully', () => {
       // Stored preference is system
-      mockLocalStorage['lumenpulse-theme-preference'] = 'system';
+      mockLocalStorage['vanguard-theme-preference'] = 'system';
       
       // Mock matchMedia to throw error
       global.window.matchMedia = vi.fn(() => {

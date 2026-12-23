@@ -1,11 +1,11 @@
-const CACHE_NAME = 'lumenpulse-v1';
+const CACHE_NAME = 'vanguard-v1';
 const urlsToCache = [
   '/',
   '/news',
   '/dashboard',
   '/community',
-  '/assets/lumenpulse-03.png',
-  '/assets/lumenpulse-04.svg',
+  '/assets/vanguard-03.png',
+  '/assets/vanguard-04.svg',
   '/assets/globe-texture.jpg',
   '/manifest.json'
 ];
@@ -66,8 +66,8 @@ self.addEventListener('sync', (event) => {
 self.addEventListener('push', (event) => {
   const options = {
     body: event.data ? event.data.text() : 'New crypto news available!',
-    icon: '/assets/lumenpulse-03.png',
-    badge: '/assets/lumenpulse-03.png',
+    icon: '/assets/vanguard-03.png',
+    badge: '/assets/vanguard-03.png',
     vibrate: [100, 50, 100],
     data: {
       dateOfArrival: Date.now(),
@@ -77,18 +77,18 @@ self.addEventListener('push', (event) => {
       {
         action: 'explore',
         title: 'View News',
-        icon: '/assets/lumenpulse-03.png'
+        icon: '/assets/vanguard-03.png'
       },
       {
         action: 'close',
         title: 'Close',
-        icon: '/assets/lumenpulse-03.png'
+        icon: '/assets/vanguard-03.png'
       }
     ]
   };
 
   event.waitUntil(
-    self.registration.showNotification('LumenPulse', options)
+    self.registration.showNotification('VanGuard', options)
   );
 });
 

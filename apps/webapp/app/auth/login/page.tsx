@@ -40,8 +40,8 @@ export default function LoginPage() {
                 style={{ zIndex: 50, isolation: "isolate" }}
               >
                 <Image
-                  src="/assets/lumenpulse-04.svg"
-                  alt="LumenPulse"
+                  src="/assets/vanguard-04.svg"
+                  alt="VanGuard"
                   width={240}
                   height={82}
                   className="h-16 md:h-24 w-auto"

@@ -218,7 +218,7 @@ def print_summary(manifest: Dict[str, Any]) -> None:
     kpi_sets = manifest.get("kpi_datasets") or []
 
     print(f"\n{'='*60}")
-    print(f"  LumenPulse Feature Lineage Manifest  v{manifest.get('manifest_version', '?')}")
+    print(f"  VanGuard Feature Lineage Manifest  v{manifest.get('manifest_version', '?')}")
     print(f"  Module : {manifest.get('module', '?')}  |  Project : {manifest.get('project', '?')}")
     print(f"{'='*60}\n")
 
@@ -255,7 +255,7 @@ def print_entry(manifest: Dict[str, Any], entry_id: str) -> None:
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Validate and inspect the LumenPulse feature lineage manifest.",
+        description="Validate and inspect the VanGuard feature lineage manifest.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )

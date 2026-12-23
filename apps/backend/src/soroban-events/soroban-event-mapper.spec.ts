@@ -58,7 +58,7 @@ describe('mapSorobanEvent', () => {
     });
   });
 
-  // Regression test for issue #1231: `lumenpulse-curation` publishes its
+  // Regression test for issue #1231: `vanguard-curation` publishes its
   // events via `#[contractevent]` like every other contract in this
   // workspace, so the real on-chain topic is `to_snake_case` of the struct
   // name (`project_proposed_event`, from struct `ProjectProposedEvent`),
@@ -66,7 +66,7 @@ describe('mapSorobanEvent', () => {
   // keyed a separate `CURATION_EVENT_MAP` by the short symbol, which never
   // matched anything the contract actually emitted — these events were
   // silently unmapped from day one.
-  it('maps project_proposed_event (lumenpulse-curation) to project.proposed', () => {
+  it('maps project_proposed_event (vanguard-curation) to project.proposed', () => {
     const result = mapSorobanEvent('project_proposed_event');
     expect(result).toEqual({
       canonicalType: CanonicalEventType.PROJECT_PROPOSED,
@@ -90,7 +90,7 @@ describe('mapSorobanEvent', () => {
     expect(mapSorobanEvent('expired')).toBeNull();
   });
 
-  it('maps proposal_expired_event (treasury + contributor_registry + lumenpulse-curation) to governance.proposal_expired', () => {
+  it('maps proposal_expired_event (treasury + contributor_registry + vanguard-curation) to governance.proposal_expired', () => {
     const result = mapSorobanEvent('proposal_expired_event');
     expect(result).toEqual({
       canonicalType: CanonicalEventType.GOVERNANCE_PROPOSAL_EXPIRED,

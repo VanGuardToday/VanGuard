@@ -2,7 +2,7 @@
 
 ## Overview
 
-LumenPulse uses **URI-based versioning** (`/v1/`, `/v2/`, etc.) powered by
+VanGuard uses **URI-based versioning** (`/v1/`, `/v2/`, etc.) powered by
 NestJS's built-in versioning support. This document defines how contributors
 introduce new versions and deprecate old ones without breaking existing clients.
 

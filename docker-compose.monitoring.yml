@@ -6,12 +6,12 @@
 #
 # Alert destinations are read from files under monitoring/secrets/ (see
 # docs/MONITORING.md); nothing secret is committed.
-name: lumenpulse
+name: vanguard
 
 services:
   prometheus:
     image: prom/prometheus:v2.53.0
-    container_name: lumenpulse-prometheus
+    container_name: vanguard-prometheus
     restart: unless-stopped
     command:
       - --config.file=/etc/prometheus/prometheus.yml
@@ -35,7 +35,7 @@ services:
 
   alertmanager:
     image: prom/alertmanager:v0.27.0
-    container_name: lumenpulse-alertmanager
+    container_name: vanguard-alertmanager
     restart: unless-stopped
     command:
       - --config.file=/etc/alertmanager/alertmanager.yml
@@ -55,7 +55,7 @@ services:
 
   grafana:
     image: grafana/grafana:11.1.0
-    container_name: lumenpulse-grafana
+    container_name: vanguard-grafana
     restart: unless-stopped
     ports:
       - "${GRAFANA_HOST_PORT:-3002}:3000"

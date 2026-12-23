@@ -18,7 +18,7 @@ python scripts/export_qa_datasets.py --start-ledger 1000 --end-ledger 2000 --dat
 
 # Override database URL
 python scripts/export_qa_datasets.py --start-ledger 1000 --end-ledger 2000 \
-  --database-url postgresql://user:pass@host:5432/lumenpulse
+  --database-url postgresql://user:pass@host:5432/vanguard
 ```
 
 The script reads `DATABASE_URL` from the environment if `--database-url` is not provided.

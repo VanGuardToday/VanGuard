@@ -80,12 +80,12 @@ describe('FeatureFlagGuard', () => {
       (flags.isEnabled as jest.Mock).mockResolvedValue(true);
 
       await guard.canActivate(
-        contextFor({ user: { id: '', email: 'service@lumenpulse.com' } }),
+        contextFor({ user: { id: '', email: 'service@vanguard.com' } }),
       );
 
       expect(flags.isEnabled).toHaveBeenCalledWith('some.flag', {
         request: expect.any(Object),
-        principalId: 'service@lumenpulse.com',
+        principalId: 'service@vanguard.com',
       });
     });
 

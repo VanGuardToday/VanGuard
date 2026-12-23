@@ -11,7 +11,7 @@ import { ThemePreference, ResolvedTheme, ThemeTransitionConfig } from '@/types/t
  * Default localStorage key for storing theme preference
  * Requirements: 3.1, 3.3
  */
-export const DEFAULT_STORAGE_KEY = 'lumenpulse-theme-preference';
+export const DEFAULT_STORAGE_KEY = 'vanguard-theme-preference';
 
 /**
  * Default theme preference when no stored preference exists

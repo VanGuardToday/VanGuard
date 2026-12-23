@@ -30,10 +30,10 @@ from src.ml.serving_cost import (
     record_promotion,
 )
 
-_INFERENCES_METRIC = "lumenpulse_serving_inferences_total"
-_COST_METRIC = "lumenpulse_serving_compute_cost_usd_total"
-_PER_1K_METRIC = "lumenpulse_serving_model_cost_per_1k_inferences_usd"
-_PROMOTION_DELTA_METRIC = "lumenpulse_serving_promotion_cost_delta_usd_per_1k"
+_INFERENCES_METRIC = "vanguard_serving_inferences_total"
+_COST_METRIC = "vanguard_serving_compute_cost_usd_total"
+_PER_1K_METRIC = "vanguard_serving_model_cost_per_1k_inferences_usd"
+_PROMOTION_DELTA_METRIC = "vanguard_serving_promotion_cost_delta_usd_per_1k"
 
 
 @pytest.fixture(autouse=True)
@@ -432,10 +432,10 @@ def test_cost_metrics_are_exposed_on_metrics_endpoint(monkeypatch):
     assert resp.status_code == 200
     text = resp.text
     # Exported alongside the stage-level profiling from #1454 (same registry).
-    assert "lumenpulse_serving_inferences_total" in text
-    assert "lumenpulse_serving_compute_cost_usd_total" in text
-    assert "lumenpulse_serving_cost_per_1k_inferences_usd" in text
-    assert "lumenpulse_serving_path_cost_usd_total" in text
+    assert "vanguard_serving_inferences_total" in text
+    assert "vanguard_serving_compute_cost_usd_total" in text
+    assert "vanguard_serving_cost_per_1k_inferences_usd" in text
+    assert "vanguard_serving_path_cost_usd_total" in text
 
 
 def test_report_is_json_serialisable():

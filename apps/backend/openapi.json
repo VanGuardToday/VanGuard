@@ -29509,7 +29509,7 @@
             "in": "query",
             "description": "Input text to resolve into known projects/assets/ecosystem entities",
             "schema": {
-              "example": "LumenPulse project tracks XLM and USDC in the Stellar ecosystem.",
+              "example": "VanGuard project tracks XLM and USDC in the Stellar ecosystem.",
               "type": "string"
             }
           },
@@ -44078,8 +44078,8 @@
     }
   },
   "info": {
-    "title": "LumenPulse API",
-    "description": "Comprehensive API documentation for LumenPulse - A decentralized crypto news aggregator and portfolio management platform built on Stellar blockchain.\n\n## Authentication\n- **JWT-auth**: `Authorization: Bearer <jwt>` obtained from `POST /auth/login`. Required on every operation that lists it under *security*.\n- **api-key**: `X-API-Key: <key>` for trusted service callers (contract admin operations).\n- **webhook-signature**: HMAC signature headers on inbound webhook deliveries; see the individual operations for the timestamp and nonce headers they also require.\n\n## Idempotency\nEvery `POST`, `PUT`, `PATCH` and `DELETE` accepts an optional `Idempotency-Key` header. A repeated key with the same body replays the stored response for 24h; the same key with a different body returns **422**; a key still executing after the wait window returns **409**.\n\n## Errors\nEvery non-2xx response uses the `ErrorResponseDto` envelope (`code`, `message`, optional `details`, `requestId`).\n\n## Correlation\nSend `X-Request-Id` to propagate your own correlation id; otherwise one is generated. It is echoed on every response.",
+    "title": "VanGuard API",
+    "description": "Comprehensive API documentation for VanGuard - A decentralized crypto news aggregator and portfolio management platform built on Stellar blockchain.\n\n## Authentication\n- **JWT-auth**: `Authorization: Bearer <jwt>` obtained from `POST /auth/login`. Required on every operation that lists it under *security*.\n- **api-key**: `X-API-Key: <key>` for trusted service callers (contract admin operations).\n- **webhook-signature**: HMAC signature headers on inbound webhook deliveries; see the individual operations for the timestamp and nonce headers they also require.\n\n## Idempotency\nEvery `POST`, `PUT`, `PATCH` and `DELETE` accepts an optional `Idempotency-Key` header. A repeated key with the same body replays the stored response for 24h; the same key with a different body returns **422**; a key still executing after the wait window returns **409**.\n\n## Errors\nEvery non-2xx response uses the `ErrorResponseDto` envelope (`code`, `message`, optional `details`, `requestId`).\n\n## Correlation\nSend `X-Request-Id` to propagate your own correlation id; otherwise one is generated. It is echoed on every response.",
     "version": "1.0",
     "contact": {}
   },
@@ -44147,7 +44147,7 @@
       "description": "Development"
     },
     {
-      "url": "https://api.lumenpulse.io",
+      "url": "https://api.vanguard.io",
       "description": "Production"
     }
   ],
@@ -47365,7 +47365,7 @@
             "type": "string",
             "format": "uri",
             "description": "HTTPS URL where webhook POST payloads will be delivered",
-            "example": "https://partner.example.com/webhooks/lumenpulse"
+            "example": "https://partner.example.com/webhooks/vanguard"
           },
           "eventTypes": {
             "minItems": 1,
@@ -49872,7 +49872,7 @@
           },
           "name": {
             "type": "string",
-            "example": "LumenPulse"
+            "example": "VanGuard"
           },
           "ownerPublicKey": {
             "type": "string",
@@ -50013,11 +50013,11 @@
           },
           "name": {
             "type": "string",
-            "example": "LumenPulse Wallet"
+            "example": "VanGuard Wallet"
           },
           "matchedMention": {
             "type": "string",
-            "example": "lumenpulse"
+            "example": "vanguard"
           }
         },
         "required": [
@@ -50162,7 +50162,7 @@
             "type": "string",
             "nullable": true,
             "description": "Identifier of the user who last changed this flag",
-            "example": "admin@lumenpulse.com"
+            "example": "admin@vanguard.com"
           },
           "createdAt": {
             "format": "date-time",
@@ -50244,7 +50244,7 @@
             "type": "string",
             "nullable": true,
             "description": "Actor who requested the change",
-            "example": "admin@lumenpulse.com"
+            "example": "admin@vanguard.com"
           },
           "changedAt": {
             "format": "date-time",
@@ -50361,7 +50361,7 @@
             "description": "Principal IDs always granted the flag, overriding `rolloutPercentage`.",
             "example": [
               "user-123",
-              "qa@lumenpulse.com"
+              "qa@vanguard.com"
             ],
             "type": "array",
             "items": {
@@ -50402,7 +50402,7 @@
           "changedBy": {
             "type": "string",
             "description": "Identifier of the user who changed this flag. Only used when the request has no authenticated user; otherwise the JWT identity is recorded so the audit trail cannot be spoofed.",
-            "example": "admin@lumenpulse.com"
+            "example": "admin@vanguard.com"
           }
         },
         "required": [
@@ -51953,7 +51953,7 @@
           "actorEmail": {
             "type": "string",
             "nullable": true,
-            "example": "admin@lumenpulse.io"
+            "example": "admin@vanguard.io"
           },
           "createdAt": {
             "format": "date-time",

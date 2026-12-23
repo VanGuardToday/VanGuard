@@ -2,7 +2,7 @@
 
 ## Overview
 
-In Lumenpulse, a single user or system action can traverse multiple distributed components:
+In Vanguard, a single user or system action can traverse multiple distributed components:
 1. **HTTP Inbound API Gateway / Controllers**
 2. **Transactional Outbox Table & Dispatcher**
 3. **Queue Workers (BullMQ)**

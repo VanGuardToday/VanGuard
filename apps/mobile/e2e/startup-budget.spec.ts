@@ -35,8 +35,8 @@ async function waitForAppInteractive(page: Page): Promise<void> {
   // Marker view is intentionally 0×0 (not user-visible); Playwright treats it as hidden.
   await page.waitForFunction(
     () => {
-      const boot = (globalThis as { __LUMENPULSE_STARTUP__?: { timeToInteractiveMs: number | null } })
-        .__LUMENPULSE_STARTUP__;
+      const boot = (globalThis as { __VANGUARD_STARTUP__?: { timeToInteractiveMs: number | null } })
+        .__VANGUARD_STARTUP__;
       return boot?.timeToInteractiveMs != null;
     },
     { timeout: 20_000 },
@@ -50,12 +50,12 @@ async function timeToInteractiveMs(page: Page): Promise<number> {
     const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
     const boot = (
       globalThis as {
-        __LUMENPULSE_STARTUP__?: {
+        __VANGUARD_STARTUP__?: {
           timeToInteractiveMs: number | null;
           phases?: { timeToInteractive?: number };
         };
       }
-    ).__LUMENPULSE_STARTUP__;
+    ).__VANGUARD_STARTUP__;
     const ttiWall = boot?.phases?.timeToInteractive;
     if (nav && ttiWall != null) {
       const navigationStartWall = performance.timeOrigin + nav.startTime;

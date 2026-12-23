@@ -35,7 +35,7 @@ service never resolves a floating "latest".
    mismatch.
 
 ```bash
-docker build -f apps/data-processing/Dockerfile -t lumenpulse-data-processing apps/data-processing
+docker build -f apps/data-processing/Dockerfile -t vanguard-data-processing apps/data-processing
 ```
 
 ## Verifying at runtime

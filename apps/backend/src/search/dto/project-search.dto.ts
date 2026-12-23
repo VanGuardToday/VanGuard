@@ -42,7 +42,7 @@ export class ProjectSearchItemDto {
   @ApiProperty({ example: 1 })
   projectId: number;
 
-  @ApiProperty({ example: 'LumenPulse' })
+  @ApiProperty({ example: 'VanGuard' })
   name: string;
 
   @ApiProperty({

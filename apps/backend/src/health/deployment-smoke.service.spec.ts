@@ -18,9 +18,9 @@ const { config } = require('../lib/config');
 const REQUIRED_ENV = {
   DB_HOST: 'localhost',
   DB_PORT: '5432',
-  DB_USERNAME: 'lumenpulse',
+  DB_USERNAME: 'vanguard',
   DB_PASSWORD: 'super-secret-password',
-  DB_DATABASE: 'lumenpulse',
+  DB_DATABASE: 'vanguard',
   PORT: '3000',
   JWT_SECRET: 'super-secret-jwt',
   STELLAR_SERVER_SECRET: 'SBSECRETSECRETSECRET',
@@ -101,7 +101,7 @@ describe('DeploymentSmokeService', () => {
 
   it('accepts DB_NAME as the DB_DATABASE fallback', async () => {
     delete process.env.DB_DATABASE;
-    process.env.DB_NAME = 'lumenpulse';
+    process.env.DB_NAME = 'vanguard';
 
     const report = await service.getSmokeReport();
 
@@ -147,7 +147,7 @@ describe('DeploymentSmokeService', () => {
   it('reports a fixed message instead of the driver error when the database is down', async () => {
     dataSource.query.mockRejectedValue(
       new Error(
-        'connect ECONNREFUSED postgres://lumenpulse:super-secret-password@10.0.0.4:5432',
+        'connect ECONNREFUSED postgres://vanguard:super-secret-password@10.0.0.4:5432',
       ),
     );
 

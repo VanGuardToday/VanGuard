@@ -42,9 +42,9 @@ RUN python -c "from transformers import AutoModelForSequenceClassification, Auto
 ###############################################################################
 FROM python:3.9-slim
 
-LABEL org.opencontainers.image.title="lumenpulse-data-processing" \
-      org.opencontainers.image.description="Lumenpulse data-processing service (slim, hash-pinned)" \
-      org.opencontainers.image.source="https://github.com/Pulsefy/Lumenpulse"
+LABEL org.opencontainers.image.title="vanguard-data-processing" \
+      org.opencontainers.image.description="Vanguard data-processing service (slim, hash-pinned)" \
+      org.opencontainers.image.source="https://github.com/Pulsefy/Vanguard"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

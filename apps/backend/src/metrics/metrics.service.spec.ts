@@ -79,20 +79,20 @@ describe('MetricsService', () => {
 
   // Data-pipeline: articles //
 
-  it('recordArticleProcessed() increments lumenpulse_articles_processed_total', async () => {
+  it('recordArticleProcessed() increments vanguard_articles_processed_total', async () => {
     service.recordArticleProcessed('coindesk', 'success');
     service.recordArticleProcessed('coindesk', 'duplicate');
     const output = await service.getMetrics();
-    expect(output).toContain('lumenpulse_articles_processed_total');
+    expect(output).toContain('vanguard_articles_processed_total');
   });
 
   // Data-pipeline: sentiment //
 
-  it('recordSentimentScore() updates the lumenpulse_sentiment_score gauge', async () => {
+  it('recordSentimentScore() updates the vanguard_sentiment_score gauge', async () => {
     service.recordSentimentScore(0.8, 'coindesk');
     service.recordSentimentScore(0.2, 'coindesk');
     const output = await service.getMetrics();
-    expect(output).toContain('lumenpulse_sentiment_score');
+    expect(output).toContain('vanguard_sentiment_score');
     // Rolling average of 0.8 and 0.2 = 0.5
     expect(output).toContain('0.5');
   });
@@ -102,7 +102,7 @@ describe('MetricsService', () => {
   it('recordModelInference() adds an observation to the histogram', async () => {
     service.recordModelInference(0.042, 'finbert-v2', 'sentiment');
     const output = await service.getMetrics();
-    expect(output).toContain('lumenpulse_model_inference_duration_seconds');
+    expect(output).toContain('vanguard_model_inference_duration_seconds');
   });
 
   it('startInferenceTimer() returns a callable that records duration', async () => {
@@ -111,25 +111,25 @@ describe('MetricsService', () => {
     await new Promise((r) => setTimeout(r, 5));
     end();
     const output = await service.getMetrics();
-    expect(output).toContain('lumenpulse_model_inference_duration_seconds_sum');
+    expect(output).toContain('vanguard_model_inference_duration_seconds_sum');
   });
 
   // Data-pipeline: anomalies //
 
-  it('recordAnomalyDetected() increments lumenpulse_anomalies_detected_total', async () => {
+  it('recordAnomalyDetected() increments vanguard_anomalies_detected_total', async () => {
     service.recordAnomalyDetected('price_spike', 'high');
     service.recordAnomalyDetected('sentiment_shift', 'low');
     const output = await service.getMetrics();
-    expect(output).toContain('lumenpulse_anomalies_detected_total');
+    expect(output).toContain('vanguard_anomalies_detected_total');
   });
 
   // Data-pipeline: fetch errors //
 
-  it('recordFetchError() increments lumenpulse_fetch_errors_total', async () => {
+  it('recordFetchError() increments vanguard_fetch_errors_total', async () => {
     service.recordFetchError('cointelegraph', '429');
     service.recordFetchError('reuters', 'TIMEOUT');
     const output = await service.getMetrics();
-    expect(output).toContain('lumenpulse_fetch_errors_total');
+    expect(output).toContain('vanguard_fetch_errors_total');
   });
 
   // Scheduled-job metrics //
@@ -143,10 +143,10 @@ describe('MetricsService', () => {
       startedAt,
     );
     const output = await service.getMetrics();
-    expect(output).toContain('lumenpulse_scheduler_job_runs_total');
-    expect(output).toContain('lumenpulse_scheduler_job_duration_seconds');
+    expect(output).toContain('vanguard_scheduler_job_runs_total');
+    expect(output).toContain('vanguard_scheduler_job_duration_seconds');
     expect(output).toMatch(
-      /lumenpulse_scheduler_job_last_success_timestamp_seconds\{job="reconciliation"\} 1\d{9}\.?\d*/,
+      /vanguard_scheduler_job_last_success_timestamp_seconds\{job="reconciliation"\} 1\d{9}\.?\d*/,
     );
   });
 
@@ -159,7 +159,7 @@ describe('MetricsService', () => {
     );
     const output = await service.getMetrics();
     expect(output).toMatch(
-      /lumenpulse_scheduler_job_last_failure_timestamp_seconds\{job="daily-snapshot"\}/,
+      /vanguard_scheduler_job_last_failure_timestamp_seconds\{job="daily-snapshot"\}/,
     );
   });
 
@@ -169,10 +169,10 @@ describe('MetricsService', () => {
     service.recordSchedulerLockContention('daily-snapshot');
     const output = await service.getMetrics();
     expect(output).toMatch(
-      /lumenpulse_scheduler_lock_contention_total\{job="reconciliation"\} 2/,
+      /vanguard_scheduler_lock_contention_total\{job="reconciliation"\} 2/,
     );
     expect(output).toMatch(
-      /lumenpulse_scheduler_lock_contention_total\{job="daily-snapshot"\} 1/,
+      /vanguard_scheduler_lock_contention_total\{job="daily-snapshot"\} 1/,
     );
   });
 

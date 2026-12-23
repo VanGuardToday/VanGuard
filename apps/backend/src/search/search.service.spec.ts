@@ -46,7 +46,7 @@ describe('SearchService', () => {
         },
         {
           projectId: 1,
-          name: 'LumenPulse',
+          name: 'VanGuard',
           ownerPublicKey: 'G2',
           status: VerificationStatus.Verified,
           votesFor: 3,
@@ -210,7 +210,7 @@ describe('SearchService', () => {
       verificationService.listProjects.mockReturnValue([
         {
           projectId: 1,
-          name: 'LumenPulse Wallet',
+          name: 'VanGuard Wallet',
           ownerPublicKey: 'G1',
           status: VerificationStatus.Pending,
           votesFor: 0,
@@ -238,12 +238,12 @@ describe('SearchService', () => {
       ]);
 
       const res = await service.linkEntities({
-        text: 'LumenPulse Wallet tracks XLM in the Stellar ecosystem',
+        text: 'VanGuard Wallet tracks XLM in the Stellar ecosystem',
       });
 
       expect(res.projects[0]).toMatchObject({
         projectId: 1,
-        matchedMention: 'lumenpulse',
+        matchedMention: 'vanguard',
       });
       expect(res.assets[0]).toMatchObject({
         assetCode: 'XLM',

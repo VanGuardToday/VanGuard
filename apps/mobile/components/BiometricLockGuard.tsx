@@ -17,7 +17,7 @@ export default function BiometricLockGuard({ children }: BiometricLockGuardProps
   const unlock = useCallback(async () => {
     setIsRetrying(true);
     try {
-      const result = await authenticateBiometricPrompt('Unlock Lumenpulse');
+      const result = await authenticateBiometricPrompt('Unlock Vanguard');
       setIsLocked(!result.success);
     } catch (error) {
       console.error('Biometric unlock failed:', error);
@@ -37,7 +37,7 @@ export default function BiometricLockGuard({ children }: BiometricLockGuardProps
           return;
         }
 
-        const result = await authenticateBiometricPrompt('Unlock Lumenpulse');
+        const result = await authenticateBiometricPrompt('Unlock Vanguard');
         setIsLocked(!result.success);
       } catch (error) {
         console.error('Error initializing biometric lock:', error);

@@ -1,4 +1,4 @@
-//! Golden payload fixtures for lumenpulse-curation's event-versioned events
+//! Golden payload fixtures for vanguard-curation's event-versioned events
 //! (issue #1623). See `contracts/event-golden/README.md` for the format and
 //! the change workflow.
 
@@ -60,7 +60,7 @@ macro_rules! golden_case {
         #[test]
         fn $name() {
             let (env, topics, data) = capture($case);
-            event_golden::assert_golden(&env, "lumenpulse-curation", $event, 1, &topics, &data);
+            event_golden::assert_golden(&env, "vanguard-curation", $event, 1, &topics, &data);
         }
     };
 }

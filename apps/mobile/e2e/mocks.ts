@@ -13,7 +13,7 @@ export const API_BASE = 'http://localhost:9999';
 export const MOCK_PROJECT = {
   id: 1,
   owner: 'GABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQRSTUV',
-  name: 'Lumenpulse Test Project',
+  name: 'Vanguard Test Project',
   description: 'A project seeded for the E2E smoke suite.',
   targetAmount: '10000.0000000',
   tokenAddress: 'CABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQRSTUV',
@@ -142,7 +142,7 @@ export async function mockRemaining(page: Page): Promise<void> {
 /** Drive the real login screen (not a storage shortcut) so the login flow itself stays covered. */
 export async function loginViaUi(page: Page): Promise<void> {
   await page.goto('/auth/login');
-  await page.getByTestId('login-email-input').fill('e2e@lumenpulse.test');
+  await page.getByTestId('login-email-input').fill('e2e@vanguard.test');
   await page.getByTestId('login-password-input').fill('e2e-password');
   await page.getByTestId('login-submit-button').click();
 }

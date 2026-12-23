@@ -1,7 +1,7 @@
 # Backend Load Test Baseline & Capacity Report (#1589)
 
 ## 1. Executive Summary
-This document records the throughput and latency baseline of the LumenPulse NestJS backend under a standardized mixed production workload. The goal is to provide reference benchmarks for Wave 10 before introducing major envelope and pagination changes (#1417, #1418).
+This document records the throughput and latency baseline of the VanGuard NestJS backend under a standardized mixed production workload. The goal is to provide reference benchmarks for Wave 10 before introducing major envelope and pagination changes (#1417, #1418).
 
 ## 2. Workload Composition
 The test harness simulates representative traffic distribution:

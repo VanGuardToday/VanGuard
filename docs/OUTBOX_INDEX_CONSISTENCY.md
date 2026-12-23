@@ -52,7 +52,7 @@ idempotency key. That is what `duplicate_publish` detects.
 
 ## Alerting
 
-Findings increment `lumenpulse_reconciliation_drift_total{dataset="outbox_event_index"}`.
+Findings increment `vanguard_reconciliation_drift_total{dataset="outbox_event_index"}`.
 The existing `ReconciliationDriftWarning` and `ReconciliationDriftCritical`
 rules in `prometheus-rules.yml` alert on it with no rule changes. The response
 steps are in [RECONCILIATION_ALERTING_RUNBOOK.md](RECONCILIATION_ALERTING_RUNBOOK.md#dataset-outbox_event_index).

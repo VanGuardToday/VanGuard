@@ -26,7 +26,7 @@ export class CreateWebhookSubscriptionDto {
 
   @ApiProperty({
     description: 'HTTPS URL where webhook POST payloads will be delivered',
-    example: 'https://partner.example.com/webhooks/lumenpulse',
+    example: 'https://partner.example.com/webhooks/vanguard',
   })
   @IsUrl({ require_tld: false, protocols: ['http', 'https'] })
   targetUrl: string;

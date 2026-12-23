@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export const RECENT_SEARCHES_STORAGE_KEY = 'lumenpulse.search.recent';
+export const RECENT_SEARCHES_STORAGE_KEY = 'vanguard.search.recent';
 export const MAX_RECENT_SEARCHES = 10;
 
 export async function getRecentSearches(): Promise<string[]> {

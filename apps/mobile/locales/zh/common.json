@@ -34,7 +34,7 @@
     },
     "register": {
       "title": "创建账户",
-      "subtitle": "加入 Lumenpulse",
+      "subtitle": "加入 Vanguard",
       "email_label": "邮箱",
       "email_placeholder": "请输入邮箱",
       "password_label": "密码",
@@ -71,7 +71,7 @@
     "cache": "缓存"
   },
   "home": {
-    "title": "Lumenpulse 移动端",
+    "title": "Vanguard 移动端",
     "subtitle": "去中心化加密洞察",
     "api_status": "API 状态:",
     "connected_to": "已连接到",
@@ -414,7 +414,7 @@
     },
     "data_privacy": {
       "title": "数据与隐私",
-      "description": "查看 LumenPulse 存储在本设备上的所有数据，按类别或一次性清除，并选择要分享的诊断信息。",
+      "description": "查看 VanGuard 存储在本设备上的所有数据，按类别或一次性清除，并选择要分享的诊断信息。",
       "stored_data": "存储在本设备",
       "privacy_controls": "隐私设置",
       "total_stored": "存储总量",

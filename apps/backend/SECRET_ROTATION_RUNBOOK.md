@@ -49,13 +49,13 @@ X-Secret-Rotation-Token: <SECRET_ROTATION_TRIGGER_TOKEN>
 Rotate:
 
 ```bash
-curl -sS -X POST https://api.lumenpulse.io/v1/config/admin/secrets/rotate \
+curl -sS -X POST https://api.vanguard.io/v1/config/admin/secrets/rotate \
   -H "X-Secret-Rotation-Token: $SECRET_ROTATION_TRIGGER_TOKEN" \
   -H 'content-type: application/json' \
   -d '{
     "name": "CONTRACT_ADMIN_API_KEY",
     "value": "<new value>",
-    "actor": "ops@lumenpulse.io",
+    "actor": "ops@vanguard.io",
     "reason": "quarterly rotation",
     "overlapMs": 86400000
   }'

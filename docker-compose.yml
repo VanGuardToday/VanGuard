@@ -1,4 +1,4 @@
-# Local development stack for Lumenpulse.
+# Local development stack for Vanguard.
 #
 # Brings up the four services that make the platform runnable on one machine:
 #
@@ -30,20 +30,20 @@
 #   9091  data-processing Prometheus metrics
 # Override any of them with the variables below in a local .env.
 
-name: lumenpulse
+name: vanguard
 
 services:
   # ── Infrastructure ────────────────────────────────────────────────────────
   postgres:
     image: postgres:16-alpine
-    container_name: lumenpulse-postgres
+    container_name: vanguard-postgres
     restart: unless-stopped
     ports:
       - "${POSTGRES_PORT:-5433}:5432"
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-lumenpulse}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lumenpulse}
-      POSTGRES_DB: ${POSTGRES_DB:-lumenpulse}
+      POSTGRES_USER: ${POSTGRES_USER:-vanguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vanguard}
+      POSTGRES_DB: ${POSTGRES_DB:-vanguard}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -51,7 +51,7 @@ services:
       # health check has to match the credentials the services are given, or it
       # reports healthy for a database none of them can actually open.
       test:
-        ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lumenpulse} -d ${POSTGRES_DB:-lumenpulse}"]
+        ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vanguard} -d ${POSTGRES_DB:-vanguard}"]
       interval: 5s
       timeout: 5s
       retries: 12
@@ -59,7 +59,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: lumenpulse-redis
+    container_name: vanguard-redis
     restart: unless-stopped
     ports:
       - "${REDIS_PORT:-6379}:6379"
@@ -84,8 +84,8 @@ services:
       # one-shot job runs from the builder stage rather than the slim runtime
       # image. Nothing serves traffic from it. See apps/backend/Dockerfile.
       target: migrate
-    image: lumenpulse-backend-migrate:local
-    container_name: lumenpulse-migrate
+    image: vanguard-backend-migrate:local
+    container_name: vanguard-migrate
     restart: "no"
     environment:
       NODE_ENV: ${NODE_ENV:-development}
@@ -93,10 +93,10 @@ services:
       PORT: '3000'
       DB_HOST: postgres
       DB_PORT: '5432'
-      DB_USERNAME: ${POSTGRES_USER:-lumenpulse}
-      DB_PASSWORD: ${POSTGRES_PASSWORD:-lumenpulse}
-      DB_DATABASE: ${POSTGRES_DB:-lumenpulse}
-      DB_NAME: ${POSTGRES_DB:-lumenpulse}
+      DB_USERNAME: ${POSTGRES_USER:-vanguard}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-vanguard}
+      DB_DATABASE: ${POSTGRES_DB:-vanguard}
+      DB_NAME: ${POSTGRES_DB:-vanguard}
       REDIS_HOST: redis
       REDIS_PORT: '6379'
       JWT_SECRET: ${JWT_SECRET:-local-development-jwt-secret-change-me}
@@ -111,8 +111,8 @@ services:
     build:
       context: ./apps/data-processing
       dockerfile: Dockerfile
-    image: lumenpulse-data-processing:local
-    container_name: lumenpulse-data-processing
+    image: vanguard-data-processing:local
+    container_name: vanguard-data-processing
     restart: unless-stopped
     ports:
       - "${DATA_PROCESSING_PORT:-8000}:8000"
@@ -130,12 +130,12 @@ services:
       RUN_IMMEDIATELY: ${RUN_IMMEDIATELY:-false}
       DATA_RETENTION_DAYS: ${DATA_RETENTION_DAYS:-30}
       NETWORK: ${NETWORK:-mainnet}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-lumenpulse}:${POSTGRES_PASSWORD:-lumenpulse}@postgres:5432/${POSTGRES_DB:-lumenpulse}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-vanguard}:${POSTGRES_PASSWORD:-vanguard}@postgres:5432/${POSTGRES_DB:-vanguard}
       DB_HOST: postgres
       DB_PORT: '5432'
-      DB_NAME: ${POSTGRES_DB:-lumenpulse}
-      DB_USER: ${POSTGRES_USER:-lumenpulse}
-      DB_PASSWORD: ${POSTGRES_PASSWORD:-lumenpulse}
+      DB_NAME: ${POSTGRES_DB:-vanguard}
+      DB_USER: ${POSTGRES_USER:-vanguard}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-vanguard}
       REDIS_HOST: redis
       REDIS_PORT: '6379'
       REDIS_DB: '0'
@@ -170,8 +170,8 @@ services:
     build:
       context: ./apps/backend
       dockerfile: Dockerfile
-    image: lumenpulse-backend:local
-    container_name: lumenpulse-backend
+    image: vanguard-backend:local
+    container_name: vanguard-backend
     restart: unless-stopped
     ports:
       - "${BACKEND_HOST_PORT:-3001}:3000"
@@ -181,10 +181,10 @@ services:
       PORT: '3000'
       DB_HOST: postgres
       DB_PORT: '5432'
-      DB_USERNAME: ${POSTGRES_USER:-lumenpulse}
-      DB_PASSWORD: ${POSTGRES_PASSWORD:-lumenpulse}
-      DB_DATABASE: ${POSTGRES_DB:-lumenpulse}
-      DB_NAME: ${POSTGRES_DB:-lumenpulse}
+      DB_USERNAME: ${POSTGRES_USER:-vanguard}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-vanguard}
+      DB_DATABASE: ${POSTGRES_DB:-vanguard}
+      DB_NAME: ${POSTGRES_DB:-vanguard}
       REDIS_HOST: redis
       REDIS_PORT: '6379'
       REDIS_URL: redis://redis:6379
@@ -228,8 +228,8 @@ services:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3001}
         NEXT_PUBLIC_STELLAR_EXPLORER_URL: ${NEXT_PUBLIC_STELLAR_EXPLORER_URL:-https://stellar.expert/explorer}
         BACKEND_API_URL: http://backend:3000
-    image: lumenpulse-webapp:local
-    container_name: lumenpulse-webapp
+    image: vanguard-webapp:local
+    container_name: vanguard-webapp
     restart: unless-stopped
     ports:
       - "${WEBAPP_HOST_PORT:-3000}:3000"
@@ -262,7 +262,7 @@ services:
   #   docker compose --profile demo up -d
   seed:
     image: curlimages/curl:8.10.1
-    container_name: lumenpulse-seed
+    container_name: vanguard-seed
     profiles: ["demo"]
     restart: "no"
     environment:

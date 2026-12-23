@@ -97,7 +97,7 @@ class PostgresService:
             database_url: PostgreSQL connection URL. If None, reads from environment
         """
         self.database_url = database_url or os.getenv(
-            "DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/lumenpulse"
+            "DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/vanguard"
         )
 
         try:

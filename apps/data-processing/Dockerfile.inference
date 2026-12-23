@@ -41,9 +41,9 @@ RUN python -c "from transformers import AutoModelForSequenceClassification, Auto
 ###############################################################################
 FROM python:3.9-slim
 
-LABEL org.opencontainers.image.title="lumenpulse-inference" \
-      org.opencontainers.image.description="Lumenpulse inference service — FastAPI only, no batch scheduler" \
-      org.opencontainers.image.source="https://github.com/Pulsefy/Lumenpulse"
+LABEL org.opencontainers.image.title="vanguard-inference" \
+      org.opencontainers.image.description="Vanguard inference service — FastAPI only, no batch scheduler" \
+      org.opencontainers.image.source="https://github.com/Pulsefy/Vanguard"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

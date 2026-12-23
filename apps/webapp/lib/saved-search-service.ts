@@ -74,7 +74,7 @@ export function validateSavedSearchName(name: string): string | null {
 export const GLOBAL_SEARCH_DOMAIN: SavedSearchDomain = 'projects';
 
 /** Window event the global search listens for to restore a saved search. */
-export const RUN_SAVED_SEARCH_EVENT = 'lumenpulse:run-saved-search';
+export const RUN_SAVED_SEARCH_EVENT = 'vanguard:run-saved-search';
 
 export interface RunSavedSearchDetail {
   filters: SavedSearchFilters;

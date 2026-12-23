@@ -1,6 +1,6 @@
-# LumenPulse Backend
+# VanGuard Backend
 
-NestJS API for LumenPulse.
+NestJS API for VanGuard.
 
 ## Setup
 
@@ -29,13 +29,13 @@ npm run test:e2e
 [`Dockerfile`](Dockerfile) builds a minimal production image:
 
 ```bash
-docker build -f apps/backend/Dockerfile -t lumenpulse-backend apps/backend
+docker build -f apps/backend/Dockerfile -t vanguard-backend apps/backend
 docker run --rm -p 3000:3000 \
   -e DB_HOST=localhost -e DB_PORT=5432 \
-  -e DB_USERNAME=lumenpulse -e DB_PASSWORD=lumenpulse -e DB_DATABASE=lumenpulse \
+  -e DB_USERNAME=vanguard -e DB_PASSWORD=vanguard -e DB_DATABASE=vanguard \
   -e JWT_SECRET=dev-secret \
   -e STELLAR_SERVER_SECRET=SB6RIPM3GJQ7RP3Q6R5F3QIBYZHP4N27SGGCQ3R4LWA2ZKXZWQ3NU3G4 \
-  lumenpulse-backend
+  vanguard-backend
 ```
 
 Or as part of the full stack — see [docs/LOCAL_STACK.md](../../docs/LOCAL_STACK.md):

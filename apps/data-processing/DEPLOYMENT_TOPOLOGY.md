@@ -38,7 +38,7 @@ any model I/O code.
 
 ```
 ┌───────────────────────────────────────────────────────┐
-│                    Lumenpulse Platform                │
+│                    Vanguard Platform                │
 │                                                       │
 │  ┌─────────────────────────┐  ┌────────────────────┐  │
 │  │   inference service     │  │   batch service    │  │

@@ -1,6 +1,6 @@
 # Mainnet Readiness
 
-This document collects the figures and checks needed before the Lumenpulse
+This document collects the figures and checks needed before the Vanguard
 contract suite is deployed to Stellar mainnet. Operational procedure lives in
 the [Contract Deployment & Rollback Playbook](CONTRACT_DEPLOYMENT_ROLLBACK_PLAYBOOK.md) and the
 [Contract Mainnet Readiness Checklist](./MAINNET_READINESS_CHECKLIST.md);
