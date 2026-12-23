@@ -58,6 +58,10 @@ const LoginScreen = () => {
   };
 
   const handleLogin = async () => {
+    if (loading) {
+      return;
+    }
+
     if (!validateInputs()) {
       return;
     }
