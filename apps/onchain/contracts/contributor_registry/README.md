@@ -1,6 +1,6 @@
-# LumenPulse Contributor Registry Contract
+# VanGuard Contributor Registry Contract
 
-This Soroban smart contract powers the community incentives, profile management, and data-verification engine for **LumenPulse**—a decentralized crypto news aggregator and portfolio management platform on the Stellar blockchain.
+This Soroban smart contract powers the community incentives, profile management, and data-verification engine for **VanGuard**—a decentralized crypto news aggregator and portfolio management platform on the Stellar blockchain.
 
 The `contributor_registry` handles identity management, reputation tracking tiers, multi-signature curation governance, and secure, gasless onboarding for contributors who submit market insights, news articles, and community ratings.
 
@@ -8,7 +8,7 @@ The `contributor_registry` handles identity management, reputation tracking tier
 
 ## 🚀 Testnet Deployment Specifications
 
-This contract is deployed, initialized, and linked into the LumenPulse services stack on the **Stellar Testnet**.
+This contract is deployed, initialized, and linked into the VanGuard services stack on the **Stellar Testnet**.
 
 | Parameter | Value |
 | :--- | :--- |
@@ -28,20 +28,20 @@ This contract is deployed, initialized, and linked into the LumenPulse services 
 ## 🛠 Architectural Engine Features
 
 ### 1. Gasless Onboarding Meta-Transactions (`register_contributor_with_sig`)
-To remove friction for Web2 developers and content creators joining LumenPulse, the engine supports gasless registrations:
+To remove friction for Web2 developers and content creators joining VanGuard, the engine supports gasless registrations:
 * A user signs an off-chain package containing their GitHub identity, public key, and sequence counter.
-* The LumenPulse backend-api layer acts as a relayer, packaging the payload and paying the underlying XLM gas fees.
+* The VanGuard backend-api layer acts as a relayer, packaging the payload and paying the underlying XLM gas fees.
 * The contract verifies the authenticity via `require_auth_for_args`, maintaining a dedicated `RegistrationNonce` mapping to avoid front-running or reply-attacks.
 
 ### 2. Reputation Tiering Matrix
-LumenPulse gamifies content submission and vetting. Contributors accumulate standing points based on valid, high-sentiment submissions and platform activity:
+VanGuard gamifies content submission and vetting. Contributors accumulate standing points based on valid, high-sentiment submissions and platform activity:
 * **`Novice`**: $0 - 9$ Points (Basic news submission & commenting privileges)
 * **`Builder`**: $10 - 49$ Points (Access to advanced portfolio tools and priority feed filtering)
 * **`Architect`**: $50 - 99$ Points (Higher content weightings on sentiment analytics)
 * **`Core`**: $100+$ Points (Platform moderation capability and premium reward distribution weight)
 
 ### 3. Cross-Contract Event Bus (`NotificationReceiverTrait`)
-The registry natively intercepts `deposit` message payloads broadcasted from separate active ecosystem contracts (such as the main portfolio reward pool or crowdfunding vaults). When a user locks or deposits assets inside a linked LumenPulse vault, this contract handles the signal, automatically scaling up the user's reputation index by $+1$ point per tracked on-chain interaction.
+The registry natively intercepts `deposit` message payloads broadcasted from separate active ecosystem contracts (such as the main portfolio reward pool or crowdfunding vaults). When a user locks or deposits assets inside a linked VanGuard vault, this contract handles the signal, automatically scaling up the user's reputation index by $+1$ point per tracked on-chain interaction.
 
 ### 4. Admin Multi-Sig Proposal Pipeline
 Modifying platform weights, adjusting incentive distributions, penalizing malicious/spam reporters, or hot-swapping operational parameters requires passing an on-chain verification consensus:

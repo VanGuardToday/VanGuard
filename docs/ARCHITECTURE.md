@@ -1,4 +1,4 @@
-# System Architecture: Lumenpulse
+# System Architecture: Vanguard
 
 **Version**: 1.0.0  
 **Last Updated**: 2026-02-25  
@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-Lumenpulse is a comprehensive platform combining decentralized finance (DeFi) capabilities on the Stellar network with traditional portfolio management and news analytics. The system architecture integrates a React Native mobile application, a NestJS backend API, a Python data processing pipeline, and Soroban smart contracts to deliver a seamless user experience for managing assets, tracking investments, and participating in crowdfunding initiatives.
+Vanguard is a comprehensive platform combining decentralized finance (DeFi) capabilities on the Stellar network with traditional portfolio management and news analytics. The system architecture integrates a React Native mobile application, a NestJS backend API, a Python data processing pipeline, and Soroban smart contracts to deliver a seamless user experience for managing assets, tracking investments, and participating in crowdfunding initiatives.
 
 ## 2. System Architecture Diagram
 

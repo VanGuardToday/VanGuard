@@ -10,7 +10,7 @@ const REQUIRED_ENV: Record<string, string> = {
   DB_PORT: '5432',
   DB_USERNAME: 'postgres',
   DB_PASSWORD: 'super-secret-db-password',
-  DB_DATABASE: 'lumenpulse',
+  DB_DATABASE: 'vanguard',
   JWT_SECRET: 'super-secret-jwt',
   STELLAR_SERVER_SECRET:
     'SB6RIPM3GJQ7RP3Q6R5F3QIBYZHP4N27SGGCQ3R4LWA2ZKXZWQ3NU3G4',
@@ -185,7 +185,7 @@ describe('environment-specific loading', () => {
   });
 
   it('loads .env.local in development when present', async () => {
-    const tempDir = mkdtempSync(path.join(tmpdir(), 'lumenpulse-config-dev-'));
+    const tempDir = mkdtempSync(path.join(tmpdir(), 'vanguard-config-dev-'));
     writeFileSync(
       path.join(tempDir, '.env.local'),
       [
@@ -196,7 +196,7 @@ describe('environment-specific loading', () => {
         'DB_PORT=5432',
         'DB_USERNAME=postgres',
         'DB_PASSWORD=from-env-local',
-        'DB_DATABASE=lumenpulse',
+        'DB_DATABASE=vanguard',
         'JWT_SECRET=jwt-from-env-local',
         'STELLAR_SERVER_SECRET=SB6RIPM3GJQ7RP3Q6R5F3QIBYZHP4N27SGGCQ3R4LWA2ZKXZWQ3NU3G4',
       ].join('\n'),
@@ -224,7 +224,7 @@ describe('environment-specific loading', () => {
   });
 
   it('warns in production when .env file exists and does not throw', async () => {
-    const tempDir = mkdtempSync(path.join(tmpdir(), 'lumenpulse-config-prod-'));
+    const tempDir = mkdtempSync(path.join(tmpdir(), 'vanguard-config-prod-'));
     writeFileSync(
       path.join(tempDir, '.env'),
       'JWT_SECRET=should-not-be-used\n',
@@ -234,8 +234,8 @@ describe('environment-specific loading', () => {
       ...REQUIRED_ENV,
       NODE_ENV: 'production',
       ENVIRONMENT: 'production',
-      CORS_ORIGIN: 'https://app.lumenpulse.io',
-      PYTHON_API_URL: 'https://data-processing.lumenpulse.io',
+      CORS_ORIGIN: 'https://app.vanguard.io',
+      PYTHON_API_URL: 'https://data-processing.vanguard.io',
     });
 
     process.chdir(tempDir);
@@ -310,7 +310,7 @@ describe('PYTHON_API_URL environment validation', () => {
       ...REQUIRED_ENV,
       NODE_ENV: 'production',
       ENVIRONMENT: 'production',
-      CORS_ORIGIN: 'https://app.lumenpulse.io',
+      CORS_ORIGIN: 'https://app.vanguard.io',
       PYTHON_API_URL: undefined,
     });
 
@@ -337,11 +337,11 @@ describe('PYTHON_API_URL environment validation', () => {
       ...REQUIRED_ENV,
       NODE_ENV: 'production',
       ENVIRONMENT: 'production',
-      CORS_ORIGIN: 'https://app.lumenpulse.io',
-      PYTHON_API_URL: 'https://data-processing.lumenpulse.io',
+      CORS_ORIGIN: 'https://app.vanguard.io',
+      PYTHON_API_URL: 'https://data-processing.vanguard.io',
     });
 
     const { config } = await importFreshConfigModule();
-    expect(config.python.apiUrl).toBe('https://data-processing.lumenpulse.io');
+    expect(config.python.apiUrl).toBe('https://data-processing.vanguard.io');
   });
 });

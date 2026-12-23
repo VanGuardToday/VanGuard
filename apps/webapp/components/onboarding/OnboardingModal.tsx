@@ -17,7 +17,7 @@ const Rocket = dynamic(() => import('lucide-react').then((mod) => mod.Rocket), {
 
 const steps = [
   {
-    title: 'Welcome to LumenPulse',
+    title: 'Welcome to VanGuard',
     description: 'Your trusted source for real-time decentralized crypto news and insights, powered by the Stellar blockchain.',
     icon: Rocket,
     key: 'value',

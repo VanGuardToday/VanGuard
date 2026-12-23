@@ -21,7 +21,7 @@ silently worked around by changing a critical contract's manifest entry.
 Run all Rust commands from Ubuntu WSL:
 
 ```bash
-cd /mnt/f/DRIPS/Lumenpulse-fork/apps/onchain
+cd /mnt/f/DRIPS/Vanguard-fork/apps/onchain
 cargo test --workspace
 cargo build --release --target wasm32-unknown-unknown -p upgradable-contract
 ```

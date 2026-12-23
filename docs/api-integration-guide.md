@@ -1,9 +1,9 @@
-# Lumenpulse API Integration Guide
+# Vanguard API Integration Guide
 
 ## 1. Purpose
 
 This document is the narrative reference for any outside developer or ecosystem partner
-building on top of the Lumenpulse backend. It explains how to authenticate, which
+building on top of the Vanguard backend. It explains how to authenticate, which
 environments and base URLs to target, how pagination and standard errors work, the
 rate limits per endpoint class and how to handle them, which endpoints are stable
 enough to rely on, and — finally — it walks end-to-end through fetching a project
@@ -28,8 +28,8 @@ a local backend against testnet for development.
 | Name        | Base URL                           | Stellar network | Who needs it?                              |
 |-------------|------------------------------------|-----------------|--------------------------------------------|
 | Local Dev   | `http://localhost:3000` (default)  | Testnet (configurable) | Developers running `npm start:dev` |
-| Development (shared) | No shared host yet          | Testnet         | Lumenpulse internal + trusted 3rd parties  |
-| Production  | `https://api.lumenpulse.io`       | Public Network  | All live production integrations           |
+| Development (shared) | No shared host yet          | Testnet         | Vanguard internal + trusted 3rd parties  |
+| Production  | `https://api.vanguard.io`       | Public Network  | All live production integrations           |
 
 Path prefixes:
 - All endpoints live under the root. Versioned endpoints use URI versioning:
@@ -58,7 +58,7 @@ curl -s http://localhost:3000/health | jq .
 
 ### 2.2 Getting credentials
 
-There are two ways an API caller obtains identity in the Lumenpulse backend.
+There are two ways an API caller obtains identity in the Vanguard backend.
 
 #### 2.2.1 Username + password (human users, JWT access tokens)
 
@@ -177,7 +177,7 @@ may also send an `X-API-Key` header (configurable name via
 `RATE_LIMIT_API_KEY_HEADER`). This does **not** authenticate the caller — the JWT
 `Authorization` header is still required on protected routes — but it replaces the
 client IP address as the rate-limit key identity, which matters for partners
-sharing an egress IP. Contact the Lumenpulse team to have a long-lived API key
+sharing an egress IP. Contact the Vanguard team to have a long-lived API key
 issued for your service; the key is used only for tracking/billing and never for
 auth on its own.
 
@@ -344,7 +344,7 @@ Corresponding HTTP semantics:
 - In production, 5xx responses generated from uncaught `Error` objects have their
   `message` replaced with the fixed string `"Internal server error"` to prevent
   leaking stack traces / connection strings. The `requestId` still lets
-  Lumenpulse engineers trace the real message in logs.
+  Vanguard engineers trace the real message in logs.
 
 ### 4.1 Worked examples
 
@@ -521,7 +521,7 @@ Every endpoint / tag in the backend is classified as one of:
   URI version (e.g. `/v1/**`). Breaking changes introduce a new URI version.
 - **BETA —** Public, intended for early partners; contract may still change in
   backwards-incompatible ways with a one-release deprecation window.
-- **INTERNAL —** Used by the Lumenpulse webapp, mobile app, or admin dashboards
+- **INTERNAL —** Used by the Vanguard webapp, mobile app, or admin dashboards
   only. No compatibility guarantees; partners should not rely on these routes.
 
 Partners **must only build on STABLE routes**. If you need something that is
@@ -671,7 +671,7 @@ curl -s "$BASE/projects/$PROJ" | jq .
   "metadata": {
     "name": "Community Solar Array #7",
     "description": "Crowdfund for a 100 kW solar array…",
-    "bannerUrl": "https://cdn.lumenpulse.io/projects/42/banner.png",
+    "bannerUrl": "https://cdn.vanguard.io/projects/42/banner.png",
     "category": "climate",
     "tags": ["solar", "renewable", "community"],
     "websiteUrl": "https://solar.example/7",
@@ -838,4 +838,4 @@ explorer code should watch for:
 
 With those 7 steps, a partner has everything needed to render a full project and
 funding state page, directly against the public backend, with no reliance on the
-Lumenpulse webapp or its internal UI components.
+Vanguard webapp or its internal UI components.

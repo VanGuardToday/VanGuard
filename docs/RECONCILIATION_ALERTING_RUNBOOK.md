@@ -13,7 +13,7 @@ The critical threshold must be greater than or equal to the warning threshold.
 
 ## Response
 
-1. Inspect the `dataset` and `severity` labels on `lumenpulse_reconciliation_drift_total`.
+1. Inspect the `dataset` and `severity` labels on `vanguard_reconciliation_drift_total`.
 2. Query recent reconciliation jobs at `GET /admin/reconciliation` and inspect `driftDetails` for `userId`, asset code, issuer, stored amount, upstream amount, delta, and repair status.
 3. Confirm the corresponding Stellar account and determine whether the read model or upstream balance is authoritative.
 4. Re-run reconciliation after correcting the underlying cause and verify that the alert clears.
@@ -21,7 +21,7 @@ The critical threshold must be greater than or equal to the warning threshold.
 
 An hourly job (`outbox-index-consistency`) compares outbox events that reference a chain operation (`payload.txHash`, optionally `payload.eventIndex`) with the `soroban_events` index. Details, configuration and current findings are in [OUTBOX_INDEX_CONSISTENCY.md](OUTBOX_INDEX_CONSISTENCY.md).
 
-- `severity="critical"`: `published_not_indexed` or `indexed_not_published` discrepancies. `lumenpulse_reconciliation_drift_delta` holds their count.
+- `severity="critical"`: `published_not_indexed` or `indexed_not_published` discrepancies. `vanguard_reconciliation_drift_delta` holds their count.
 - `severity="warning"`: `duplicate_publish` discrepancies, or a run that hit `OUTBOX_INDEX_CHECK_MAX_ROWS` (delta equals the cap).
 
 Response:

@@ -1,6 +1,6 @@
 # AI Model Lifecycle Documentation
 
-This document describes the complete lifecycle of AI models in the Lumenpulse system, from data selection through training, registration, evaluation, promotion, serving, and rollback. All behaviors described below are extracted from the actual source code implementation.
+This document describes the complete lifecycle of AI models in the Vanguard system, from data selection through training, registration, evaluation, promotion, serving, and rollback. All behaviors described below are extracted from the actual source code implementation.
 
 ---
 
@@ -10,8 +10,8 @@ The system manages two distinct model types:
 
 | Model Type        | Description                                                                           | Implementation                                                                                                                                 |
 | ----------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sentiment`       | VADER lexicon-based sentiment analyzer enriched with a custom crypto-slang dictionary | [retraining_pipeline.py#L78-L98](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/retraining_pipeline.py#L78-L98) |
-| `price_predictor` | scikit-learn LinearRegression pipeline with StandardScaler preprocessing              | [price_predictor.py#L19-L146](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/price_predictor.py#L19-L146)       |
+| `sentiment`       | VADER lexicon-based sentiment analyzer enriched with a custom crypto-slang dictionary | [retraining_pipeline.py#L78-L98](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/retraining_pipeline.py#L78-L98) |
+| `price_predictor` | scikit-learn LinearRegression pipeline with StandardScaler preprocessing              | [price_predictor.py#L19-L146](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/price_predictor.py#L19-L146)       |
 
 ---
 
@@ -30,8 +30,8 @@ Data Selection → Training → Registration → Evaluation → Promotion → Se
 **What happens:** Training data is assembled for each model type from different sources.
 
 - **Sentiment Model:** The data is the crypto-slang lexicon file loaded directly from disk at `./data/crypto_slang_lexicon.json` (configurable via `CRYPTO_SLANG_LEXICON` env var). This is a JSON file mapping words to sentiment scores.
-  - Source: [retraining_pipeline.py#L59-L75](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/retraining_pipeline.py#L59-L75)
-  - Responsible file: [retraining_pipeline.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/retraining_pipeline.py) (`_load_crypto_slang`)
+  - Source: [retraining_pipeline.py#L59-L75](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/retraining_pipeline.py#L59-L75)
+  - Responsible file: [retraining_pipeline.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/retraining_pipeline.py) (`_load_crypto_slang`)
 
 - **Price Predictor Model:** Feature data is retrieved from the `FeatureStore`, which queries three database views:
   - `asset_sentiment_view` → `sentiment_score`
@@ -41,8 +41,8 @@ Data Selection → Training → Registration → Evaluation → Promotion → Se
   - Target column is derived: `target = sentiment_score.shift(-1)` (next-period sentiment shift)
   - Default window: last 30 days of data
   - **Fallback:** If the feature store or DB is unavailable, synthetic data (200 rows of seeded random data) is generated so the pipeline never hard-fails in CI/dev.
-  - Source: [retraining_pipeline.py#L105-L152](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/retraining_pipeline.py#L105-L152)
-  - Responsible file: [feature_store.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/feature_store.py) (`FeatureStore.get_features_for_asset`)
+  - Source: [retraining_pipeline.py#L105-L152](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/retraining_pipeline.py#L105-L152)
+  - Responsible file: [feature_store.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/feature_store.py) (`FeatureStore.get_features_for_asset`)
 
 ### Stage 2: Training
 
@@ -53,8 +53,8 @@ Data Selection → Training → Registration → Evaluation → Promotion → Se
   - The base VADER lexicon is updated with the crypto-slang terms via `analyzer.lexicon.update(slang)`.
   - Metrics recorded: `base_lexicon_size`, `custom_terms_added`, `total_lexicon_size`, `coverage_ratio`.
   - No train/test split — the lexicon update is deterministic.
-  - Source: [retraining_pipeline.py#L78-L98](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/retraining_pipeline.py#L78-L98)
-  - Responsible file: [retraining_pipeline.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/retraining_pipeline.py) (`_build_sentiment_model`)
+  - Source: [retraining_pipeline.py#L78-L98](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/retraining_pipeline.py#L78-L98)
+  - Responsible file: [retraining_pipeline.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/retraining_pipeline.py) (`_build_sentiment_model`)
 
 - **Price Predictor Training:**
   - A `PricePredictor` instance wraps a scikit-learn `Pipeline([StandardScaler, LinearRegression])`.
@@ -62,8 +62,8 @@ Data Selection → Training → Registration → Evaluation → Promotion → Se
   - The pipeline is fit on the training split.
   - Metrics computed on the held-out test split: `mse` (mean squared error), `r2` (R-squared coefficient).
   - The feature schema version from the training frame's `attrs['schema_version']` is recorded as `training_schema_version` on the predictor instance for train/serve skew protection.
-  - Source: [price_predictor.py#L54-L111](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/price_predictor.py#L54-L111)
-  - Responsible file: [price_predictor.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/price_predictor.py) (`PricePredictor.fit`)
+  - Source: [price_predictor.py#L54-L111](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/price_predictor.py#L54-L111)
+  - Responsible file: [price_predictor.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/price_predictor.py) (`PricePredictor.fit`)
 
 ### Stage 3: Registration
 
@@ -91,8 +91,8 @@ Data Selection → Training → Registration → Evaluation → Promotion → Se
   - `feature_names`, `feature_baseline` (distribution stats for drift detection)
   - `seed`, `data_query_bounds`, `row_count`, `library_versions`
 - If a `manifest` is provided to `run_retraining()`, the seed and data_query_bounds from the manifest are used for reproducibility.
-- Source: [model_registry.py#L191-L234](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_registry.py#L191-L234)
-- Responsible file: [model_registry.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_registry.py) (`save_model`, `_next_version`, `_metadata_path`)
+- Source: [model_registry.py#L191-L234](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_registry.py#L191-L234)
+- Responsible file: [model_registry.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_registry.py) (`save_model`, `_next_version`, `_metadata_path`)
 
 ### Stage 4: Evaluation
 
@@ -103,7 +103,7 @@ Data Selection → Training → Registration → Evaluation → Promotion → Se
   - `coverage_ratio = custom_terms_added / total_lexicon_size`
   - Configurable via env var: `MIN_SENTIMENT_COVERAGE`
   - If gate fails: model is saved but **not** promoted; status `quality_gate_failed`.
-  - Source: [retraining_pipeline.py#L283-L305](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/retraining_pipeline.py#L283-L305)
+  - Source: [retraining_pipeline.py#L283-L305](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/retraining_pipeline.py#L283-L305)
 
 - **Price Predictor Quality Gates (two layers):**
   1. **Pre-registration gate:** `r2 >= MIN_PRICE_R2` (default `-1.0`, permissive). Fail = no save, no promotion.
@@ -114,8 +114,8 @@ Data Selection → Training → Registration → Evaluation → Promotion → Se
      - If either check fails **and** `force=False`: promotion is refused with reason codes `threshold_failed` and/or `regressed_against_incumbent`.
      - All evaluation outcomes are written to `promotion_log.jsonl` with timestamps, candidate/incumbent metrics, and status (`refused` / `forced` / normal).
   - Supported metrics: `r2` (default for price_predictor), `mse`, `accuracy`
-  - Source: [model_registry.py#L330-L459](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_registry.py#L330-L459)
-  - Responsible file: [model_registry.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_registry.py) (`promote_model`, `_score_model`)
+  - Source: [model_registry.py#L330-L459](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_registry.py#L330-L459)
+  - Responsible file: [model_registry.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_registry.py) (`promote_model`, `_score_model`)
 
 ### Stage 5: Promotion
 
@@ -126,8 +126,8 @@ Data Selection → Training → Registration → Evaluation → Promotion → Se
 - **Cache invalidation:** After promotion, the `CacheManager` namespace for the model type is cleared (`cache.clear_namespace()`) to ensure stale cached inference results from the previous version are never served. Best-effort: failure is logged and swallowed.
 - **Thread safety:** Only one retraining run executes at a time (guarded by `_retrain_lock` threading lock in the pipeline orchestrator).
 - **Force promotion:** `promote_model(..., force=True)` bypasses all evaluation gates and logs a `forced` promotion event.
-- Source: [model_registry.py#L330-L459](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_registry.py#L330-L459)
-- Responsible file: [model_registry.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_registry.py) (`promote_model`, `_write_current_version`)
+- Source: [model_registry.py#L330-L459](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_registry.py#L330-L459)
+- Responsible file: [model_registry.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_registry.py) (`promote_model`, `_write_current_version`)
 
 ### Rollback
 
@@ -156,29 +156,29 @@ of the same operation.
   - Cache: Results cached in Redis via `CacheManager(namespace="sentiment")`. Cache key includes the **promoted model version** (`_current_sentiment_model_version()`) so a model promotion never serves results from an older version.
   - Thresholds: `compound >= 0.05` → positive; `compound <= -0.05` → negative; else neutral.
   - Prediction logging: Every inference is logged (optionally with raw input, controlled by `LOG_PREDICTION_RAW_INPUT` env) to the `prediction_logs` table with model version, input hash, output, and latency.
-  - Source: [sentiment.py#L158-L215](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/sentiment.py#L158-L215)
-  - Responsible file: [sentiment.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/sentiment.py) (`SentimentAnalyzer`)
-  - API route: [server.py#L434-L575](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/api/server.py#L434-L575) (`/analyze`, `/analyze-batch`)
+  - Source: [sentiment.py#L158-L215](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/sentiment.py#L158-L215)
+  - Responsible file: [sentiment.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/sentiment.py) (`SentimentAnalyzer`)
+  - API route: [server.py#L434-L575](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/api/server.py#L434-L575) (`/analyze`, `/analyze-batch`)
 
 - **Price Predictor Inference:**
   - The `PricePredictor.predict()` method runs the sklearn pipeline.
   - **Schema Skew Guard (CRITICAL):** Before inference, `check_serving_schema()` compares the `training_schema_version` recorded at fit-time against the `schema_version` stamped on the incoming feature frame (via FeatureStore).
     - `FEATURE_SCHEMA_ENFORCEMENT=strict` (env): raises `SchemaVersionMismatch` and **refuses to serve**.
     - `FEATURE_SCHEMA_ENFORCEMENT=warn` (default): logs a loud warning and increments `FEATURE_SCHEMA_MISMATCH_TOTAL` metric but still serves.
-  - Responsible file: [price_predictor.py#L113-L140](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/price_predictor.py#L113-L140) (`predict`)
-  - Schema guard implementation: [feature_schema.py#L165-L218](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/feature_schema.py#L165-L218) (`check_serving_schema`)
+  - Responsible file: [price_predictor.py#L113-L140](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/price_predictor.py#L113-L140) (`predict`)
+  - Schema guard implementation: [feature_schema.py#L165-L218](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/feature_schema.py#L165-L218) (`check_serving_schema`)
 
 - **Model Loading for Serving:**
   - Hot path (preferred): `get_live_model(model_type)` → returns the in-memory cached model under `RLock`. Fast, zero disk I/O.
   - Cold path (fallback): `load_model(model_type, "current")` → reads `current.json`, resolves the version, un-pickles from disk, then warms the in-memory cache.
-  - Source: [model_registry.py#L484-L506](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_registry.py#L484-L506) (`get_live_model`)
+  - Source: [model_registry.py#L484-L506](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_registry.py#L484-L506) (`get_live_model`)
 
 - **Backend → Model Service Communication:**
   - The NestJS backend (`apps/backend`) communicates with the Python data-processing service via HTTP.
   - `ModelRetrainingService.triggerRetraining()` → POST `${PYTHON_API_URL}/retrain` (5-minute timeout).
   - `ModelRetrainingService.getModelStatus()` → GET `${PYTHON_API_URL}/model/status`.
   - Authentication: `X-API-Key` header (PYTHON_API_KEY config).
-  - Responsible file: [model-retraining.service.ts](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/backend/src/model-retraining/model-retraining.service.ts)
+  - Responsible file: [model-retraining.service.ts](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/backend/src/model-retraining/model-retraining.service.ts)
 
 ---
 
@@ -186,7 +186,7 @@ of the same operation.
 
 ### Location & Implementation
 
-- **Primary implementation:** [model_registry.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_registry.py)
+- **Primary implementation:** [model_registry.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_registry.py)
 - **Root directory:** Configurable via `MODEL_REGISTRY_PATH` env var; defaults to `./models/` relative to the data-processing working directory.
 
 ### How Models Are Stored
@@ -233,8 +233,8 @@ The system does **not** have an explicit "pinned version" label in the tradition
     - Agreement ≥ 95% → "Review divergence patterns before promoting"
     - Agreement ≥ 80% → "Investigate divergence before promoting"
     - Agreement < 80% → "Low agreement. Do not promote without investigation"
-- Responsible file: [shadow_predictor.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/shadow_predictor.py) (`ShadowPredictor`)
-- Registry API: [model_registry.py#L549-L947](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_registry.py#L549-L947) (`register_shadow`, `unregister_shadow`, `promote_shadow`, `get_shadow_status`, `generate_comparison_report`)
+- Responsible file: [shadow_predictor.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/shadow_predictor.py) (`ShadowPredictor`)
+- Registry API: [model_registry.py#L549-L947](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_registry.py#L549-L947) (`register_shadow`, `unregister_shadow`, `promote_shadow`, `get_shadow_status`, `generate_comparison_report`)
 
 ### Model Cards
 
@@ -245,7 +245,7 @@ In addition to metadata sidecars, the registry supports structured `ModelCard` J
 - Full evaluation metrics (accuracy, precision, recall, f1, auc, mae, rmse, r2, plus custom metrics)
 - Feature schema (version, feature names/types, target column)
 - Provenance: source code commit, training script, creator identity
-- Implementation: [model_card.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_card.py) (`ModelCard` dataclass)
+- Implementation: [model_card.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_card.py) (`ModelCard` dataclass)
 
 ---
 
@@ -253,7 +253,7 @@ In addition to metadata sidecars, the registry supports structured `ModelCard` J
 
 ### Orchestration Entry Point
 
-- **Python primary orchestrator:** [retraining_pipeline.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/retraining_pipeline.py) `run_retraining(db_session=None, force=False, manifest=None, seed=None)`
+- **Python primary orchestrator:** [retraining_pipeline.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/retraining_pipeline.py) `run_retraining(db_session=None, force=False, manifest=None, seed=None)`
 - **Thread safety:** `_retrain_lock` threading lock ensures only one retraining run executes at a time. If the lock cannot be acquired immediately, the trigger returns `{"status": "skipped", "reason": "already_running"}`.
 
 ### How Retraining Is Triggered
@@ -262,14 +262,14 @@ There are **four independent trigger paths** (all safe to fire concurrently due 
 
 | Trigger                        | Implementation                                                                                                                                                                                        | Schedule                                                                 | Notes                                                                                                                                                                                                                                                                                              |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Python APScheduler cron**    | [scheduler.py#L173-L191](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/scheduler.py#L173-L191) `_retraining_job`                                                         | Daily at **02:00 UTC** (`CronTrigger(hour=2, minute=0, timezone="UTC")`) | Primary trigger; runs in the data-processing background scheduler process                                                                                                                                                                                                                          |
-| **NestJS fallback cron**       | [model-retraining.scheduler.ts#L30-L61](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/backend/src/model-retraining/model-retraining.scheduler.ts#L30-L61) `handleDailyRetraining`            | Daily at **02:30 UTC** (`@Cron('30 2 * * *', {timeZone: 'UTC'})`)        | Redundant fallback, fires 30 minutes after Python's own job in case the Python process missed its window. Uses `JobLockService.tryAcquire("model-retraining-daily")` (advisory lock) to prevent multiple NestJS instances from firing simultaneously. Records job history via `JobHistoryService`. |
-| **FastAPI HTTP endpoint**      | [server.py#L638-L665](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/api/server.py#L638-L665) `POST /retrain`                                                             | On demand                                                                | Runs synchronously in a thread pool; response returns only after retraining completes. Rate-limited to 5/min. Requires `X-API-Key` header. Accepts `{ force: boolean }` body.                                                                                                                      |
-| **NestJS admin HTTP endpoint** | [model-retraining.controller.ts#L108-L126](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/backend/src/model-retraining/model-retraining.controller.ts#L108-L126) `POST /admin/models/retrain` | On demand                                                                | Proxies to Python `/retrain` endpoint via `ModelRetrainingService`. Requires JWT auth + `ADMIN` role (guarded by `JwtAuthGuard` + `RolesGuard`).                                                                                                                                                   |
+| **Python APScheduler cron**    | [scheduler.py#L173-L191](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/scheduler.py#L173-L191) `_retraining_job`                                                         | Daily at **02:00 UTC** (`CronTrigger(hour=2, minute=0, timezone="UTC")`) | Primary trigger; runs in the data-processing background scheduler process                                                                                                                                                                                                                          |
+| **NestJS fallback cron**       | [model-retraining.scheduler.ts#L30-L61](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/backend/src/model-retraining/model-retraining.scheduler.ts#L30-L61) `handleDailyRetraining`            | Daily at **02:30 UTC** (`@Cron('30 2 * * *', {timeZone: 'UTC'})`)        | Redundant fallback, fires 30 minutes after Python's own job in case the Python process missed its window. Uses `JobLockService.tryAcquire("model-retraining-daily")` (advisory lock) to prevent multiple NestJS instances from firing simultaneously. Records job history via `JobHistoryService`. |
+| **FastAPI HTTP endpoint**      | [server.py#L638-L665](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/api/server.py#L638-L665) `POST /retrain`                                                             | On demand                                                                | Runs synchronously in a thread pool; response returns only after retraining completes. Rate-limited to 5/min. Requires `X-API-Key` header. Accepts `{ force: boolean }` body.                                                                                                                      |
+| **NestJS admin HTTP endpoint** | [model-retraining.controller.ts#L108-L126](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/backend/src/model-retraining/model-retraining.controller.ts#L108-L126) `POST /admin/models/retrain` | On demand                                                                | Proxies to Python `/retrain` endpoint via `ModelRetrainingService`. Requires JWT auth + `ADMIN` role (guarded by `JwtAuthGuard` + `RolesGuard`).                                                                                                                                                   |
 
 ### Schedule Logic
 
-- The Python APScheduler is configured in `AnalyticsScheduler.start()` [scheduler.py#L452-L459](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/scheduler.py#L452-L459).
+- The Python APScheduler is configured in `AnalyticsScheduler.start()` [scheduler.py#L452-L459](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/scheduler.py#L452-L459).
 - The cron fires at minute 0 of hour 2 UTC every day. Job ID: `model_retraining_daily`.
 - The `replace_existing=True` flag ensures duplicate scheduler starts don't create duplicate jobs.
 - The NestJS fallback scheduler uses `@Cron('30 2 * * *')` (2:30 AM UTC). It explicitly runs 30 minutes later to give the primary Python trigger time to acquire its threading lock first.
@@ -290,7 +290,7 @@ Each model type has its own quality gate before auto-promotion:
 
 - **`force=True` flag:** Bypasses all quality gates and evaluation checks. Logged as `status: "forced"` in the promotion audit log. Useful for emergency promotion or reproducing from a manifest.
 - **Reproducibility from manifest:** When `manifest` is provided (e.g., from a previous run's `result["models"]["price_predictor"]`), the `seed` and `data_query_bounds` (start_time, end_time) are reused, enabling bit-identical re-runs.
-- Manifest source: [retraining_pipeline.py#L258-L272](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/retraining_pipeline.py#L258-L272)
+- Manifest source: [retraining_pipeline.py#L258-L272](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/retraining_pipeline.py#L258-L272)
 
 ### How to Disable Retraining Safely
 
@@ -299,15 +299,15 @@ There are **multiple safe methods** — choose whichever is appropriate for your
 1. **Disable Python APScheduler trigger (simplest):**
    - Stop the data-processing `serve` mode (which starts the scheduler) and switch to `run` single-shot mode only.
    - The scheduler is started in `start_scheduler()` called from `main()` when `sys.argv[1] == "serve"`. By not running `serve`, the 02:00 UTC cron never fires.
-   - Source: [main.py#L336-L375](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/main.py#L336-L375)
+   - Source: [main.py#L336-L375](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/main.py#L336-L375)
 
 2. **Remove the retraining cron from the scheduler job list:**
    - Comment out or remove the `retrain_job` block in `AnalyticsScheduler.start()`.
    - This is a code change; use only for permanent disabling.
-   - Source: [scheduler.py#L452-L459](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/scheduler.py#L452-L459)
+   - Source: [scheduler.py#L452-L459](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/scheduler.py#L452-L459)
 
 3. **Set the NestJS scheduler module to not load:**
-   - The `ModelRetrainingScheduler` is registered as a provider in [model-retraining.module.ts](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/backend/src/model-retraining/model-retraining.module.ts). Do not import `ModelRetrainingModule` into `AppModule`.
+   - The `ModelRetrainingScheduler` is registered as a provider in [model-retraining.module.ts](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/backend/src/model-retraining/model-retraining.module.ts). Do not import `ModelRetrainingModule` into `AppModule`.
    - Note: This only disables the 02:30 UTC fallback; the Python 02:00 UTC trigger still fires. Use method #1 together with this.
 
 4. **Set impossibly strict quality gates (de facto disable promotion, retraining still runs):**
@@ -336,7 +336,7 @@ There are **three promotion paths**:
 
 ### What Checks Happen Before Promotion
 
-The checks are implemented in `promote_model()` in [model_registry.py#L330-L459](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_registry.py#L330-L459):
+The checks are implemented in `promote_model()` in [model_registry.py#L330-L459](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_registry.py#L330-L459):
 
 1. **Existence check:** The version `.pkl` file must exist at `models/<type>/<version>.pkl`. If not, `FileNotFoundError`.
 
@@ -373,7 +373,7 @@ The checks are implemented in `promote_model()` in [model_registry.py#L330-L459]
 
 ## 5. Rollback Procedure (CRITICAL)
 
-Follow these steps **in order** to revert a bad model version. The steps reflect the actual system implementation in [server.py#L889-L969](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/api/server.py#L889-L969) and [model_registry.py#L330-L459](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_registry.py#L330-L459).
+Follow these steps **in order** to revert a bad model version. The steps reflect the actual system implementation in [server.py#L889-L969](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/api/server.py#L889-L969) and [model_registry.py#L330-L459](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_registry.py#L330-L459).
 
 ### Step 1: Identify the Bad Model
 
@@ -383,7 +383,7 @@ Follow these steps **in order** to revert a bad model version. The steps reflect
    GET /model/prediction-logs?model_version=v1.5&model_type=sentiment&limit=100
    ```
 
-   - Endpoint: [server.py#L1086-L1114](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/api/server.py#L1086-L1114)
+   - Endpoint: [server.py#L1086-L1114](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/api/server.py#L1086-L1114)
    - Filters by `model_version` and optional `model_type`. Each log includes `request_id`, `input_hash`, `output`, `latency_ms`, and optionally `raw_input` (if `LOG_PREDICTION_RAW_INPUT=true`).
 
 2. **Check registry status to confirm current version and available versions:**
@@ -394,7 +394,7 @@ Follow these steps **in order** to revert a bad model version. The steps reflect
    ```
 
    - Response includes: `registry.<type>.current_version`, `available_versions: []`, `current_metadata`, `shadow` status.
-   - Endpoint: [server.py#L668-L679](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/api/server.py#L668-L679)
+   - Endpoint: [server.py#L668-L679](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/api/server.py#L668-L679)
 
 3. **Check the promotion audit log (on disk):**
    - File: `models/<model_type>/promotion_log.jsonl`
@@ -416,7 +416,7 @@ Content-Type: application/json
 }
 ```
 
-Implementation details of what the endpoint does ([server.py#L889-L969](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/api/server.py#L889-L969)):
+Implementation details of what the endpoint does ([server.py#L889-L969](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/api/server.py#L889-L969)):
 
 1. Captures `previous_live = get_current_version(model_type)` for the response message.
 2. Validates that **at least 2 versions exist** (`list_versions()` length >= 2). If not, returns HTTP 400.
@@ -478,8 +478,8 @@ Verify that the rollback took effect and the service is healthy:
 
 4. **Feature drift sanity check (optional but recommended):**
    The `FeatureDriftDetector` runs on a schedule (every 6 hours by default). After rollback, the restored model's `feature_baseline` (from its `.meta.json`) is what the drift detector will use. Confirm the detector's next run passes without schema mismatch alerts by checking the `schema_version` in the restored metadata matches the current feature schema version (`feature_schema.py`).
-   - Detector run: [scheduler.py#L323-L345](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/scheduler.py#L323-L345)
-   - Detector implementation: [feature_drift_detector.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/feature_drift_detector.py)
+   - Detector run: [scheduler.py#L323-L345](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/scheduler.py#L323-L345)
+   - Detector implementation: [feature_drift_detector.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/feature_drift_detector.py)
 
 5. **Health check:**
    ```
@@ -513,8 +513,8 @@ SentimentAnalyzer.analyze() → apps/data-processing/src/sentiment.py
 - **Cache invalidation on model promotion:** Since the cache key includes the model version, promoting a new version inherently changes all cache keys for subsequent requests. Additionally, `promote_model()` explicitly calls `_invalidate_cached_inference(model_type)` → `CacheManager(namespace=model_type).clear_namespace()` to evict the entire namespace.
 - **Batch parallelism:** For large batches (≥20 texts), `SentimentAnalyzer.analyze_batch_parallel()` uses `ProcessPoolExecutor` with each worker initializing its own VADER instance.
 - Source files:
-  - [sentiment.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/sentiment.py)
-  - [server.py#L434-L575](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/api/server.py#L434-L575)
+  - [sentiment.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/sentiment.py)
+  - [server.py#L434-L575](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/api/server.py#L434-L575)
 
 #### Price Predictor Serving Path
 
@@ -533,14 +533,14 @@ PricePredictor.predict(features_df)
 ```
 
 - **The feature schema contract** (critical for preventing silent wrong predictions):
-  - The feature set `PRICE_PREDICTOR_FEATURE_SET = "price_predictor_features"` is defined in [feature_schema.py#L121-L135](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/feature_schema.py#L121-L135).
+  - The feature set `PRICE_PREDICTOR_FEATURE_SET = "price_predictor_features"` is defined in [feature_schema.py#L121-L135](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/feature_schema.py#L121-L135).
   - Current schema v1.0 features:
     1. `sentiment_score` (float64) — Compound sentiment score [-1, 1]
     2. `volume` (float64) — XLM-equivalent on-chain volume [0, +inf)
     3. `volatility` (float64) — Rolling log-return volatility [0, +inf)
   - Schema fingerprint is a deterministic SHA-256 hash of ordered `name:dtype` pairs (first 12 chars). This catches **accidental** structural drift even if someone forgets to bump the version string.
   - Enforcement mode environment variable: `FEATURE_SCHEMA_ENFORCEMENT` (`"strict"` or `"warn"`, default `"warn"`).
-  - Source: [feature_schema.py#L165-L218](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/feature_schema.py#L165-L218) (`check_serving_schema`)
+  - Source: [feature_schema.py#L165-L218](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/feature_schema.py#L165-L218) (`check_serving_schema`)
 
 #### Feature Drift Monitoring (Serving Health)
 
@@ -558,23 +558,23 @@ Every `FEATURE_DRIFT_INTERVAL_HOURS` hours (default: 6), the scheduler runs `Fea
 4. If drift detected: raises an alert via `AlertNotifier.notify_feature_drift(report_dict)`. Also increments `FEATURE_DRIFT_ALERTS_TOTAL` with reason codes `"schema"` or `"distribution"`.
 5. The detector is **strictly read-only and defensive**. All exceptions are caught and logged; a failed drift check never crashes the scheduler.
 
-- Source: [feature_drift_detector.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/feature_drift_detector.py)
-- Scheduler integration: [scheduler.py#L323-L345](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/scheduler.py#L323-L345)
+- Source: [feature_drift_detector.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/feature_drift_detector.py)
+- Scheduler integration: [scheduler.py#L323-L345](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/scheduler.py#L323-L345)
 
 ### Files Responsible for Inference or Loading Models
 
 | Purpose                                   | File                                                                                                                                                 | Key Functions / Classes                                                        |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Model registry (load, hot cache, promote) | [model_registry.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/model_registry.py)                                 | `get_live_model()`, `load_model()`, `load_metadata()`, `get_current_version()` |
-| Sentiment inference                       | [sentiment.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/sentiment.py)                                              | `SentimentAnalyzer.analyze()`, `.analyze_batch()`, `.analyze_batch_parallel()` |
-| Price predictor inference + skew guard    | [price_predictor.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/price_predictor.py)                               | `PricePredictor.predict()`                                                     |
-| Feature set assembly for serving          | [feature_store.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/feature_store.py)                                   | `FeatureStore.get_features_for_asset()`                                        |
-| Schema skew guard enforcement             | [feature_schema.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/feature_schema.py)                                 | `check_serving_schema()`, `SchemaVersionMismatch`                              |
-| Shadow-mode dual inference                | [shadow_predictor.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/shadow_predictor.py)                             | `ShadowPredictor.predict()`, `create_shadow_predictor()`                       |
-| Serving distribution drift detection      | [feature_drift_detector.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/ml/feature_drift_detector.py)                 | `FeatureDriftDetector.detect()`                                                |
-| HTTP serving endpoints                    | [server.py](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/data-processing/src/api/server.py)                                                | `/analyze`, `/analyze-batch`, `/model/*` endpoints                             |
-| Backend proxy to model service            | [model-retraining.service.ts](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/backend/src/model-retraining/model-retraining.service.ts)       | `triggerRetraining()`, `getModelStatus()`                                      |
-| Backend admin endpoints                   | [model-retraining.controller.ts](file:///C:/Users/USER/Documents/GitHub/Lumenpulse/apps/backend/src/model-retraining/model-retraining.controller.ts) | `POST /admin/models/retrain`, `GET /admin/models/status`                       |
+| Model registry (load, hot cache, promote) | [model_registry.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/model_registry.py)                                 | `get_live_model()`, `load_model()`, `load_metadata()`, `get_current_version()` |
+| Sentiment inference                       | [sentiment.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/sentiment.py)                                              | `SentimentAnalyzer.analyze()`, `.analyze_batch()`, `.analyze_batch_parallel()` |
+| Price predictor inference + skew guard    | [price_predictor.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/price_predictor.py)                               | `PricePredictor.predict()`                                                     |
+| Feature set assembly for serving          | [feature_store.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/feature_store.py)                                   | `FeatureStore.get_features_for_asset()`                                        |
+| Schema skew guard enforcement             | [feature_schema.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/feature_schema.py)                                 | `check_serving_schema()`, `SchemaVersionMismatch`                              |
+| Shadow-mode dual inference                | [shadow_predictor.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/shadow_predictor.py)                             | `ShadowPredictor.predict()`, `create_shadow_predictor()`                       |
+| Serving distribution drift detection      | [feature_drift_detector.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/ml/feature_drift_detector.py)                 | `FeatureDriftDetector.detect()`                                                |
+| HTTP serving endpoints                    | [server.py](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/data-processing/src/api/server.py)                                                | `/analyze`, `/analyze-batch`, `/model/*` endpoints                             |
+| Backend proxy to model service            | [model-retraining.service.ts](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/backend/src/model-retraining/model-retraining.service.ts)       | `triggerRetraining()`, `getModelStatus()`                                      |
+| Backend admin endpoints                   | [model-retraining.controller.ts](file:///C:/Users/USER/Documents/GitHub/Vanguard/apps/backend/src/model-retraining/model-retraining.controller.ts) | `POST /admin/models/retrain`, `GET /admin/models/status`                       |
 
 ---
 

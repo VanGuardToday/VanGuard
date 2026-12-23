@@ -341,7 +341,7 @@ def start_scheduler():
     start_metrics_server(port=9091)
 
     logger.info("=" * 70)
-    logger.info("LumenPulse Data Processing Service Starting")
+    logger.info("VanGuard Data Processing Service Starting")
     logger.info("=" * 70)
 
     try:

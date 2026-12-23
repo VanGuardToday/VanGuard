@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-This directory records the major architectural and operational decisions that shape the LumenPulse platform. ADRs capture the context, the trade-offs we considered, the decision we made, and the consequences of that decision so future contributors do not have to rediscover the same debate during review.
+This directory records the major architectural and operational decisions that shape the VanGuard platform. ADRs capture the context, the trade-offs we considered, the decision we made, and the consequences of that decision so future contributors do not have to rediscover the same debate during review.
 
 ## Purpose
 

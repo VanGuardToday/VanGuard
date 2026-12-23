@@ -72,28 +72,28 @@ _MEMORY_BUCKETS = (
 )
 
 STAGE_WALL_SECONDS = Histogram(
-    "lumenpulse_pipeline_stage_wall_seconds",
+    "vanguard_pipeline_stage_wall_seconds",
     "Wall-clock seconds spent in each data-processing pipeline stage",
     ["stage"],
     buckets=_WALL_BUCKETS,
 )
 
 STAGE_CPU_SECONDS = Histogram(
-    "lumenpulse_pipeline_stage_cpu_seconds",
+    "vanguard_pipeline_stage_cpu_seconds",
     "CPU (user + system) seconds spent in each data-processing pipeline stage",
     ["stage"],
     buckets=_CPU_BUCKETS,
 )
 
 STAGE_PEAK_MEMORY_BYTES = Histogram(
-    "lumenpulse_pipeline_stage_peak_memory_bytes",
+    "vanguard_pipeline_stage_peak_memory_bytes",
     "Peak Python heap allocated during each data-processing pipeline stage",
     ["stage"],
     buckets=_MEMORY_BUCKETS,
 )
 
 STAGE_RUNS_TOTAL = Counter(
-    "lumenpulse_pipeline_stage_runs_total",
+    "vanguard_pipeline_stage_runs_total",
     "Completed pipeline-stage profiling runs",
     ["stage", "status"],  # status: success | failed
 )

@@ -46,7 +46,7 @@
     "liquidity_pool": {
       "reason": "Not deployed on testnet: the automated market maker pool stays reserved for a later liquidity rollout and not part of the public launch set."
     },
-    "lumenpulse_curation": {
+    "vanguard_curation": {
       "reason": "Not deployed on testnet: community curation is still in design review and is not part of the current testnet deployment window."
     },
     "notification_broker": {

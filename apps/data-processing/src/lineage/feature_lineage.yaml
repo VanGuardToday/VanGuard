@@ -1,5 +1,5 @@
 # ============================================================
-# LumenPulse Data-Processing — Feature & KPI Lineage Manifest
+# VanGuard Data-Processing — Feature & KPI Lineage Manifest
 # ============================================================
 # Purpose : Document how every ML feature and derived KPI is
 #           produced so contributors can trace lineage, avoid
@@ -7,7 +7,7 @@
 #
 # Schema version : 1.2
 # Last updated   : 2026-10-17
-# Maintainer     : data-team@lumenpulse.io
+# Maintainer     : data-team@vanguard.io
 #
 # How to validate this file:
 #   python scripts/validate_lineage.py
@@ -20,7 +20,7 @@
 # ============================================================
 
 manifest_version: "1.2"
-project: lumenpulse
+project: vanguard
 module: data-processing
 
 # ============================================================
@@ -37,7 +37,7 @@ ml_feature_sets:
       pipeline (LinearRegression + StandardScaler). Features are fetched
       per asset over a configurable look-back window from three database
       views and outer-merged on timestamp before forward-filling gaps.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     source_file: src/ml/feature_store.py
     model_file: src/ml/price_predictor.py
     registry_key: price_predictor          # key used in src/ml/model_registry.py
@@ -73,9 +73,9 @@ ml_feature_sets:
         metadata sidecar under `feature_baseline`.
       alerting: src/alert_notifier.py::AlertNotifier.notify_feature_drift
       metrics:
-        - lumenpulse_feature_drift_psi{feature_set,feature}
-        - lumenpulse_feature_drift_alerts_total{feature_set,reason}
-        - lumenpulse_feature_schema_mismatch_total{feature_set}
+        - vanguard_feature_drift_psi{feature_set,feature}
+        - vanguard_feature_drift_alerts_total{feature_set,reason}
+        - vanguard_feature_schema_mismatch_total{feature_set}
 
     features:
       - name: sentiment_score
@@ -128,7 +128,7 @@ ml_feature_sets:
       crypto-slang dictionary during scheduled retraining.  Not a
       traditional feature matrix — the "features" are lexicon entries
       (word → sentiment_score mappings) that extend VADER at runtime.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     source_file: src/ml/retraining_pipeline.py
     model_file: src/analytics/sentiment.py
     registry_key: sentiment
@@ -186,7 +186,7 @@ kpi_datasets:
       Weighted combination of sentiment and normalised volume change
       that summarises overall market mood for a Stellar asset.  Used
       as the primary market signal in news feed cards and dashboards.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     source_file: src/analytics/market_analyzer.py
     class: MarketAnalyzer
 
@@ -224,7 +224,7 @@ kpi_datasets:
       English: FinBERT primary → VADER + crypto-keyword boost fallback.
       Spanish / Portuguese: keyword-hit ratio.
       Range clamped to [-1, 1].
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     source_file: src/analytics/sentiment.py
     class: SentimentAnalyzer
 
@@ -266,7 +266,7 @@ kpi_datasets:
       Aggregated participation and retention statistics for contributor
       cohorts in Stellar quadratic-funding rounds.  Produced by
       CohortAnalyzer and stored in the cohort_analysis DB tables.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     source_file: src/analytics/cohort_analyzer.py
     class: CohortAnalyzer
 
@@ -307,7 +307,7 @@ kpi_datasets:
       Weighted signal score (0–1) measuring how strongly a news narrative
       is attributable to a specific contributor or project rather than
       the broader ecosystem.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     source_file: src/analytics/attribution_scorer.py
     class: AttributionScorer
 
@@ -353,7 +353,7 @@ kpi_datasets:
       Per-round / per-project anomaly signals for suspicious allocation
       patterns in quadratic-funding rounds.  Produced by
       RoundAnomalyDetector using statistical thresholds.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     source_file: src/round_anomaly_detector.py
     class: RoundAnomalyDetector
 
@@ -387,7 +387,7 @@ kpi_datasets:
       Aggregated approval / rejection rates for Soroban project
       verification events over sliding windows; detects momentum
       shifts in the community review pipeline.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     source_file: src/analytics/project_verification_trend.py
     class: ProjectVerificationTrendAnalyzer
 
@@ -417,7 +417,7 @@ kpi_datasets:
       Pearson correlation coefficient between asset sentiment scores
       and on-chain price or volume metrics over a configurable window.
       Exposes scatter data and a natural-language interpretation.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     source_file: src/analytics/correlation_engine.py
     class: CorrelationEngine
 
@@ -459,7 +459,7 @@ kpi_datasets:
       Time-series forecast of market_health_score for the next 24 and 48
       hours.  Backend auto-selected at runtime: Prophet (preferred) →
       scikit-learn Ridge → heuristic decay fallback.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     source_file: src/analytics/forecaster.py
 
     formula: >
@@ -501,7 +501,7 @@ kpi_datasets:
       abnormal spikes in trade volume or social sentiment.  Also
       supports multi-dimensional Isolation Forest for pump-and-dump
       pattern detection.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     source_file: src/anomaly_detector.py
     class: AnomalyDetector
     model_artifact: models/test_anomaly_model.pkl
@@ -542,7 +542,7 @@ datasets:
   - id: news_articles
     display_name: News articles
     description: Fetched and analyzed crypto news article records.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       article_id: str
       source: str
@@ -558,7 +558,7 @@ datasets:
   - id: price_ticks
     display_name: Price ticks
     description: Latest asset price observations used by analytics and model training.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       asset: str
       price: float
@@ -572,7 +572,7 @@ datasets:
   - id: social_posts
     display_name: Social posts
     description: Posts fetched from configured platforms for sentiment analysis.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       post_id: str
       platform: str
@@ -587,7 +587,7 @@ datasets:
   - id: stellar_ledger_events
     display_name: Stellar ledger events
     description: Latest Stellar ledger and event ingestion signal used for quality and lag monitoring.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       ledger: int
       event_type: str
@@ -601,7 +601,7 @@ datasets:
   - id: contract_events
     display_name: Soroban contract events
     description: Raw and materialized Soroban contract event records.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       contract_id: str
       event_id: str
@@ -624,7 +624,7 @@ datasets:
   - id: analytics_records
     display_name: Analytics records
     description: Derived analytics records consumed by API endpoints and dashboards.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       record_type: str
       asset: str
@@ -640,7 +640,7 @@ datasets:
   - id: price_predictor_features
     display_name: Price predictor feature set
     description: Time-aligned features consumed by the price prediction model.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       sentiment_score: float
       volume: float
@@ -653,7 +653,7 @@ datasets:
   - id: sentiment_model_features
     display_name: Sentiment model features
     description: Base and domain-specific sentiment lexicon and model inputs.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       vader_base_lexicon: dict[str, float]
       crypto_slang_lexicon: dict[str, float]
@@ -666,7 +666,7 @@ datasets:
   - id: market_health_score
     display_name: Market health score
     description: Weighted sentiment and normalized volume score for an asset.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       asset: str
       market_health_score: float
@@ -679,7 +679,7 @@ datasets:
   - id: sentiment_compound
     display_name: Article and social sentiment score
     description: Per-text sentiment score with language and support metadata.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       score: float
       language: str
@@ -693,7 +693,7 @@ datasets:
   - id: cohort_metrics
     display_name: Contributor cohort metrics
     description: Participation and retention aggregates for contributor cohorts.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       cohort_id: str
       member_count: int
@@ -707,7 +707,7 @@ datasets:
   - id: attribution_score
     display_name: Contributor and project attribution score
     description: Weighted signal score associating narratives with contributors or projects.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       score: float
       confidence_tier: str
@@ -719,7 +719,7 @@ datasets:
   - id: round_anomaly_signals
     display_name: Round anomaly signals
     description: Statistical anomaly signals for quadratic-funding rounds.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       anomaly_type: str
       severity_score: float
@@ -734,7 +734,7 @@ datasets:
   - id: project_verification_trend
     display_name: Project verification trend
     description: Aggregated verification-event approval and rejection rates.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       approval_rate: float
       rejection_rate: float
@@ -749,7 +749,7 @@ datasets:
   - id: correlation_result
     display_name: Sentiment and price/volume correlation
     description: Pearson correlation result between sentiment and market observations.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       correlation_score: float
       p_value: float
@@ -764,7 +764,7 @@ datasets:
   - id: market_forecast
     display_name: Market forecast
     description: 24-hour and 48-hour forecasts of market health score.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       predicted_trend_24h: str
       predicted_trend_48h: str
@@ -780,7 +780,7 @@ datasets:
   - id: anomaly_detection_result
     display_name: Volume and sentiment anomaly result
     description: Statistical and ML detection of abnormal volume or sentiment observations.
-    owner: data-team@lumenpulse.io
+    owner: data-team@vanguard.io
     schema:
       is_anomaly: bool
       severity_score: float

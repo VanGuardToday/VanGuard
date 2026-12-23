@@ -5,7 +5,7 @@
 ### Access Documentation
 ```
 Development: http://localhost:3000/api/docs
-Production:  https://api.lumenpulse.io/api/docs
+Production:  https://api.vanguard.io/api/docs
 ```
 
 ### Test Endpoints

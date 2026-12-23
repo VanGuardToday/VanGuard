@@ -12,7 +12,7 @@ test.describe('Login', () => {
     await page.goto('/auth/login');
     await expect(page.getByTestId('login-email-input')).toBeVisible();
 
-    await page.getByTestId('login-email-input').fill('e2e@lumenpulse.test');
+    await page.getByTestId('login-email-input').fill('e2e@vanguard.test');
     await page.getByTestId('login-password-input').fill('e2e-password');
     await page.getByTestId('login-submit-button').click();
 

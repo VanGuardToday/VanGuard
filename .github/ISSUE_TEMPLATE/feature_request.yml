@@ -18,7 +18,7 @@ body:
       label: Before you file
       options:
         - label: I have searched the existing issues — including the `Stellar Wave` label — for this.
-        - label: This is a proposal, not a question about how to use Lumenpulse.
+        - label: This is a proposal, not a question about how to use Vanguard.
         - label: I am proposing behaviour, not a refactor with no user-visible effect.
 
   - type: dropdown

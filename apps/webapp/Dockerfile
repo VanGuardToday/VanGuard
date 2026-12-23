@@ -66,9 +66,9 @@ ENV APP_VERSION=$APP_VERSION \
 LABEL org.opencontainers.image.version="$APP_VERSION" \
       org.opencontainers.image.revision="$GIT_SHA"
 
-LABEL org.opencontainers.image.title="lumenpulse-webapp" \
-      org.opencontainers.image.description="Lumenpulse Next.js webapp (production, non-root)" \
-      org.opencontainers.image.source="https://github.com/Pulsefy/Lumenpulse"
+LABEL org.opencontainers.image.title="vanguard-webapp" \
+      org.opencontainers.image.description="Vanguard Next.js webapp (production, non-root)" \
+      org.opencontainers.image.source="https://github.com/Pulsefy/Vanguard"
 
 ENV NODE_ENV=production \
     NPM_CONFIG_UPDATE_NOTIFIER=false \

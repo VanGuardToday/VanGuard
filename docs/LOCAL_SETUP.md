@@ -1,6 +1,6 @@
-# LumenPulse — Local Development Setup
+# VanGuard — Local Development Setup
 
-This is the single source of truth for running the full LumenPulse stack locally. Follow it top to bottom on a fresh machine and you will have every service running within one session.
+This is the single source of truth for running the full VanGuard stack locally. Follow it top to bottom on a fresh machine and you will have every service running within one session.
 
 ---
 
@@ -121,8 +121,8 @@ npm install -g expo-cli
 ## 3. Repository Setup
 
 ```bash
-git clone https://github.com/Pulsefy/Lumenpulse.git
-cd Lumenpulse
+git clone https://github.com/Pulsefy/Vanguard.git
+cd Vanguard
 
 # Install all JS/TS workspace dependencies
 pnpm install
@@ -172,7 +172,7 @@ Minimum values to change:
 
 ```env
 # ── Secrets (required, no defaults) ──────────────────────────────────
-DB_PASSWORD=lumenpulse                       # matches Docker compose POSTGRES_PASSWORD
+DB_PASSWORD=vanguard                       # matches Docker compose POSTGRES_PASSWORD
 JWT_SECRET=change-me-use-a-long-random-string
 STELLAR_SERVER_SECRET=SXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
@@ -180,8 +180,8 @@ STELLAR_SERVER_SECRET=SXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 PORT=3001
 DB_HOST=localhost
 DB_PORT=5433                                 # matches Docker host port
-DB_USERNAME=lumenpulse
-DB_DATABASE=lumenpulse
+DB_USERNAME=vanguard
+DB_DATABASE=vanguard
 
 # ── Optional but useful locally ───────────────────────────────────────
 NODE_ENV=development
@@ -220,12 +220,12 @@ cp apps/data-processing/.env.example apps/data-processing/.env
 Minimum values to change:
 
 ```env
-DATABASE_URL=postgresql://lumenpulse:lumenpulse@localhost:5433/lumenpulse
+DATABASE_URL=postgresql://vanguard:vanguard@localhost:5433/vanguard
 DB_HOST=localhost
 DB_PORT=5433
-DB_NAME=lumenpulse
-DB_USER=lumenpulse
-DB_PASSWORD=lumenpulse
+DB_NAME=vanguard
+DB_USER=vanguard
+DB_PASSWORD=vanguard
 
 # Logging
 LOG_LEVEL=INFO
@@ -560,7 +560,7 @@ pip install -r requirements.txt
 The data processing service uses a different `DB_PORT` than the backend.
 
 1. Open `apps/data-processing/.env`.
-2. Set `DATABASE_URL=postgresql://lumenpulse:lumenpulse@localhost:5433/lumenpulse` (port `5433`).
+2. Set `DATABASE_URL=postgresql://vanguard:vanguard@localhost:5433/vanguard` (port `5433`).
 3. Also set `DB_PORT=5433`.
 
 ---

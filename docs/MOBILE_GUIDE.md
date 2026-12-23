@@ -1,4 +1,4 @@
-# Lumenpulse Mobile — Developer Guide
+# Vanguard Mobile — Developer Guide
 
 A step-by-step guide for new contributors to go from a fresh clone to a running simulator, and to understand the codebase well enough to contribute effectively.
 
@@ -68,8 +68,8 @@ npm install -g expo-cli
 
 ```bash
 # Fork the repo on GitHub first, then:
-git clone https://github.com/<your-username>/lumenpulse.git
-cd lumenpulse
+git clone https://github.com/<your-username>/vanguard.git
+cd vanguard
 ```
 
 ### 2. Create a feature branch
@@ -299,7 +299,7 @@ EXPO_PUBLIC_APP_VARIANT=development
 ### Against production
 
 ```bash
-EXPO_PUBLIC_API_URL=https://api.lumenpulse.io
+EXPO_PUBLIC_API_URL=https://api.vanguard.io
 EXPO_PUBLIC_APP_VARIANT=production
 ```
 

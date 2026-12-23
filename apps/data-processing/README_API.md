@@ -49,14 +49,14 @@ measured_fpr = false_positive_rate(detector, held_out_in_distribution_texts)
 
 ### Monitoring
 
-Prometheus exports `lumenpulse_inference_requests_total` and
-`lumenpulse_inference_ood_total`, both labeled by `endpoint` (`/analyze` or
+Prometheus exports `vanguard_inference_requests_total` and
+`vanguard_inference_ood_total`, both labeled by `endpoint` (`/analyze` or
 `/analyze-batch`). The OOD fraction can be monitored per endpoint with:
 
 ```promql
-sum by (endpoint) (rate(lumenpulse_inference_ood_total[5m]))
+sum by (endpoint) (rate(vanguard_inference_ood_total[5m]))
 /
-sum by (endpoint) (rate(lumenpulse_inference_requests_total[5m]))
+sum by (endpoint) (rate(vanguard_inference_requests_total[5m]))
 ```
 
 ## Price prediction ensembles

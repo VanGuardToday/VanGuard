@@ -28,14 +28,14 @@ export async function generateMetadata({ params }: GrantRoundDetailPageProps): P
   const summary = await fetchRoundSummary(params.id);
 
   const title = summary
-    ? `Grant Round: ${summary.round.name} - LumenPulse`
-    : `Grant Round #${params.id} - LumenPulse`;
+    ? `Grant Round: ${summary.round.name} - VanGuard`
+    : `Grant Round #${params.id} - VanGuard`;
 
   const description = summary
-    ? `View details for "${summary.round.name}" — ${summary.projects.length} projects, ${formatPoolDisplay(summary.poolBalance)} XLM matching pool on LumenPulse quadratic funding.`
-    : `Explore grant round details, matching pool allocations, and project funding on LumenPulse.`;
+    ? `View details for "${summary.round.name}" — ${summary.projects.length} projects, ${formatPoolDisplay(summary.poolBalance)} XLM matching pool on VanGuard quadratic funding.`
+    : `Explore grant round details, matching pool allocations, and project funding on VanGuard.`;
 
-  const ogImage = "/assets/lumenpulse-03.png";
+  const ogImage = "/assets/vanguard-03.png";
 
   return {
     title,
@@ -43,9 +43,9 @@ export async function generateMetadata({ params }: GrantRoundDetailPageProps): P
     openGraph: {
       title,
       description,
-      url: `https://lumenpulse.app/grants/${params.id}`,
-      siteName: "LumenPulse",
-      images: [{ url: ogImage, width: 71, height: 71, alt: "LumenPulse" }],
+      url: `https://vanguard.app/grants/${params.id}`,
+      siteName: "VanGuard",
+      images: [{ url: ogImage, width: 71, height: 71, alt: "VanGuard" }],
       locale: "en_US",
       type: "website",
     },
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: GrantRoundDetailPageProps): P
       title,
       description,
       images: [ogImage],
-      creator: "@lumenpulse",
+      creator: "@vanguard",
     },
   };
 }

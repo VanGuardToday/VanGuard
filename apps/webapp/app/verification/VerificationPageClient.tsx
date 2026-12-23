@@ -89,7 +89,7 @@ export default function VerificationPageClient() {
           </div>
           <p className="text-foreground/50 text-base max-w-xl leading-relaxed">
             The community decides which projects earn{" "}
-            <span className="text-primary font-semibold">Lumenpulse Verified</span> status and
+            <span className="text-primary font-semibold">Vanguard Verified</span> status and
             become eligible for matching funds. Voting weight is determined by your reputation score
             or governance token balance.
           </p>

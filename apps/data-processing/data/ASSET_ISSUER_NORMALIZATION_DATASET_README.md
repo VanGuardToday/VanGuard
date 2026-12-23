@@ -2,7 +2,7 @@
 
 ## Overview
 
-This dataset provides validation test cases for issuer-aware asset normalization in the Lumenpulse data processing pipeline. It ensures that asset normalization logic correctly handles both native assets (like XLM with no issuer) and issued assets (with specific issuer addresses).
+This dataset provides validation test cases for issuer-aware asset normalization in the Vanguard data processing pipeline. It ensures that asset normalization logic correctly handles both native assets (like XLM with no issuer) and issued assets (with specific issuer addresses).
 
 ## Purpose
 
@@ -187,4 +187,4 @@ When adding real issuer addresses:
 
 - [Stellar Asset Documentation](https://developers.stellar.org/docs/learn/fundamentals/stellar-data-assets/)
 - [Stellar Asset Issuance](https://developers.stellar.org/docs/tutorials/assets/)
-- [Issue #875](https://github.com/sheyman546/Lumenpulse/issues/875) - Original issue for this dataset
+- [Issue #875](https://github.com/sheyman546/Vanguard/issues/875) - Original issue for this dataset

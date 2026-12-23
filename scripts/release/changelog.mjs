@@ -44,7 +44,7 @@ const markdown = renderChangelog({
   date: new Date().toISOString().slice(0, 10),
   previous,
   groups: groupByApp(changes),
-  repo: process.env.GITHUB_REPOSITORY || 'Pulsefy/Lumenpulse',
+  repo: process.env.GITHUB_REPOSITORY || 'Pulsefy/Vanguard',
 });
 
 const out = arg('--out');

@@ -574,7 +574,7 @@ export default function SettingsScreen() {
               {t('settings.platform')}
             </Text>
             <Text style={[styles.infoValue, { color: colors.text }]} accessible>
-              Lumenpulse Mobile
+              Vanguard Mobile
             </Text>
           </View>
 

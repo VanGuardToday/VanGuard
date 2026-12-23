@@ -1,8 +1,8 @@
-# LumenPulse
+# VanGuard
 
-LumenPulse is a cutting-edge, decentralized crypto news aggregator and portfolio management platform built on the Stellar blockchain ecosystem. Leveraging Stellar's sub-second settlements, low fees, and Soroban smart contracts, LumenPulse curates real-time news from trusted sources, enables seamless portfolio tracking, and rewards community contributions with on-chain incentives—empowering users with transparent, borderless access to crypto insights.
+VanGuard is a cutting-edge, decentralized crypto news aggregator and portfolio management platform built on the Stellar blockchain ecosystem. Leveraging Stellar's sub-second settlements, low fees, and Soroban smart contracts, VanGuard curates real-time news from trusted sources, enables seamless portfolio tracking, and rewards community contributions with on-chain incentives—empowering users with transparent, borderless access to crypto insights.
 
-Designed for crypto enthusiasts, traders, and developers worldwide, LumenPulse simplifies staying informed and managing assets in volatile markets. Whether you're a novice investor monitoring trends or a DeFi power user analyzing on-chain data, the platform's intuitive UI, robust API, and blockchain integration foster informed decisions and community-driven content, all while promoting financial inclusion through Stellar's efficient infrastructure.
+Designed for crypto enthusiasts, traders, and developers worldwide, VanGuard simplifies staying informed and managing assets in volatile markets. Whether you're a novice investor monitoring trends or a DeFi power user analyzing on-chain data, the platform's intuitive UI, robust API, and blockchain integration foster informed decisions and community-driven content, all while promoting financial inclusion through Stellar's efficient infrastructure.
 
 ## Features
 ### Core
@@ -19,7 +19,7 @@ Designed for crypto enthusiasts, traders, and developers worldwide, LumenPulse s
 
 ## Local Development
 
-For a step-by-step guide to running the complete LumenPulse stack locally—including wallet setup, Soroban tooling, environment variables, seeded data, and service startup order—see **[docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md)**.
+For a step-by-step guide to running the complete VanGuard stack locally—including wallet setup, Soroban tooling, environment variables, seeded data, and service startup order—see **[docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md)**.
 
 ### Testnet Operations
 
@@ -29,7 +29,7 @@ signals, and routine maintenance, see the
 
 ## Migration Notes
 
-LumenPulse has migrated to Stellar/Soroban architecture. For details on changes from prior chain assumptions, completed migrations, and legacy cleanup, see [Stellar Migration Notes](docs/STELLAR_MIGRATION_NOTES.md).
+VanGuard has migrated to Stellar/Soroban architecture. For details on changes from prior chain assumptions, completed migrations, and legacy cleanup, see [Stellar Migration Notes](docs/STELLAR_MIGRATION_NOTES.md).
 
 ## Architecture Decisions & Operational Playbooks
 
@@ -70,10 +70,10 @@ Related implementation summaries remain cross-referenced there so the historical
 - pnpm workspaces with TurboRepo for unified builds.
 
 ## Repository Structure
-LumenPulse is a monorepo for streamlined development across web, API, data, and blockchain layers. The structure supports independent module scaling while sharing utilities like auth and Stellar helpers.
+VanGuard is a monorepo for streamlined development across web, API, data, and blockchain layers. The structure supports independent module scaling while sharing utilities like auth and Stellar helpers.
 
 ```
-lumenpulse/
+vanguard/
 ├── apps/
 │   ├── frontend/              # Next.js UI (dashboards, news feeds)
 │   ├── backend-api/           # Express.js REST API (data endpoints)
@@ -106,8 +106,8 @@ For module-specific docs: [FRONTEND.md](FRONTEND.md), [BACKEND.md](BACKEND.md), 
 ### Installation
 1. Clone the repository:
    ```
-   git clone https://github.com/Pulsefy/Lumenpulse.git
-   cd Lumenpulse
+   git clone https://github.com/Pulsefy/Vanguard.git
+   cd Vanguard
    ```
 
 2. Install dependencies:
@@ -150,7 +150,7 @@ For module-specific docs: [FRONTEND.md](FRONTEND.md), [BACKEND.md](BACKEND.md), 
 3. Deploy/deploy test contract:
    ```
    cd soroban-contracts
-   soroban contract deploy --wasm target/wasm32-unknown-unknown/release/lumenpulse.wasm --network testnet
+   soroban contract deploy --wasm target/wasm32-unknown-unknown/release/vanguard.wasm --network testnet
    ```
 4. Connect wallet in frontend to test news/portfolio features.
 
@@ -184,7 +184,7 @@ For module-specific docs: [FRONTEND.md](FRONTEND.md), [BACKEND.md](BACKEND.md), 
 4. **API**: Query endpoints like `/api/news` or `/api/portfolio`.
 
 ## Contributing
-We welcome contributions to evolve LumenPulse! See [CONTRIBUTING.md](CONTRIBUTING.md) for details:
+We welcome contributions to evolve VanGuard! See [CONTRIBUTING.md](CONTRIBUTING.md) for details:
 - **Issues**: Report bugs/features with repro steps.
 - **PRs**:
   1. Fork/branch: `git checkout -b feat/your-feature`.
@@ -199,7 +199,7 @@ MIT License. See [LICENSE](LICENSE).
 
 
 ## Support & Community
-- Join the [Lumenpulse Discord](https://discord.gg/gBmApTNVV) for real-time help, discussions, and updates.
+- Join the [Vanguard Discord](https://discord.gg/gBmApTNVV) for real-time help, discussions, and updates.
 - Have questions? Open an issue or DM @pulsefy.
 
-Built with ❤️ by the LumenPulse Team. Powered by Stellar. 🚀
+Built with ❤️ by the VanGuard Team. Powered by Stellar. 🚀

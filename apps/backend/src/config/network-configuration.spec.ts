@@ -7,7 +7,7 @@ describe('Network Configuration Separation (Issue #1587)', () => {
     DB_PORT: '5432',
     DB_USERNAME: 'postgres',
     DB_PASSWORD: 'password',
-    DB_DATABASE: 'lumenpulse_test',
+    DB_DATABASE: 'vanguard_test',
     JWT_SECRET: 'super-secret-jwt-key-for-testing-purposes-only',
     STELLAR_SERVER_SECRET:
       'SBTESTSECRETKEYFORSTELLARHORIZONSERVERTEST12345678901234567890',

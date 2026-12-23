@@ -86,7 +86,7 @@ def main() -> None:
     log_level = os.getenv("LOG_LEVEL", "info").lower()
 
     logger.info("=" * 70)
-    logger.info("LumenPulse Inference Service Starting")
+    logger.info("VanGuard Inference Service Starting")
     logger.info("  host=%s  port=%d  workers=%d", host, port, workers)
     logger.info("=" * 70)
 

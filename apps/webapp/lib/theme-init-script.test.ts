@@ -20,7 +20,7 @@ describe('Theme Initialization Script', () => {
 
     it('should contain the storage key constant', () => {
       const script = getThemeInitScript();
-      expect(script).toContain('lumenpulse-theme-preference');
+      expect(script).toContain('vanguard-theme-preference');
     });
 
     it('should contain the theme attribute constant', () => {

@@ -1,6 +1,6 @@
 # Testnet On-Chain Query Plan Audit
 
-Issue: Pulsefy/Lumenpulse#813
+Issue: Pulsefy/Vanguard#813
 
 ## Top Slow Query Families
 

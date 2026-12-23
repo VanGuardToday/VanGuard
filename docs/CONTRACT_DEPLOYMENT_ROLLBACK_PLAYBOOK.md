@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary & Purpose
 
-The Lumenpulse protocol relies on a modular suite of Soroban smart contracts built in Rust on the Stellar blockchain. These contracts handle core decentralized capabilities including protocol token distribution, milestone escrow vaults, quadratic funding matching pools, reputation tracking, streaming treasury allocations, and price normalizations.
+The Vanguard protocol relies on a modular suite of Soroban smart contracts built in Rust on the Stellar blockchain. These contracts handle core decentralized capabilities including protocol token distribution, milestone escrow vaults, quadratic funding matching pools, reputation tracking, streaming treasury allocations, and price normalizations.
 
 This playbook provides an authoritative, step-by-step operational guide for:
 1. **Pre-Deployment & Environment Setup**: Toolchains, keys, network parameters, and funding.
@@ -88,7 +88,7 @@ Configure your local `.env` or deployment runtime environment variables:
 
 ### 3.1 Complete Contract Inventory
 
-The Lumenpulse on-chain repository (`apps/onchain/contracts/`) contains active protocol members, utility contracts, and deferred crates. All active contracts are accounted for in the canonical manifest:
+The Vanguard on-chain repository (`apps/onchain/contracts/`) contains active protocol members, utility contracts, and deferred crates. All active contracts are accounted for in the canonical manifest:
 
 ```mermaid
 flowchart TD
@@ -313,7 +313,7 @@ The canonical source of truth for all active testnet contracts is [`apps/onchain
 The manifest validator ([`apps/onchain/scripts/validate-manifest.js`](../apps/onchain/scripts/validate-manifest.js)) strictly enforces:
 1. **Exact 19 Contract Entries**: No missing and no undeclared keys.
    - Deployed set: `contributor_registry`, `project_registry`, `crowdfund_vault`, `matching_pool`, `treasury`, `lumen_token`, `pricing_adapter`.
-   - Explicitly deferred / undeployed set: `feature_flags`, `idempotency_guard`, `liquidity_pool`, `lumenpulse_curation`, `notification_broker`, `notification_interface`, `protocol_registry`, `reentrancy_guard`, `stable_swap_pool`, `upgradable_contract`, `vesting_wallet`, `yield_vault`.
+   - Explicitly deferred / undeployed set: `feature_flags`, `idempotency_guard`, `liquidity_pool`, `vanguard_curation`, `notification_broker`, `notification_interface`, `protocol_registry`, `reentrancy_guard`, `stable_swap_pool`, `upgradable_contract`, `vesting_wallet`, `yield_vault`.
 2. **Format Validation**:
    - Contract IDs must match Soroban address regex: `^C[0-9A-Z]{55}$`.
    - WASM hashes must match 64-character hex regex: `^[A-Fa-f0-9]{64}$`.
@@ -556,7 +556,7 @@ In the rare event of irreversible storage corruption:
 
 ### 8.1 Emergency Controls Matrix
 
-Lumenpulse smart contracts provide granular emergency halt controls to protect user funds and protocol integrity:
+Vanguard smart contracts provide granular emergency halt controls to protect user funds and protocol integrity:
 
 | Contract | Emergency Method | Caller Auth | Action / Impact |
 |---|---|---|---|

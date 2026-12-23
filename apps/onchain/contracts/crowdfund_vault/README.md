@@ -1,6 +1,6 @@
-# LumenPulse Crowdfund Vault Contract
+# VanGuard Crowdfund Vault Contract
 
-This Soroban smart contract operates as the decentralized escrow, milestone-tracking, voting consensus, and notification routing engine for project fundraising campaigns within the **LumenPulse** ecosystem.
+This Soroban smart contract operates as the decentralized escrow, milestone-tracking, voting consensus, and notification routing engine for project fundraising campaigns within the **VanGuard** ecosystem.
 
 By leveraging Stellar's sub-second finality and low-cost execution, the `crowdfund_vault` protects both creators and backers. It secures committed capital in contract instances, programmatically unlocks milestones via administrative approval or contributor voting matrix structures, and exposes an event bus for real-time portfolio synchronization.
 

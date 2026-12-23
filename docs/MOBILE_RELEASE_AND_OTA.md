@@ -1,6 +1,6 @@
 # Mobile Release and OTA Process
 
-How a Lumenpulse mobile release is cut, how an over-the-air (OTA) update is published, how
+How a Vanguard mobile release is cut, how an over-the-air (OTA) update is published, how
 either is rolled back, and what gates a release. This is the operational counterpart to
 [mobile-contributing.md](mobile-contributing.md), which covers day-to-day development.
 
@@ -400,7 +400,7 @@ and then shipping a *newer* build that contains the old code.
   after the rollback. Users must reopen the app for
   [contexts/NotificationsContext.tsx](../apps/mobile/contexts/NotificationsContext.tsx) to
   re-register.
-- **Persisted local state.** The selected environment (`@lumenpulse_environment`), cached data,
+- **Persisted local state.** The selected environment (`@vanguard_environment`), cached data,
   saved drafts, and the queued mutations in `lib/mutation-queue.ts` all survive. A release that
   wrote a bad value or an incompatible cache shape needs a migration or a targeted clear in the
   fix build; rolling back the code does not clean it up.

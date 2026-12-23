@@ -209,7 +209,7 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
 
     await this.sendMessage(
       chatId,
-      'Welcome to LumenPulse Bot! 🚀\n\n' +
+      'Welcome to VanGuard Bot! 🚀\n\n' +
         'You are now subscribed to all alerts.\n' +
         'Use /help to see available commands.',
     );
@@ -496,7 +496,7 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
   private async handleHelp(msg: Message) {
     const chatId = this.getChatId(msg);
     const helpText =
-      '*LumenPulse Bot Commands* 🤖\n\n' +
+      '*VanGuard Bot Commands* 🤖\n\n' +
       '/start - Subscribe to alerts\n' +
       '/status - Check your subscription status\n' +
       '/price <asset> - Get current price (default: XLM)\n' +

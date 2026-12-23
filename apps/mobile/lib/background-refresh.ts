@@ -27,7 +27,7 @@ import { PRIVACY_KEY_PREFIX } from './privacy-preferences';
 import { storage } from './storage';
 import { syncAndGetWatchlist } from './watchlist';
 
-export const BACKGROUND_REFRESH_TASK = 'lumenpulse-background-refresh';
+export const BACKGROUND_REFRESH_TASK = 'vanguard-background-refresh';
 
 /** Both platforms enforce a 15-minute floor; 30 keeps battery cost low. */
 export const BACKGROUND_REFRESH_INTERVAL_MINUTES = 30;

@@ -1,6 +1,6 @@
 # Database Index Audit & Optimization Report
 
-**Issue**: [#1422 Backend: Audit database indexes against hot queries](https://github.com/Pulsefy/Lumenpulse/issues/1422)  
+**Issue**: [#1422 Backend: Audit database indexes against hot queries](https://github.com/Pulsefy/Vanguard/issues/1422)  
 **Wave**: Wave 9  
 **Target Database**: PostgreSQL 16 (TypeORM / NestJS)  
 **Migration**: [`1852000000000-AuditAndOptimizeDatabaseIndexes.ts`](./src/database/migrations/1852000000000-AuditAndOptimizeDatabaseIndexes.ts)  
@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary
 
-As the Lumenpulse database schema expanded across eight development waves through two migration directories, indexes were added ad hoc alongside individual feature implementations. Over time, this resulted in two critical performance anti-patterns:
+As the Vanguard database schema expanded across eight development waves through two migration directories, indexes were added ad hoc alongside individual feature implementations. Over time, this resulted in two critical performance anti-patterns:
 1. **Index Bloat and Write Amplification**: Redundant left-prefix indexes and duplicate constraints forced PostgreSQL to update multiple b-tree structures for every `INSERT`, `UPDATE`, and `DELETE`, wasting disk I/O and polluting the shared buffer pool.
 2. **Missing Indexes on Hot Execution Paths**: Several high-frequency polling workers, notification fanout routines, and user feed endpoints executed table-wide sequential scans or unindexed sort steps (`Sort Method: top-N heapsort`), degrading latency and concurrency under load.
 

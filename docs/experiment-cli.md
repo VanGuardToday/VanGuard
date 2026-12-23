@@ -1,6 +1,6 @@
 # Experiment CLI
 
-**Issue:** [#1459 — Provide a reproducible experiment CLI](https://github.com/Pulsefy/Lumenpulse/issues/1459)
+**Issue:** [#1459 — Provide a reproducible experiment CLI](https://github.com/Pulsefy/Vanguard/issues/1459)
 
 `scripts/experiment.py` is the supported entry point for model experiments. It
 replaces the `demo_*.py` scripts that used to live at the service root and

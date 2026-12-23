@@ -142,7 +142,7 @@ describe('AuthService – Password Reset', () => {
                 STELLAR_SERVER_SECRET:
                   'SCZANGBA5YHTNYVVV3C7CAZMCLXPILHSE7HG3EQMKJBXLSPHCQOEK3I',
                 STELLAR_NETWORK: 'testnet',
-                DOMAIN: 'lumenpulse.io',
+                DOMAIN: 'vanguard.io',
               };
               return map[key] ?? fallback;
             }),
@@ -390,7 +390,7 @@ describe('AuthService – Refresh Tokens', () => {
                 STELLAR_SERVER_SECRET:
                   'SCZANGBA5YHTNYVVV3C7CAZMCLXPILHSE7HG3EQMKJBXLSPHCQOEK3I',
                 STELLAR_NETWORK: 'testnet',
-                DOMAIN: 'lumenpulse.io',
+                DOMAIN: 'vanguard.io',
               };
               return map[key] ?? fallback;
             }),

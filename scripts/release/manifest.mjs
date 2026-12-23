@@ -40,7 +40,7 @@ function main() {
   const manifest = buildManifest({
     version: flag('--version'),
     sha: flag('--sha'),
-    repo: process.env.GITHUB_REPOSITORY || 'Pulsefy/Lumenpulse',
+    repo: process.env.GITHUB_REPOSITORY || 'Pulsefy/Vanguard',
     images: imageFiles.map((f) => JSON.parse(fs.readFileSync(f, 'utf8'))),
     wasm: flag('--wasm') ? JSON.parse(fs.readFileSync(flag('--wasm'), 'utf8')) : null,
     sbom: flag('--sbom') ?? null,

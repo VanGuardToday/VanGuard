@@ -70,10 +70,10 @@ serve (the gap is logged), so older artifacts keep working.
 | `FEATURE_DRIFT_SERVING_WINDOW` | `7d` | Look-back window for serving features |
 
 ## Observability (Prometheus)
-* `lumenpulse_feature_drift_psi{feature_set,feature}` — latest PSI per feature
-* `lumenpulse_feature_drift_alerts_total{feature_set,reason}` — drift alerts
+* `vanguard_feature_drift_psi{feature_set,feature}` — latest PSI per feature
+* `vanguard_feature_drift_alerts_total{feature_set,reason}` — drift alerts
   (`reason` = `distribution` | `schema`)
-* `lumenpulse_feature_schema_mismatch_total{feature_set}` — serving-time schema
+* `vanguard_feature_schema_mismatch_total{feature_set}` — serving-time schema
   version mismatches
 
 `model_registry.get_registry_status()` now also surfaces the live model's

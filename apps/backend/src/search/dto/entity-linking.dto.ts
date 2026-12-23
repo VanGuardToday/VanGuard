@@ -5,7 +5,7 @@ export class EntityLinkingQueryDto {
   @ApiProperty({
     description:
       'Input text to resolve into known projects/assets/ecosystem entities',
-    example: 'LumenPulse project tracks XLM and USDC in the Stellar ecosystem.',
+    example: 'VanGuard project tracks XLM and USDC in the Stellar ecosystem.',
   })
   @IsString()
   text: string;
@@ -28,9 +28,9 @@ export class EntityLinkingQueryDto {
 export class LinkedProjectDto {
   @ApiProperty({ example: 42 })
   projectId: number;
-  @ApiProperty({ example: 'LumenPulse Wallet' })
+  @ApiProperty({ example: 'VanGuard Wallet' })
   name: string;
-  @ApiProperty({ example: 'lumenpulse' })
+  @ApiProperty({ example: 'vanguard' })
   matchedMention: string;
 }
 

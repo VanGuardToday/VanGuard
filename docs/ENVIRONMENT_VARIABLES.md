@@ -1,8 +1,8 @@
-# Lumenpulse Environment Variables
+# Vanguard Environment Variables
 
 ## Purpose
 
-This document provides a single reference for environment variables used by the Lumenpulse applications and tooling.
+This document provides a single reference for environment variables used by the Vanguard applications and tooling.
 
 It covers:
 
@@ -53,7 +53,7 @@ The matrix distinguishes between local development, CI/test usage, and testnet d
 | `DB_NAME`     | Optional    |     ✓ |       ✓ |              — |      No | Legacy database-name alias used by some tooling. |
 | `DB_PASSWORD` | Required    |     ✓ |       ✓ |              — | **Yes** | PostgreSQL password.                             |
 | `NODE_ENV`    | Optional    |     ✓ |       ✓ |              — |      No | Node.js runtime environment.                     |
-| `ENVIRONMENT` | Optional    |     ✓ |       ✓ |              — |      No | Lumenpulse environment identifier.               |
+| `ENVIRONMENT` | Optional    |     ✓ |       ✓ |              — |      No | Vanguard environment identifier.               |
 | `CORS_ORIGIN` | Conditional |     ✓ |       ✓ |              — |      No | Comma-separated allowed CORS origins. Required in production; the backend refuses to start when unset there. The value is an explicit allowlist — no wildcard `*` origins. |
 
 ## Authentication

@@ -2,7 +2,7 @@
 
 ## Summary
 
-Implements a full-stack project verification system that lets the community vote on which projects earn **Lumenpulse Verified** status and become eligible for matching funds. Voting weight is configurable — flat (one-address-one-vote), reputation-based (from `contributor_registry`), or governance token balance.
+Implements a full-stack project verification system that lets the community vote on which projects earn **Vanguard Verified** status and become eligible for matching funds. Voting weight is configurable — flat (one-address-one-vote), reputation-based (from `contributor_registry`), or governance token balance.
 
 Closes #572
 

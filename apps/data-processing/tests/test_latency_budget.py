@@ -11,7 +11,7 @@ from src.config.latency_budget import (
     record_latency,
 )
 
-_BREACH_METRIC_NAME = "lumenpulse_inference_latency_budget_breaches_total"
+_BREACH_METRIC_NAME = "vanguard_inference_latency_budget_breaches_total"
 
 
 def _counter_value(endpoint: str, method: str) -> float:

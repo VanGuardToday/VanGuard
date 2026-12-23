@@ -23,7 +23,7 @@ describe('startup-metrics', () => {
 
   it('publishes on globalThis for the startup E2E spec', () => {
     markStartupPhase('jsEvaluated');
-    const g = globalThis as { __LUMENPULSE_STARTUP__?: ReturnType<typeof getStartupMetrics> };
-    expect(g.__LUMENPULSE_STARTUP__).toBeDefined();
+    const g = globalThis as { __VANGUARD_STARTUP__?: ReturnType<typeof getStartupMetrics> };
+    expect(g.__VANGUARD_STARTUP__).toBeDefined();
   });
 });

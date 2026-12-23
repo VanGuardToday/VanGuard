@@ -6,14 +6,14 @@ Operational guide for indexer lag and external source failure alerts in `apps/da
 
 | Signal | Metric | Source |
 |--------|--------|--------|
-| Horizon ledger freshness | `lumenpulse_indexer_lag_seconds{metric_name="stellar_ledger_lag"}` | Stellar Horizon latest ledger `closed_at` |
-| Pipeline analytics freshness | `lumenpulse_indexer_lag_seconds{metric_name="pipeline_analytics_lag"}` | Latest `analytics_records.created_at` in PostgreSQL |
-| Dataset freshness SLA | `lumenpulse_ingestion_dataset_freshness_seconds{dataset}` vs `lumenpulse_ingestion_dataset_freshness_target_seconds{dataset}` | Explicit dataset SLA table |
-| Dataset completeness SLA | `lumenpulse_ingestion_dataset_completeness_ratio{dataset}` vs `lumenpulse_ingestion_dataset_completeness_target_ratio{dataset}` | Explicit dataset SLA table |
-| External source health | `lumenpulse_source_health{source=...}` | Last fetch success (`1`) or failure (`0`) |
-| Source failures | `lumenpulse_source_failures_total{source,failure_type}` | News, Horizon, price feed fetch errors |
+| Horizon ledger freshness | `vanguard_indexer_lag_seconds{metric_name="stellar_ledger_lag"}` | Stellar Horizon latest ledger `closed_at` |
+| Pipeline analytics freshness | `vanguard_indexer_lag_seconds{metric_name="pipeline_analytics_lag"}` | Latest `analytics_records.created_at` in PostgreSQL |
+| Dataset freshness SLA | `vanguard_ingestion_dataset_freshness_seconds{dataset}` vs `vanguard_ingestion_dataset_freshness_target_seconds{dataset}` | Explicit dataset SLA table |
+| Dataset completeness SLA | `vanguard_ingestion_dataset_completeness_ratio{dataset}` vs `vanguard_ingestion_dataset_completeness_target_ratio{dataset}` | Explicit dataset SLA table |
+| External source health | `vanguard_source_health{source=...}` | Last fetch success (`1`) or failure (`0`) |
+| Source failures | `vanguard_source_failures_total{source,failure_type}` | News, Horizon, price feed fetch errors |
 
-Log alerts are emitted by logger `lumenpulse.ingestion_alerts` with prefix `INGESTION_ALERT`.
+Log alerts are emitted by logger `vanguard.ingestion_alerts` with prefix `INGESTION_ALERT`.
 
 The dataset-level SLA contract is committed in
 [INGESTION_DATASET_SLAS.md](INGESTION_DATASET_SLAS.md).
@@ -65,7 +65,7 @@ Prometheus metrics are exposed on the data-processing metrics port (default `909
 **Symptoms**
 
 - Log: `Indexer lag alert: stellar_ledger_lag`
-- Metric `lumenpulse_indexer_lag_seconds` above threshold
+- Metric `vanguard_indexer_lag_seconds` above threshold
 
 **Remediation**
 
@@ -93,8 +93,8 @@ Prometheus metrics are exposed on the data-processing metrics port (default `909
 **Symptoms**
 
 - Log: `External source failure: <source>`
-- `lumenpulse_source_failures_total` increasing
-- `lumenpulse_source_health{source="..."} == 0`
+- `vanguard_source_failures_total` increasing
+- `vanguard_source_health{source="..."} == 0`
 
 **Sources**
 
@@ -107,14 +107,14 @@ Prometheus metrics are exposed on the data-processing metrics port (default `909
 1. Validate API keys (`CRYPTOCOMPARE_API_KEY`, `NEWSAPI_API_KEY`) and network egress.
 2. Check upstream rate limits or outages.
 3. Retry with `python src/main.py` or wait for the next scheduled pipeline run.
-4. Confirm `lumenpulse_source_health` returns to `1` after a successful fetch.
+4. Confirm `vanguard_source_health` returns to `1` after a successful fetch.
 
 ## Alert: Dataset SLA breach
 
 **Symptoms**
 
 - Log: `Dataset SLA breach: <dataset>`
-- `lumenpulse_ingestion_dataset_sla_breach{dataset="...",sla_type="..."} == 1`
+- `vanguard_ingestion_dataset_sla_breach{dataset="...",sla_type="..."} == 1`
 - Prometheus alert `IngestionDatasetFreshnessSLABreach` or
   `IngestionDatasetCompletenessSLABreach`
 

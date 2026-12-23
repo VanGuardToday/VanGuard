@@ -50,7 +50,7 @@ export class UpsertFeatureFlagDto {
     description:
       'Principal IDs always granted the flag, overriding `rolloutPercentage`.',
     type: [String],
-    example: ['user-123', 'qa@lumenpulse.com'],
+    example: ['user-123', 'qa@vanguard.com'],
   })
   @IsOptional()
   @IsArray()
@@ -105,7 +105,7 @@ export class UpsertFeatureFlagDto {
       'Identifier of the user who changed this flag. Only used when the ' +
       'request has no authenticated user; otherwise the JWT identity is ' +
       'recorded so the audit trail cannot be spoofed.',
-    example: 'admin@lumenpulse.com',
+    example: 'admin@vanguard.com',
   })
   @IsOptional()
   @IsString()
@@ -159,7 +159,7 @@ export class FeatureFlagResponseDto {
 
   @ApiPropertyOptional({
     description: 'Identifier of the user who last changed this flag',
-    example: 'admin@lumenpulse.com',
+    example: 'admin@vanguard.com',
   })
   changedBy?: string | null;
 
@@ -280,7 +280,7 @@ export class FlagAuditLogResponseDto {
 
   @ApiPropertyOptional({
     description: 'Actor who requested the change',
-    example: 'admin@lumenpulse.com',
+    example: 'admin@vanguard.com',
   })
   actor: string | null;
 

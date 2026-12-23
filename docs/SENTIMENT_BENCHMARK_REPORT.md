@@ -1,6 +1,6 @@
 # Sentiment benchmarking: VADER vs FinBERT
 
-This report compares the legacy **VADER** compound score (with LumenPulse English crypto keyword hints) against **ProsusAI/finbert** scores used in `apps/data-processing/src/analytics/sentiment.py`.
+This report compares the legacy **VADER** compound score (with VanGuard English crypto keyword hints) against **ProsusAI/finbert** scores used in `apps/data-processing/src/analytics/sentiment.py`.
 
 ## Method
 

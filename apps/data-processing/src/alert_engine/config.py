@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 import logging
-engine_logger = logging.getLogger("lumenpulse.alert_engine")
+engine_logger = logging.getLogger("vanguard.alert_engine")
 from typing import List, Optional, Dict, Any
 
 from src.alert_engine.rule import (

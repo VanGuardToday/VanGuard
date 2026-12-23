@@ -7,9 +7,9 @@
 //   3. The RAII drop at function exit (normal or early return) releases the lock.
 //
 // Import to add at the top of lib.rs:
-//   use lumenpulse_reentrancy_guard::ReentrancyGuard;
+//   use vanguard_reentrancy_guard::ReentrancyGuard;
 
-use lumenpulse_reentrancy_guard::ReentrancyGuard;
+use vanguard_reentrancy_guard::ReentrancyGuard;
 
 // ─── deposit() ───────────────────────────────────────────────────────────────
 //

@@ -1,6 +1,6 @@
-# Contributor Guidelines - Lumenpulse Mobile
+# Contributor Guidelines - Vanguard Mobile
 
-Welcome! We're excited to have you contribute to the Lumenpulse Mobile app. This document outlines the workflows and expectations for contributors.
+Welcome! We're excited to have you contribute to the Vanguard Mobile app. This document outlines the workflows and expectations for contributors.
 
 ## Development Environment Setup
 

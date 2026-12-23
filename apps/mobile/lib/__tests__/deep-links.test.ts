@@ -164,7 +164,7 @@ describe('resolveDeepLink', () => {
   });
 
   it('parses https universal links with the route in the pathname', () => {
-    const resolved = resolveDeepLink('https://lumenpulse.app/projects/abc?ref=share');
+    const resolved = resolveDeepLink('https://vanguard.app/projects/abc?ref=share');
     expect(resolved).toMatchObject({
       route: '/projects/abc?ref=share',
       params: { id: 'abc', ref: 'share' },
@@ -281,7 +281,7 @@ describe('resolveNotificationTarget payload conventions', () => {
 
   it('honors full deep link URLs passed as url', () => {
     expect(resolveNotificationTarget({ url: 'mobile://projects/9' })).toBe('/projects/9');
-    expect(resolveNotificationTarget({ url: 'https://lumenpulse.app/grants/3' })).toBe('/grants/3');
+    expect(resolveNotificationTarget({ url: 'https://vanguard.app/grants/3' })).toBe('/grants/3');
   });
 
   it('prefers screen over url', () => {

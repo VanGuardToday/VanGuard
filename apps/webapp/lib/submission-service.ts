@@ -31,7 +31,7 @@ const MOCK_SUBMISSIONS: ProjectSubmission[] = [
     creatorPublicKey: "GDEMO2...CREATOR",
     title: "Community Treasury Dashboard",
     content:
-      "A real-time dashboard for the Lumenpulse community treasury showing fund allocations, upcoming disbursements, and historical spending patterns. Built with Next.js and connected to Stellar Horizon API for on-chain transparency.",
+      "A real-time dashboard for the Vanguard community treasury showing fund allocations, upcoming disbursements, and historical spending patterns. Built with Next.js and connected to Stellar Horizon API for on-chain transparency.",
     status: "CHANGES_REQUESTED",
     reviewerId: "reviewer-bob",
     reviewNote:

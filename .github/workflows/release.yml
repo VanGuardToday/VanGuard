@@ -165,7 +165,7 @@ jobs:
         with:
           context: apps/${{ matrix.app }}
           push: ${{ !inputs.dry-run }}
-          tags: ghcr.io/${{ steps.owner.outputs.owner }}/lumenpulse-${{ matrix.app }}:${{ needs.prepare.outputs.version }}
+          tags: ghcr.io/${{ steps.owner.outputs.owner }}/vanguard-${{ matrix.app }}:${{ needs.prepare.outputs.version }}
           build-args: |
             APP_VERSION=${{ needs.prepare.outputs.version }}
             GIT_SHA=${{ github.sha }}
@@ -178,7 +178,7 @@ jobs:
       - name: Record the image digest
         run: |
           cat > "image-${{ matrix.app }}.json" <<JSON
-          {"app":"${{ matrix.app }}","image":"ghcr.io/${{ steps.owner.outputs.owner }}/lumenpulse-${{ matrix.app }}","tag":"${{ needs.prepare.outputs.version }}","digest":"${{ steps.build.outputs.digest }}"}
+          {"app":"${{ matrix.app }}","image":"ghcr.io/${{ steps.owner.outputs.owner }}/vanguard-${{ matrix.app }}","tag":"${{ needs.prepare.outputs.version }}","digest":"${{ steps.build.outputs.digest }}"}
           JSON
 
       - name: Upload the image record

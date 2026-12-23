@@ -26,7 +26,7 @@ const CHANNELS = [
     icon: Github,
     label: "GitHub",
     description: "Browse issues, submit PRs, and review code.",
-    href: "https://github.com/Pulsefy/LumenPulse",
+    href: "https://github.com/Pulsefy/VanGuard",
     color: "text-white",
     bg: "bg-white/5 hover:bg-white/10",
   },
@@ -114,7 +114,7 @@ const ISSUE_TYPES = [
     label: "Good First Issues",
     description:
       "Ideal for new contributors — well-scoped with clear acceptance criteria.",
-    href: "https://github.com/Pulsefy/LumenPulse/issues?q=is%3Aopen+label%3A%22good+first+issue%22",
+    href: "https://github.com/Pulsefy/VanGuard/issues?q=is%3Aopen+label%3A%22good+first+issue%22",
     color: "text-yellow-400",
     border: "border-yellow-400/20 hover:border-yellow-400/40",
   },
@@ -122,7 +122,7 @@ const ISSUE_TYPES = [
     icon: Lightbulb,
     label: "Feature Requests",
     description: "Help shape the roadmap by picking up open feature proposals.",
-    href: "https://github.com/Pulsefy/LumenPulse/issues?q=is%3Aopen+label%3Aenhancement",
+    href: "https://github.com/Pulsefy/VanGuard/issues?q=is%3Aopen+label%3Aenhancement",
     color: "text-pink-400",
     border: "border-pink-400/20 hover:border-pink-400/40",
   },
@@ -130,7 +130,7 @@ const ISSUE_TYPES = [
     icon: Bug,
     label: "Bug Reports",
     description: "Fix confirmed bugs and improve platform stability.",
-    href: "https://github.com/Pulsefy/LumenPulse/issues?q=is%3Aopen+label%3Abug",
+    href: "https://github.com/Pulsefy/VanGuard/issues?q=is%3Aopen+label%3Abug",
     color: "text-red-400",
     border: "border-red-400/20 hover:border-red-400/40",
   },
@@ -139,7 +139,7 @@ const ISSUE_TYPES = [
     label: "Docs & Guides",
     description:
       "Improve READMEs, contributing guides, and inline documentation.",
-    href: "https://github.com/Pulsefy/LumenPulse/issues?q=is%3Aopen+label%3Adocumentation",
+    href: "https://github.com/Pulsefy/VanGuard/issues?q=is%3Aopen+label%3Adocumentation",
     color: "text-blue-400",
     border: "border-blue-400/20 hover:border-blue-400/40",
   },
@@ -158,19 +158,19 @@ export default function CommunityPage() {
             Open Source · Community Driven
           </div>
           <h1 className="text-4xl md:text-5xl font-bold font-heading tracking-tight mb-4">
-            Build LumenPulse{" "}
+            Build VanGuard{" "}
             <span className="bg-gradient-to-r from-primary via-purple-400 to-pink-400 bg-clip-text text-transparent">
               with us
             </span>
           </h1>
           <p className="text-foreground/60 text-lg max-w-2xl mx-auto leading-relaxed mb-8">
-            LumenPulse is an open-source, community-driven platform. Whether you
+            VanGuard is an open-source, community-driven platform. Whether you
             write Rust contracts, build React UIs, or improve docs — there is a
             place for you here.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
-              href="https://github.com/Pulsefy/LumenPulse"
+              href="https://github.com/Pulsefy/VanGuard"
               target="_blank"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary/10 border border-primary/30 hover:bg-primary/20 transition-colors text-sm font-medium"
             >
@@ -179,7 +179,7 @@ export default function CommunityPage() {
               <ExternalLink className="w-3 h-3 opacity-60" />
             </Link>
             <Link
-              href="https://github.com/Pulsefy/LumenPulse/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
+              href="https://github.com/Pulsefy/VanGuard/issues?q=is%3Aopen+label%3A%22good+first+issue%22"
               target="_blank"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-yellow-400/10 border border-yellow-400/30 hover:bg-yellow-400/20 transition-colors text-sm font-medium text-yellow-400"
             >
@@ -252,7 +252,7 @@ export default function CommunityPage() {
             {AREAS.map(({ icon: Icon, label, stack, guide, color }) => (
               <Link
                 key={label}
-                href={`https://github.com/Pulsefy/LumenPulse/blob/main/${guide}`}
+                href={`https://github.com/Pulsefy/VanGuard/blob/main/${guide}`}
                 target="_blank"
                 className="flex items-start gap-4 p-5 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] transition-all group"
               >
@@ -312,7 +312,7 @@ export default function CommunityPage() {
           <p className="text-foreground/50 text-sm mb-10">
             The full guide lives in{" "}
             <Link
-              href="https://github.com/Pulsefy/LumenPulse/blob/main/CONTRIBUTING.md"
+              href="https://github.com/Pulsefy/VanGuard/blob/main/CONTRIBUTING.md"
               target="_blank"
               className="text-primary hover:underline"
             >
@@ -402,7 +402,7 @@ export default function CommunityPage() {
             maintainers are here to help.
           </p>
           <Link
-            href="https://github.com/Pulsefy/LumenPulse/fork"
+            href="https://github.com/Pulsefy/VanGuard/fork"
             target="_blank"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary/10 border border-primary/30 hover:bg-primary/20 transition-colors font-medium"
           >

@@ -6,7 +6,7 @@ importantly, the exclusions.
 
 | | |
 |---|---|
-| Issue | [#1716](https://github.com/Pulsefy/Lumenpulse/issues/1716) |
+| Issue | [#1716](https://github.com/Pulsefy/Vanguard/issues/1716) |
 | Config | `.github/dependabot.yml` |
 | Introduced | 2026-10-18 |
 
@@ -33,7 +33,7 @@ importantly, the exclusions.
 **Weekly, Monday 07:00 UTC.** Dependabot is a backlog, not an alarm. A daily
 schedule on a repository with this many contributors produces a PR on almost
 every weekday, and a PR nobody reads trains the team to close bot PRs without
-looking — which is exactly the failure mode [#1593](https://github.com/Pulsefy/Lumenpulse/issues/1593)
+looking — which is exactly the failure mode [#1593](https://github.com/Pulsefy/Vanguard/issues/1593)
 (vulnerability scanning) is trying to prevent.
 
 `open-pull-requests-limit` is capped at 3-5 per ecosystem. The cap is a

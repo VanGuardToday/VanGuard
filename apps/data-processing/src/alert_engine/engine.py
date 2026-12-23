@@ -10,7 +10,7 @@ from src.alert_engine.rule import SuppressionRule
 from src.alert_engine.storage import SuppressionStore
 from src.utils.logger import setup_logger
 
-engine_logger = setup_logger("lumenpulse.alert_engine")
+engine_logger = setup_logger("vanguard.alert_engine")
 
 
 @dataclass

@@ -56,8 +56,8 @@ jobs:
           context: apps/${{ matrix.app }}
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/lumenpulse-${{ matrix.app }}:staging
-            ghcr.io/${{ github.repository_owner }}/lumenpulse-${{ matrix.app }}:sha-${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/vanguard-${{ matrix.app }}:staging
+            ghcr.io/${{ github.repository_owner }}/vanguard-${{ matrix.app }}:sha-${{ github.sha }}
           build-args: |
             APP_VERSION=staging
             GIT_SHA=${{ github.sha }}
@@ -100,6 +100,6 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -H "$STAGING_HOST" >> ~/.ssh/known_hosts
-          rsync -az -e "ssh -i ~/.ssh/id_deploy" docker-compose.staging.yml "deploy@${STAGING_HOST}:lumenpulse-staging/"
+          rsync -az -e "ssh -i ~/.ssh/id_deploy" docker-compose.staging.yml "deploy@${STAGING_HOST}:vanguard-staging/"
           ssh -i ~/.ssh/id_deploy "deploy@${STAGING_HOST}" \
-            "cd lumenpulse-staging && STAGING_TAG=sha-${SHA} IMAGE_OWNER=${OWNER} docker compose -f docker-compose.staging.yml pull && STAGING_TAG=sha-${SHA} IMAGE_OWNER=${OWNER} docker compose -f docker-compose.staging.yml up -d --wait"
+            "cd vanguard-staging && STAGING_TAG=sha-${SHA} IMAGE_OWNER=${OWNER} docker compose -f docker-compose.staging.yml pull && STAGING_TAG=sha-${SHA} IMAGE_OWNER=${OWNER} docker compose -f docker-compose.staging.yml up -d --wait"

@@ -9,7 +9,7 @@ describe('WebhookDeadLetterController', () => {
 
   const mockAdminUser = {
     id: 'admin-999',
-    email: 'admin@lumenpulse.io',
+    email: 'admin@vanguard.io',
     roles: ['admin'],
   };
   const mockReq = { user: mockAdminUser } as any;

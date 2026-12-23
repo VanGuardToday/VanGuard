@@ -38,7 +38,7 @@ jest.mock('../storage', () => ({
 }));
 jest.mock('../watchlist', () => ({ syncAndGetWatchlist: jest.fn() }));
 
-const ENABLED_KEY = 'lumenpulse.privacy.background_refresh_enabled';
+const ENABLED_KEY = 'vanguard.privacy.background_refresh_enabled';
 const PK = 'GABC';
 
 const m = <T>(fn: T) => fn as unknown as jest.Mock;

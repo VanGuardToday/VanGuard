@@ -562,7 +562,7 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(message)s")
 
     print("=" * 65)
-    print("LUMENPULSE INGESTION BENCHMARK")
+    print("VANGUARD INGESTION BENCHMARK")
     print("=" * 65)
     print(f"  Backfill articles:  {_BACKFILL_COUNT}")
     print(f"  Realtime events:    {_REALTIME_EVENT_COUNT}")

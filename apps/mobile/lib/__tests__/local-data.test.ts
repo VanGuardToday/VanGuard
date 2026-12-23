@@ -80,8 +80,8 @@ describe('categorizeKey', () => {
     ['watchlist_last_synced_user-1', 'watchlists'],
     ['img_cache_meta', 'image_cache'],
     ['contribution_draft', 'drafts'],
-    ['lumenpulse.analytics.session', 'diagnostics'],
-    ['lumenpulse.search.recent', 'recent_searches'],
+    ['vanguard.analytics.session', 'diagnostics'],
+    ['vanguard.search.recent', 'recent_searches'],
   ])('classifies %s as %s', (key, expected) => {
     expect(categorizeKey(key)).toBe(expected);
   });
@@ -93,7 +93,7 @@ describe('categorizeKey', () => {
   it('never classifies a protected key into a clearable category', () => {
     expect(categorizeKey('watchlist_pending_sync_user-1')).toBeNull();
     expect(categorizeKey('pending_mutation_queue')).toBeNull();
-    expect(categorizeKey('lumenpulse.privacy.analytics_enabled')).toBeNull();
+    expect(categorizeKey('vanguard.privacy.analytics_enabled')).toBeNull();
     expect(categorizeKey('auth_token')).toBeNull();
     expect(categorizeKey('wallet_metadata')).toBeNull();
   });
@@ -103,7 +103,7 @@ describe('isProtectedKey', () => {
   it('protects queued mutations, session state and privacy choices', () => {
     expect(isProtectedKey('pending_mutation_queue')).toBe(true);
     expect(isProtectedKey('watchlist_pending_sync_user-1')).toBe(true);
-    expect(isProtectedKey('lumenpulse.privacy.crash_reporting_enabled')).toBe(true);
+    expect(isProtectedKey('vanguard.privacy.crash_reporting_enabled')).toBe(true);
     expect(isProtectedKey('refresh_token')).toBe(true);
     expect(isProtectedKey('biometric_lock_enabled')).toBe(true);
   });
@@ -230,11 +230,11 @@ describe('clearLocalDataCategory', () => {
   });
 
   it('clears recent searches from the privacy data category', async () => {
-    primeStorage({ 'lumenpulse.search.recent': '["Stellar"]' });
+    primeStorage({ 'vanguard.search.recent': '["Stellar"]' });
 
     await clearLocalDataCategory('recent_searches');
 
-    expect(mockedStorage.multiRemove).toHaveBeenCalledWith(['lumenpulse.search.recent']);
+    expect(mockedStorage.multiRemove).toHaveBeenCalledWith(['vanguard.search.recent']);
   });
 
   it('preserves pending watchlist syncs when clearing watchlists', async () => {
@@ -301,7 +301,7 @@ describe('clearAllLocalData', () => {
       wallet_metadata: '{}',
       pending_mutation_queue: JSON.stringify([{ id: '1' }]),
       'watchlist_pending_sync_user-1': JSON.stringify([{ id: '2' }]),
-      'lumenpulse.privacy.analytics_enabled': 'false',
+      'vanguard.privacy.analytics_enabled': 'false',
     });
 
     const result = await clearAllLocalData();
@@ -312,7 +312,7 @@ describe('clearAllLocalData', () => {
     expect(removed).not.toContain('wallet_metadata');
     expect(removed).not.toContain('pending_mutation_queue');
     expect(removed).not.toContain('watchlist_pending_sync_user-1');
-    expect(removed).not.toContain('lumenpulse.privacy.analytics_enabled');
+    expect(removed).not.toContain('vanguard.privacy.analytics_enabled');
     expect(result.preservedQueuedMutations).toBe(2);
   });
 

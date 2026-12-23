@@ -1,5 +1,5 @@
 """
-Pytest configuration and shared fixtures for LumenPulse data processing tests.
+Pytest configuration and shared fixtures for VanGuard data processing tests.
 """
 
 import os
@@ -18,7 +18,7 @@ os.environ.setdefault(
 # append to this path, and running the suite must not create tracked files.
 os.environ.setdefault(
     "STAGE_COST_LOG_PATH",
-    os.path.join(tempfile.gettempdir(), "lumenpulse_stage_costs.jsonl"),
+    os.path.join(tempfile.gettempdir(), "vanguard_stage_costs.jsonl"),
 )
 
 import pytest

@@ -72,7 +72,7 @@ jobs:
         with:
           context: apps/webapp
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/lumenpulse-webapp:pr-${{ env.PR }}
+          tags: ghcr.io/${{ github.repository_owner }}/vanguard-webapp:pr-${{ env.PR }}
           build-args: |
             APP_VERSION=pr-${{ env.PR }}
             GIT_SHA=${{ github.event.pull_request.head.sha }}
@@ -92,20 +92,20 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -H "$PREVIEW_HOST" >> ~/.ssh/known_hosts
-          rsync -az -e "ssh -i ~/.ssh/id_deploy" docker-compose.preview.yml "deploy@${PREVIEW_HOST}:lumenpulse-previews/"
+          rsync -az -e "ssh -i ~/.ssh/id_deploy" docker-compose.preview.yml "deploy@${PREVIEW_HOST}:vanguard-previews/"
           ssh -i ~/.ssh/id_deploy "deploy@${PREVIEW_HOST}" \
             "OWNER=${OWNER} PR=${PR} DOMAIN=${PREVIEW_DOMAIN} MAX_ACTIVE=${MAX_ACTIVE} bash -s" <<'REMOTE'
           set -euo pipefail
-          cd lumenpulse-previews
+          cd vanguard-previews
           # Cap the number of live previews: drop the oldest beyond the limit.
-          mapfile -t live < <(docker ps --filter label=lumenpulse.preview=true --format '{{.Label "com.docker.compose.project"}}' | sort -u)
+          mapfile -t live < <(docker ps --filter label=vanguard.preview=true --format '{{.Label "com.docker.compose.project"}}' | sort -u)
           if [ "${#live[@]}" -ge "$MAX_ACTIVE" ] && ! printf '%s\n' "${live[@]}" | grep -qx "preview-pr-$PR"; then
-            oldest=$(docker ps -a --filter label=lumenpulse.preview=true --format '{{.CreatedAt}} {{.Label "com.docker.compose.project"}}' | sort | head -n1 | awk '{print $NF}')
+            oldest=$(docker ps -a --filter label=vanguard.preview=true --format '{{.CreatedAt}} {{.Label "com.docker.compose.project"}}' | sort | head -n1 | awk '{print $NF}')
             docker compose -p "$oldest" down --remove-orphans || true
           fi
-          PREVIEW_ID="preview-pr-${PR}" PREVIEW_IMAGE="ghcr.io/${OWNER}/lumenpulse-webapp:pr-${PR}" PREVIEW_HOST_NAME="pr-${PR}.${DOMAIN}" \
+          PREVIEW_ID="preview-pr-${PR}" PREVIEW_IMAGE="ghcr.io/${OWNER}/vanguard-webapp:pr-${PR}" PREVIEW_HOST_NAME="pr-${PR}.${DOMAIN}" \
             docker compose -p "preview-pr-${PR}" -f docker-compose.preview.yml pull
-          PREVIEW_ID="preview-pr-${PR}" PREVIEW_IMAGE="ghcr.io/${OWNER}/lumenpulse-webapp:pr-${PR}" PREVIEW_HOST_NAME="pr-${PR}.${DOMAIN}" \
+          PREVIEW_ID="preview-pr-${PR}" PREVIEW_IMAGE="ghcr.io/${OWNER}/vanguard-webapp:pr-${PR}" PREVIEW_HOST_NAME="pr-${PR}.${DOMAIN}" \
             docker compose -p "preview-pr-${PR}" -f docker-compose.preview.yml up -d --wait
           REMOTE
 

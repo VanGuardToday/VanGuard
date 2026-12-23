@@ -10,7 +10,7 @@
 
 ## URL scheme
 
-The app registers the `mobile://` URI scheme (configured in `app.json`). On iOS this maps to `com.lumenpulse.mobile://`; on Android it is `mobile://`.
+The app registers the `mobile://` URI scheme (configured in `app.json`). On iOS this maps to `com.vanguard.mobile://`; on Android it is `mobile://`.
 
 ## How It Works
 
@@ -160,7 +160,7 @@ which adds a brief auth check on mount.
 1. **Ensure user has an active session** (token stored in SecureStore)
 2. **Fully terminate the app**:
    - iOS: Swipe up on the app in the app switcher
-   - Android: Force-stop the app from Settings → Apps → Lumenpulse → Force Stop
+   - Android: Force-stop the app from Settings → Apps → Vanguard → Force Stop
 3. **Send a deep link**:
    - iOS Simulator:
      ```bash
@@ -194,7 +194,7 @@ which adds a brief auth check on mount.
 | Deep link when offline | Grant screen shows loading, API call fails, error UI displays with retry |
 | Deep link to expired grant round | API returns error (likely 404 or 410), error UI displays with retry |
 | Deep link with query parameters (`mobile://grants/1?ref=share`) | Expo Router ignores query params for route matching. Params available via `useLocalSearchParams()` |
-| Universal link domain (`https://lumenpulse.app/grants/1`) | Requires native configuration (Apple App Site Association / Android Asset Links) — not yet implemented |
+| Universal link domain (`https://vanguard.app/grants/1`) | Requires native configuration (Apple App Site Association / Android Asset Links) — not yet implemented |
 
 ## Debugging
 

@@ -41,7 +41,7 @@ from src.db.postgres_service import PostgresService
 from src.utils.logger import setup_logger
 from src.utils.metrics import CONTRACT_INGESTION_LAG_SECONDS
 
-lag_logger = setup_logger("lumenpulse.contract_lag")
+lag_logger = setup_logger("vanguard.contract_lag")
 
 # ---------------------------------------------------------------------------
 # Default canonical testnet contract IDs (sourced from backend .env.example)

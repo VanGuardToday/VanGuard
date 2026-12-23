@@ -4,7 +4,7 @@ import AuthGate from "@/components/auth/AuthGate";
 import { VerificationReviewWorkspace } from "@/components/verification/VerificationReviewWorkspace";
 
 export const metadata: Metadata = {
-  title: "Verification Review - LumenPulse",
+  title: "Verification Review - VanGuard",
   description: "Reviewer workspace for incoming contributor and project verification requests.",
   robots: { index: false, follow: false },
 };

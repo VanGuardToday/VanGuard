@@ -1,11 +1,11 @@
 # Staging environment: the images built from main by .github/workflows/staging.yml.
-# Runs on the staging host in ~/lumenpulse-staging next to a .env that holds the
+# Runs on the staging host in ~/vanguard-staging next to a .env that holds the
 # database, Redis and Stellar settings (see docs/STAGING.md).
-name: lumenpulse-staging
+name: vanguard-staging
 
 services:
   backend:
-    image: ghcr.io/${IMAGE_OWNER}/lumenpulse-backend:${STAGING_TAG:-staging}
+    image: ghcr.io/${IMAGE_OWNER}/vanguard-backend:${STAGING_TAG:-staging}
     restart: unless-stopped
     env_file: .env
     environment:
@@ -22,7 +22,7 @@ services:
       start_period: 60s
 
   webapp:
-    image: ghcr.io/${IMAGE_OWNER}/lumenpulse-webapp:${STAGING_TAG:-staging}
+    image: ghcr.io/${IMAGE_OWNER}/vanguard-webapp:${STAGING_TAG:-staging}
     restart: unless-stopped
     environment:
       BACKEND_API_URL: http://backend:3000
