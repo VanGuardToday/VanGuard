@@ -9,6 +9,10 @@ use notification_interface::{Notification, NotificationReceiverClient};
 use reentrancy_guard::{acquire as acquire_reentrancy, release as release_reentrancy};
 use soroban_sdk::{contract, contractimpl, vec, Address, Env, Symbol, Vec};
 use storage::{DataKey, ListenerSubscription, LEDGER_BUMP, LEDGER_THRESHOLD};
+use version_interface::{ContractVersion, VersionedContract};
+
+/// Bumped on storage-layout or interface changes that break compatibility.
+const CONTRACT_VERSION: ContractVersion = ContractVersion::new(1, 0, 0);
 
 #[contract]
 pub struct NotificationBrokerContract;
@@ -267,6 +271,13 @@ impl NotificationBrokerContract {
                 .extend_ttl(&key, LEDGER_THRESHOLD, LEDGER_BUMP);
         }
         Ok(listeners)
+    }
+}
+
+#[contractimpl]
+impl VersionedContract for NotificationBrokerContract {
+    fn contract_version(_env: Env) -> ContractVersion {
+        CONTRACT_VERSION
     }
 }
 

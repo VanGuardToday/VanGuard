@@ -8,6 +8,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 soroban-sdk = { workspace = true }
+version-interface = { path = "../version-interface" }
 notification_interface = { path = "../notification_interface" }
 reentrancy-guard = { path = "../reentrancy-guard" }
 

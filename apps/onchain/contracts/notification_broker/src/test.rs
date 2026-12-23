@@ -44,3 +44,14 @@ fn test_ttl_extended_after_read_write() {
     env.ledger().set_sequence_number(3 * LEDGER_THRESHOLD + 3);
     assert!(client.is_subscribed(&listener_2, &source, &None));
 }
+
+#[test]
+fn test_contract_version() {
+    use version_interface::ContractVersion;
+
+    let env = Env::default();
+    let broker_id = env.register(NotificationBrokerContract, ());
+    let client = NotificationBrokerContractClient::new(&env, &broker_id);
+
+    assert_eq!(client.contract_version(), ContractVersion::new(1, 0, 0));
+}
