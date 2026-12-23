@@ -45,6 +45,14 @@ export class HealthService {
     private readonly latencyBudgetHealthService: LatencyBudgetHealthService,
   ) {}
 
+  /** Release identity baked into the running image. */
+  getReleaseInfo(): ReleaseInfo {
+    return {
+      version: process.env.APP_VERSION || 'dev',
+      gitSha: process.env.GIT_SHA || 'unknown',
+    };
+  }
+
   async getHealthReport(): Promise<VanguardHealthReport> {
     const [database, redis, latencyBudget, coinGecko, exchangeRateApi, python] =
       await Promise.all([
@@ -126,10 +134,7 @@ export class HealthService {
       latencyBudget.overallState === 'degraded';
     return {
       status: hardDown ? 'error' : 'ok',
-      release: {
-        version: process.env.APP_VERSION || 'dev',
-        gitSha: process.env.GIT_SHA || 'unknown',
-      },
+      release: this.getReleaseInfo(),
       summary: hardDown ? 'down' : degraded ? 'degraded' : 'healthy',
       dependencies,
       latencyBudget,
