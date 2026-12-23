@@ -198,3 +198,13 @@ fn test_unpause_emits_event() {
     // recent top-level client call, not an accumulated history.
     assert!(!env.events().all().is_empty());
 }
+
+#[test]
+fn test_contract_version() {
+    use version_interface::ContractVersion;
+
+    let env = test_env();
+    let (client, _) = setup(&env);
+
+    assert_eq!(client.contract_version(), ContractVersion::new(1, 0, 0));
+}

@@ -7,6 +7,10 @@ mod storage;
 use errors::FlagError;
 use soroban_sdk::{contract, contractimpl, Address, Env, Symbol, Vec};
 use storage::{DataKey, FlagEntry, LEDGER_BUMP, LEDGER_THRESHOLD};
+use version_interface::{ContractVersion, VersionedContract};
+
+/// Bumped on storage-layout or interface changes that break compatibility.
+const CONTRACT_VERSION: ContractVersion = ContractVersion::new(1, 0, 0);
 
 #[contract]
 pub struct FeatureFlagsContract;
@@ -209,6 +213,13 @@ impl FeatureFlagsContract {
         }
         .publish(&env);
         Ok(())
+    }
+}
+
+#[contractimpl]
+impl VersionedContract for FeatureFlagsContract {
+    fn contract_version(_env: Env) -> ContractVersion {
+        CONTRACT_VERSION
     }
 }
 
