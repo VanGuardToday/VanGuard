@@ -46,6 +46,19 @@ export class HealthController {
     return healthReport;
   }
 
+  @Get('health/version')
+  @ApiOperation({ summary: 'Returns the running service release identity' })
+  @ApiOkResponse({
+    description: 'Returns the service version, commit, and environment.',
+  })
+  getVersion() {
+    return {
+      status: 'ok',
+      ...this.healthService.getReleaseInfo(),
+      environment: process.env.NODE_ENV || 'development',
+    };
+  }
+
   @Get('health/live')
   @HealthCheck()
   @ApiOperation({
