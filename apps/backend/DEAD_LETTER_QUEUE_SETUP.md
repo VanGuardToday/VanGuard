@@ -55,7 +55,7 @@ export DB_HOST=prod-db.example.com
 export DB_PORT=5432
 export DB_USER=production_user
 export DB_PASSWORD=***
-export DB_NAME=lumenpulse_prod
+export DB_NAME=vanguard_prod
 
 npm run typeorm migration:run
 ```
@@ -88,11 +88,11 @@ ORDER BY indexname;
 npm run dev
 
 # Production (with PM2)
-pm2 restart lumenpulse-backend
+pm2 restart vanguard-backend
 pm2 save
 
 # Or with Docker
-docker restart lumenpulse-backend
+docker restart vanguard-backend
 ```
 
 ### Step 5: Verify Deployment
@@ -129,7 +129,7 @@ DB_HOST=localhost
 DB_PORT=5432
 DB_USER=postgres
 DB_PASSWORD=password
-DB_NAME=lumenpulse
+DB_NAME=vanguard
 
 # Optional: Adjust BullMQ settings if needed
 REDIS_HOST=localhost
@@ -142,7 +142,7 @@ Ensure the database user has permissions:
 
 ```sql
 -- For migration user
-GRANT CREATE ON DATABASE lumenpulse TO migration_user;
+GRANT CREATE ON DATABASE vanguard TO migration_user;
 GRANT USAGE ON SCHEMA public TO migration_user;
 GRANT CREATE ON SCHEMA public TO migration_user;
 
@@ -270,7 +270,7 @@ No changes to docker-compose.yml structure:
 ```yaml
 services:
   backend:
-    image: lumenpulse-backend:latest
+    image: vanguard-backend:latest
     environment:
       DB_HOST: postgres
       # ... other vars
@@ -292,13 +292,13 @@ services:
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: lumenpulse-backend-migrations
+  name: vanguard-backend-migrations
 spec:
   template:
     spec:
       containers:
       - name: migrations
-        image: lumenpulse-backend:latest
+        image: vanguard-backend:latest
         command:
           - npm
           - run
@@ -321,14 +321,14 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: lumenpulse-backend
+  name: vanguard-backend
 spec:
   replicas: 3
   template:
     spec:
       containers:
       - name: backend
-        image: lumenpulse-backend:latest
+        image: vanguard-backend:latest
         ports:
         - containerPort: 3000
         env:
@@ -392,7 +392,7 @@ jobs:
           DB_PORT: 5432
           DB_USER: postgres
           DB_PASSWORD: postgres
-          DB_NAME: lumenpulse_test
+          DB_NAME: vanguard_test
         run: |
           cd apps/backend
           npm run typeorm migration:run
@@ -403,9 +403,9 @@ jobs:
           DB_PORT: 5432
           DB_USER: postgres
           DB_PASSWORD: postgres
-          DB_NAME: lumenpulse_test
+          DB_NAME: vanguard_test
         run: |
-          psql -h localhost -U postgres -d lumenpulse_test \
+          psql -h localhost -U postgres -d vanguard_test \
             -c "SELECT table_name FROM information_schema.tables WHERE table_name = 'soroban_event_dead_letter';"
 ```
 
@@ -440,7 +440,7 @@ npm run typeorm migration:run
 npm run typeorm migration:run
 
 # Verify user permissions
-psql -h localhost -U postgres -d lumenpulse -c "\d soroban_event_dead_letter"
+psql -h localhost -U postgres -d vanguard -c "\d soroban_event_dead_letter"
 ```
 
 ### Issue: DLQ Events Not Appearing
@@ -449,7 +449,7 @@ psql -h localhost -U postgres -d lumenpulse -c "\d soroban_event_dead_letter"
 
 ```bash
 # Check processor logs
-docker logs lumenpulse-backend | grep "dead letter"
+docker logs vanguard-backend | grep "dead letter"
 
 # Verify queue is working
 npm run ts-node -- -e "console.log('Queue OK')"
@@ -483,7 +483,7 @@ If critical issues occur:
 
 ```bash
 # Check backend logs
-docker logs lumenpulse-backend | tail -100
+docker logs vanguard-backend | tail -100
 
 # Query DLQ to see state
 SELECT COUNT(*) FROM soroban_event_dead_letter;
@@ -516,9 +516,9 @@ psql -c "SELECT table_name FROM information_schema.tables WHERE table_name = 'so
 
 ```bash
 # Restart backend
-docker restart lumenpulse-backend
+docker restart vanguard-backend
 # or
-pm2 restart lumenpulse-backend
+pm2 restart vanguard-backend
 ```
 
 ### Step 5: Verify

@@ -293,7 +293,7 @@ export class CrowdfundService {
     const samples: CreateProjectDto[] = [
       {
         owner: 'GBYD6MQZFKGTX4XFNXMZPTBOHSXMCURJJR7JTXRLDTZBQ7IJQFZUWEJ',
-        name: 'Lumenpulse Community Fund',
+        name: 'Vanguard Community Fund',
         description:
           'A community-governed fund to support open-source Stellar ecosystem tooling and developer education.',
         targetAmount: '50000',

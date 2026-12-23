@@ -68,37 +68,37 @@ UNKNOWN_VERSION = "unknown"
 # ---------------------------------------------------------------------------
 
 SERVING_INFERENCES_TOTAL = Counter(
-    "lumenpulse_serving_inferences_total",
+    "vanguard_serving_inferences_total",
     "Total model inferences served, attributed per model version and endpoint",
     ["model_type", "model_version", "endpoint"],
 )
 
 SERVING_COST_USD_TOTAL = Counter(
-    "lumenpulse_serving_compute_cost_usd_total",
+    "vanguard_serving_compute_cost_usd_total",
     "Attributed serving compute cost in USD, per model version and endpoint",
     ["model_type", "model_version", "endpoint"],
 )
 
 SERVING_COST_PER_1K_USD = Gauge(
-    "lumenpulse_serving_cost_per_1k_inferences_usd",
+    "vanguard_serving_cost_per_1k_inferences_usd",
     "Cost per thousand inferences in USD, per model version and endpoint",
     ["model_type", "model_version", "endpoint"],
 )
 
 SERVING_MODEL_COST_PER_1K_USD = Gauge(
-    "lumenpulse_serving_model_cost_per_1k_inferences_usd",
+    "vanguard_serving_model_cost_per_1k_inferences_usd",
     "Cost per thousand inferences in USD, per model version across all endpoints",
     ["model_type", "model_version"],
 )
 
 SERVING_PATH_COST_USD_TOTAL = Counter(
-    "lumenpulse_serving_path_cost_usd_total",
+    "vanguard_serving_path_cost_usd_total",
     "Attributed serving compute cost in USD per serving path (endpoint)",
     ["endpoint"],
 )
 
 SERVING_PROMOTION_COST_DELTA_USD_PER_1K = Gauge(
-    "lumenpulse_serving_promotion_cost_delta_usd_per_1k",
+    "vanguard_serving_promotion_cost_delta_usd_per_1k",
     "Cost per thousand inferences delta of the newly promoted model version "
     "against its predecessor (positive = the new version is more expensive)",
     ["model_type", "from_version", "to_version"],

@@ -1,5 +1,5 @@
 /**
- * Lumenpulse mobile design tokens.
+ * Vanguard mobile design tokens.
  *
  * Single source of truth for colour, spacing, radius and typography on mobile.
  * Values are reconciled against the webapp (apps/webapp/app/globals.css and

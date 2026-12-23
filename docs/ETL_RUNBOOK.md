@@ -1,7 +1,7 @@
-# LumenPulse ETL & Data Pipeline Runbook
+# VanGuard ETL & Data Pipeline Runbook
 
 ## Overview
-This runbook describes the Extract, Transform, Load (ETL) jobs that power LumenPulse's data layer, including market analytics, Soroban event ingestion, and portfolio reconciliation. It is designed for contributors joining the data layer to quickly understand job dependencies, inputs, outputs, and how to recover from failures.
+This runbook describes the Extract, Transform, Load (ETL) jobs that power VanGuard's data layer, including market analytics, Soroban event ingestion, and portfolio reconciliation. It is designed for contributors joining the data layer to quickly understand job dependencies, inputs, outputs, and how to recover from failures.
 
 ## Core ETL Jobs
 
@@ -97,7 +97,7 @@ This runbook describes the Extract, Transform, Load (ETL) jobs that power LumenP
 
 **Check Backend Logs (Indexer, Reconciliation):**
 ```bash
-docker logs lumenpulse-backend -f | grep -i "soroban-event-indexer\|reconciliation"
+docker logs vanguard-backend -f | grep -i "soroban-event-indexer\|reconciliation"
 ```
 
 **Check Data Processing Logs:**

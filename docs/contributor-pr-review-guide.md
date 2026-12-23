@@ -576,7 +576,7 @@ guide-update issues, and ensuring maintainer onboarding includes reading it.
 when a pull request touches it. GitHub assigns those review requests automatically when the PR is
 opened — no reviewer needs to be found by hand.
 
-Introduced in [#1715](https://github.com/Pulsefy/Lumenpulse/issues/1715). See
+Introduced in [#1715](https://github.com/Pulsefy/Vanguard/issues/1715). See
 [ci-concurrency.md](ci-concurrency.md) and [ci-timeouts.md](ci-timeouts.md) for the two
 neighbouring CI policies.
 

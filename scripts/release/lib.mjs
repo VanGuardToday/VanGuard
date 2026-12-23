@@ -84,7 +84,7 @@ export function groupByApp(changes) {
   return groups;
 }
 
-export function renderChangelog({ version, date, previous, groups, repo = 'Pulsefy/Lumenpulse' }) {
+export function renderChangelog({ version, date, previous, groups, repo = 'Pulsefy/Vanguard' }) {
   const lines = [`## ${version} - ${date}`, ''];
   if (previous) lines.push(`Changes since ${previous}: https://github.com/${repo}/compare/${previous}...${version}`, '');
   let any = false;

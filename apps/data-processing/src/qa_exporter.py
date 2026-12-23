@@ -129,7 +129,7 @@ class QAExporter:
 
         db_url = database_url or os.getenv(
             "DATABASE_URL",
-            "postgresql://postgres:postgres@localhost:5432/lumenpulse",
+            "postgresql://postgres:postgres@localhost:5432/vanguard",
         )
         engine = create_engine(db_url, pool_pre_ping=True, echo=False)
         self.Session = sessionmaker(bind=engine, expire_on_commit=False)

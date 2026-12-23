@@ -2,7 +2,7 @@
 
 ## Overview
 
-LumenPulse has undergone a strategic migration from prior chain-specific assumptions to a Stellar-first architecture leveraging Soroban smart contracts. This document provides clarity on what has changed, what has been migrated, and what legacy elements remain to ensure contributors can align new work with the platform's current direction.
+VanGuard has undergone a strategic migration from prior chain-specific assumptions to a Stellar-first architecture leveraging Soroban smart contracts. This document provides clarity on what has changed, what has been migrated, and what legacy elements remain to ensure contributors can align new work with the platform's current direction.
 
 ## What Changed: From Prior Chain Assumptions to Stellar/Soroban
 
@@ -123,7 +123,7 @@ The migration shifted to Soroban-specific patterns:
 - [Soroban Documentation](https://soroban.stellar.org/)
 - [Stellar Developer Docs](https://developers.stellar.org/)
 - [SEP-41 Token Standard](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0041.md)
-- [LumenPulse Contract Reference](SMART_CONTRACTS.md)
+- [VanGuard Contract Reference](SMART_CONTRACTS.md)
 
 ## Questions?
 
@@ -131,4 +131,4 @@ If you encounter unclear migration artifacts or need guidance on Stellar/Soroban
 1. Check existing documentation first
 2. Open an issue with the `migration` label
 3. Reference this document in your PR descriptions</content>
-<parameter name="filePath">c:\Users\SWAYY\Downloads\Lumenpulse\document\STELLAR_MIGRATION_NOTES.md
+<parameter name="filePath">c:\Users\SWAYY\Downloads\Vanguard\document\STELLAR_MIGRATION_NOTES.md

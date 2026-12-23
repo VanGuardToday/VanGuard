@@ -516,7 +516,7 @@ const envSchema = z
 
     JWT_SECRET: z.string().min(1), // SECRET — never log
     JWT_EXPIRES_IN: z.string().trim().default('7d'),
-    DOMAIN: z.string().trim().default('lumenpulse.io'),
+    DOMAIN: z.string().trim().default('vanguard.io'),
 
     WEBHOOK_SECRET: z.string().trim().optional(),
     WEBHOOK_PROVIDERS: z.string().trim().optional(),

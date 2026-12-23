@@ -2,7 +2,7 @@
 
 ## Overview
 
-The LumenPulse backend now exposes application performance and health metrics through a dedicated `/metrics` endpoint. This endpoint is compatible with industry-standard monitoring tools like Prometheus and Grafana, enabling real-time visibility into application performance.
+The VanGuard backend now exposes application performance and health metrics through a dedicated `/metrics` endpoint. This endpoint is compatible with industry-standard monitoring tools like Prometheus and Grafana, enabling real-time visibility into application performance.
 
 ## Features
 
@@ -53,17 +53,17 @@ Every metric family exported on `/metrics` and its label set is inventoried belo
 | `job_queue_size` | Gauge | `queue_name` | ≤ 10 | Known fixed queues (e.g. `portfolio-snapshot`) |
 | `jobs_processed_total` | Counter | `queue_name`, `status` | ≤ 20 | 2 statuses × known queues |
 | `jobs_failed_total` | Counter | `queue_name` | ≤ 10 | Known fixed queues |
-| `lumenpulse_articles_processed_total` | Counter | `source`, `status` | ≤ 100 | Fixed feed list × 3 statuses (`success`/`skipped`/`duplicate`) |
-| `lumenpulse_sentiment_score` | Gauge | `source` | ≤ 25 | Fixed feed list + `all` aggregate |
-| `lumenpulse_model_inference_duration_seconds` | Histogram | `model`, `task` | ≤ 10 | Small model registry × 2 tasks (`sentiment`/`anomaly`) |
-| `lumenpulse_anomalies_detected_total` | Counter | `type`, `severity` | ≤ 50 | Fixed anomaly-type enum × 4 severities |
-| `lumenpulse_fetch_errors_total` | Counter | `source`, `error_code` | ≤ 500 | Fixed feed list × a small set of error codes |
+| `vanguard_articles_processed_total` | Counter | `source`, `status` | ≤ 100 | Fixed feed list × 3 statuses (`success`/`skipped`/`duplicate`) |
+| `vanguard_sentiment_score` | Gauge | `source` | ≤ 25 | Fixed feed list + `all` aggregate |
+| `vanguard_model_inference_duration_seconds` | Histogram | `model`, `task` | ≤ 10 | Small model registry × 2 tasks (`sentiment`/`anomaly`) |
+| `vanguard_anomalies_detected_total` | Counter | `type`, `severity` | ≤ 50 | Fixed anomaly-type enum × 4 severities |
+| `vanguard_fetch_errors_total` | Counter | `source`, `error_code` | ≤ 500 | Fixed feed list × a small set of error codes |
 | `horizon_http_latency_ms` | Histogram | `method`, `status` | ≤ 100 | Fixed Horizon method list × statuses |
 | `horizon_http_errors_total` | Counter | `method`, `status_code` | ≤ 100 | Fixed Horizon method list × status codes |
 | `horizon_http_requests_total` | Counter | `method` | ≤ 25 | Fixed Horizon method list |
-| `lumenpulse_reconciliation_drift_total` | Counter | `dataset`, `severity` | ≤ 10 | Fixed dataset(s) × 2 severities (`warning`/`critical`) |
-| `lumenpulse_reconciliation_drift_delta` | Gauge | `dataset`, `severity` | ≤ 10 | Same fixed label set |
-| `lumenpulse_reconciliation_threshold` | Gauge | `dataset`, `severity` | ≤ 10 | Same fixed label set |
+| `vanguard_reconciliation_drift_total` | Counter | `dataset`, `severity` | ≤ 10 | Fixed dataset(s) × 2 severities (`warning`/`critical`) |
+| `vanguard_reconciliation_drift_delta` | Gauge | `dataset`, `severity` | ≤ 10 | Same fixed label set |
+| `vanguard_reconciliation_threshold` | Gauge | `dataset`, `severity` | ≤ 10 | Same fixed label set |
 
 **Dynamic (legacy) helpers** — `getOrCreateGauge`, `getOrCreateCounter`, `getOrCreateHistogram` and the `incrementCounter`/`recordHistogram` shortcuts create metric families at runtime. All current call sites (`cache_hits_total`, `cache_misses_total`, `cache_fetch_duration_ms`, `warm_cache_preload_*`, `projects_*_errors_total`, `wallet_readiness_errors_total`) use **constant names and bounded label values** (e.g. `key_type` ∈ {`account_balance`, `account_operations`, `contract_read`, `stellar_assets`, `news`, `other`}, `route` = fixed registry names). Keep this property when adding new call sites: never pass user-supplied values (wallet addresses, contract IDs, article IDs) as labels.
 
@@ -208,7 +208,7 @@ global:
   scrape_timeout: 10s
 
 scrape_configs:
-  - job_name: 'lumenpulse-backend'
+  - job_name: 'vanguard-backend'
     static_configs:
       - targets: ['localhost:3000']
     metrics_path: '/metrics'
@@ -223,7 +223,7 @@ version: '3.8'
 
 services:
   backend:
-    image: lumenpulse-backend:latest
+    image: vanguard-backend:latest
     ports:
       - "3000:3000"
     environment:
@@ -355,7 +355,7 @@ Create `prometheus-rules.yml`:
 
 ```yaml
 groups:
-  - name: lumenpulse_alerts
+  - name: vanguard_alerts
     rules:
       - alert: HighErrorRate
         expr: |
@@ -477,4 +477,4 @@ To add new metrics:
 
 ## License
 
-Part of LumenPulse project - see main LICENSE file
+Part of VanGuard project - see main LICENSE file

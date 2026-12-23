@@ -1,5 +1,5 @@
 # prometheus.yml
-# Example Prometheus configuration for scraping LumenPulse backend metrics
+# Example Prometheus configuration for scraping VanGuard backend metrics
 # 
 # Place this file in the root directory of the project
 # Usage: docker-compose -f docker-compose.monitoring.yml up -d
@@ -9,7 +9,7 @@ global:
   scrape_timeout: 10s           # How long until a scrape request times out
   evaluation_interval: 15s      # How often to evaluate rules
   external_labels:
-    cluster: 'lumenpulse-dev'
+    cluster: 'vanguard-dev'
     environment: '${DEPLOY_ENVIRONMENT}'
 
 # Alert configuration
@@ -24,8 +24,8 @@ rule_files:
   - '/etc/prometheus/prometheus-rules.yml'
 
 scrape_configs:
-  # LumenPulse Backend Metrics
-  - job_name: 'lumenpulse-backend'
+  # VanGuard Backend Metrics
+  - job_name: 'vanguard-backend'
     scrape_interval: 15s
     scrape_timeout: 10s
     metrics_path: '/metrics'
@@ -41,7 +41,7 @@ scrape_configs:
       - source_labels: [__scheme__]
         target_label: scheme
 
-  - job_name: 'lumenpulse-data-processing'
+  - job_name: 'vanguard-data-processing'
     scrape_interval: 15s
     scrape_timeout: 10s
     metrics_path: '/metrics'

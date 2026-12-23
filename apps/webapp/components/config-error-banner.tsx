@@ -43,7 +43,7 @@ export function ConfigErrorBanner({
             Unable to load configuration
           </h1>
           <p className="text-sm text-muted-foreground">
-            LumenPulse could not fetch the Stellar network configuration from
+            VanGuard could not fetch the Stellar network configuration from
             the server. Some features may be unavailable until this is resolved.
           </p>
         </div>

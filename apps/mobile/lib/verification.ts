@@ -79,7 +79,7 @@ export function statusColor(status: VerificationStatus): string {
 export function statusLabel(status: VerificationStatus): string {
   switch (status) {
     case 'VERIFIED':
-      return 'Lumenpulse Verified';
+      return 'Vanguard Verified';
     case 'REJECTED':
       return 'Not Verified';
     case 'ARCHIVED':

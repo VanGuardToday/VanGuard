@@ -172,7 +172,7 @@ async function loadContractCapabilities() {
 ```dart
 // Example for Flutter/Dart
 Future<Map<String, dynamic>> fetchContractCapabilities() async {
-  final response = await http.get(Uri.parse('https://api.lumenpulse.io/v1/contracts/capabilities'));
+  final response = await http.get(Uri.parse('https://api.vanguard.io/v1/contracts/capabilities'));
   final catalog = jsonDecode(response.body);
   return catalog;
 }

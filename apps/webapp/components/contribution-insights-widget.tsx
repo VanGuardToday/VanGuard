@@ -178,7 +178,7 @@ export default function ContributionInsightsWidget({ publicKey }: ContributionIn
           <Info size={16} className="text-gray-400 hover:text-white transition-colors" />
           <div className="absolute right-0 bottom-full mb-2 w-64 bg-gray-950/95 border border-white/15 rounded-lg p-3 text-xs text-gray-300 shadow-2xl pointer-events-none opacity-0 translate-y-1 group-hover/tooltip:opacity-100 group-hover/tooltip:translate-y-0 transition-all duration-200 z-30 leading-relaxed font-sans">
             <p className="font-semibold text-cyan-400 mb-1">Data Source</p>
-            Real-time aggregate data sourced from LumenPulse Soroban Smart Contracts (Crowdfund Vault) on the Stellar Testnet.
+            Real-time aggregate data sourced from VanGuard Soroban Smart Contracts (Crowdfund Vault) on the Stellar Testnet.
           </div>
         </div>
       </div>

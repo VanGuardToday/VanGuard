@@ -55,7 +55,7 @@ DEFAULT_BATCH_SIZE = 50            # Items per simulated batch payload
 DEFAULT_CONCURRENT_BATCHES = 4     # Background batch threads during "after" run
 DEFAULT_WARMUP_REQUESTS = 5        # Requests sent before timing starts
 API_KEY = os.getenv("API_KEY", "benchmark-key")
-ANALYZE_PAYLOAD = {"text": "Stellar XLM breaks resistance, bullish momentum building on Lumenpulse"}
+ANALYZE_PAYLOAD = {"text": "Stellar XLM breaks resistance, bullish momentum building on Vanguard"}
 
 
 # ---------------------------------------------------------------------------

@@ -7,7 +7,7 @@ import { DeploymentSmokeService } from '../src/health/deployment-smoke.service';
 import { HealthController } from '../src/health/health.controller';
 import {
   HealthService,
-  LumenpulseHealthReport,
+  VanguardHealthReport,
 } from '../src/health/health.service';
 import { ShutdownService } from '../src/health/shutdown.service';
 
@@ -90,7 +90,7 @@ describe('Health Check (e2e)', () => {
         used: 45,
         limit: 100,
       },
-    } as unknown as LumenpulseHealthReport;
+    } as unknown as VanguardHealthReport;
 
     healthService.getHealthReport.mockResolvedValue(report);
 
@@ -99,7 +99,7 @@ describe('Health Check (e2e)', () => {
       .expect(200)
       .expect('Content-Type', /json/);
 
-    const body = response.body as LumenpulseHealthReport;
+    const body = response.body as VanguardHealthReport;
 
     expect(body).toEqual(report);
   });
@@ -131,7 +131,7 @@ describe('Health Check (e2e)', () => {
         used: 35,
         limit: 100,
       },
-    } as unknown as LumenpulseHealthReport;
+    } as unknown as VanguardHealthReport;
 
     healthService.getHealthReport.mockResolvedValue(report);
 
@@ -140,7 +140,7 @@ describe('Health Check (e2e)', () => {
       .expect(200)
       .expect('Content-Type', /json/);
 
-    const body = response.body as LumenpulseHealthReport;
+    const body = response.body as VanguardHealthReport;
 
     expect(body.status).toBe('ok');
     expect(body.summary).toBe('degraded');
@@ -173,7 +173,7 @@ describe('Health Check (e2e)', () => {
         used: 20,
         limit: 100,
       },
-    } as unknown as LumenpulseHealthReport;
+    } as unknown as VanguardHealthReport;
 
     healthService.getHealthReport.mockResolvedValue(report);
 

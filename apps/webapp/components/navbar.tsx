@@ -47,8 +47,8 @@ export function Navbar() {
           <div className="flex-shrink-0 -ml-2">
             <Link href="/" className="flex items-center">
               <Image
-                src="/assets/lumenpulse-03.svg"
-                alt="LumenPulse Logo"
+                src="/assets/vanguard-03.svg"
+                alt="VanGuard Logo"
                 width={36}
                 height={36}
                 className="h-28 w-auto ml-2 my-auto"

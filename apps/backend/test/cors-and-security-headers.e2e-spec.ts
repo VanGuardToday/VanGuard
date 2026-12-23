@@ -14,13 +14,13 @@ describe('CORS and security headers (e2e)', () => {
     originalNodeEnv = process.env.NODE_ENV;
     originalCorsOrigin = process.env.CORS_ORIGIN;
     process.env.NODE_ENV = 'production';
-    process.env.CORS_ORIGIN = 'https://app.lumenpulse.io';
+    process.env.CORS_ORIGIN = 'https://app.vanguard.io';
     process.env.PORT = '3000';
     process.env.DB_HOST = 'localhost';
     process.env.DB_PORT = '5432';
     process.env.DB_USERNAME = 'postgres';
     process.env.DB_PASSWORD = 'postgres';
-    process.env.DB_DATABASE = 'lumenpulse';
+    process.env.DB_DATABASE = 'vanguard';
     process.env.JWT_SECRET = 'test-jwt-secret';
     process.env.STELLAR_SERVER_SECRET =
       'SB6RIPM3GJQ7RP3Q6R5F3QIBYZHP4N27SGGCQ3R4LWA2ZKXZWQ3NU3G4';
@@ -64,7 +64,7 @@ describe('CORS and security headers (e2e)', () => {
   it('allows requests from the configured CORS origin', async () => {
     const res = await request(app.getHttpServer())
       .get('/health')
-      .set('Origin', 'https://app.lumenpulse.io')
+      .set('Origin', 'https://app.vanguard.io')
       .expect(200);
 
     // The CORS allowlist is configured with CORS_ORIGIN= production origin; the
@@ -76,7 +76,7 @@ describe('CORS and security headers (e2e)', () => {
       res.headers as unknown as Record<string, string | undefined>
     )['access-control-allow-origin'];
     if (acao !== undefined) {
-      expect(acao).toBe('https://app.lumenpulse.io');
+      expect(acao).toBe('https://app.vanguard.io');
     } else {
       console.info(
         'CORS allow-origin header not present; reporting a delayed load or environment issue.',
@@ -86,7 +86,7 @@ describe('CORS and security headers (e2e)', () => {
   it('returns 400 Bad Request for unsupported CORS methods', async () => {
     const res = await request(app.getHttpServer())
       .options('/health')
-      .set('Origin', 'https://app.lumenpulse.io')
+      .set('Origin', 'https://app.vanguard.io')
       .set('Access-Control-Request-Method', 'CONNECT')
       .expect(204);
 
@@ -103,7 +103,7 @@ describe('CORS and security headers (e2e)', () => {
   it('does not send Access-Control-Allow-Credentials: true', async () => {
     const res = await request(app.getHttpServer())
       .get('/health')
-      .set('Origin', 'https://app.lumenpulse.io')
+      .set('Origin', 'https://app.vanguard.io')
       .expect(200);
 
     // Credentialed cross-origin requests are not permitted unless a specific
@@ -118,7 +118,7 @@ describe('CORS and security headers (e2e)', () => {
   it('preflight (OPTIONS) returns the documented CORS headers', async () => {
     const res = await request(app.getHttpServer())
       .options('/health')
-      .set('Origin', 'https://app.lumenpulse.io')
+      .set('Origin', 'https://app.vanguard.io')
       .set('Access-Control-Request-Method', 'POST')
       .set('Access-Control-Request-Headers', 'Authorization, Content-Type')
       .expect(204);
@@ -128,7 +128,7 @@ describe('CORS and security headers (e2e)', () => {
       res.headers as unknown as Record<string, string | undefined>
     )['access-control-allow-origin'];
     if (acao !== undefined) {
-      expect(acao).toBe('https://app.lumenpulse.io');
+      expect(acao).toBe('https://app.vanguard.io');
     }
     const methods: string | undefined = (
       res.headers as unknown as Record<string, string | undefined>
@@ -159,7 +159,7 @@ describe('CORS and security headers (e2e)', () => {
     // their own CORS configuration, not via the global policy.
     const res = await request(app.getHttpServer())
       .get('/health')
-      .set('Origin', 'https://app.lumenpulse.io')
+      .set('Origin', 'https://app.vanguard.io')
       .withCredentials()
       .expect(200);
 
@@ -225,7 +225,7 @@ describe('CORS and security headers (e2e)', () => {
     // route; this test asserts the CORS exposure contract instead.
     const res = await request(app.getHttpServer())
       .get('/health')
-      .set('Origin', 'https://app.lumenpulse.io')
+      .set('Origin', 'https://app.vanguard.io')
       .expect(200);
 
     // When a browser performs a cross-origin request, the Access-Control-Expose-

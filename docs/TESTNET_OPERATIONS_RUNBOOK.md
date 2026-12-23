@@ -1,8 +1,8 @@
-# LumenPulse Testnet Operations Runbook
+# VanGuard Testnet Operations Runbook
 
 ## Purpose
 
-This runbook defines the release-readiness, deployment verification, smoke-check, rollback, escalation, and routine-maintenance procedures for the LumenPulse testnet stack.
+This runbook defines the release-readiness, deployment verification, smoke-check, rollback, escalation, and routine-maintenance procedures for the VanGuard testnet stack.
 
 It covers the monorepo's:
 
@@ -20,7 +20,7 @@ This document describes the repository's current operational interfaces. It does
 
 ## 1. Stack and Operational Boundaries
 
-The LumenPulse repository is a monorepo containing independent application and contract components.
+The VanGuard repository is a monorepo containing independent application and contract components.
 
 | Component       | Location               | Primary runtime     | Operational responsibility                                                                 |
 | --------------- | ---------------------- | ------------------- | ------------------------------------------------------------------------------------------ |
@@ -154,7 +154,7 @@ The application exposes Swagger documentation at:
 The configured production Swagger server is:
 
 ```text
-https://api.lumenpulse.io
+https://api.vanguard.io
 ```
 
 Do not assume this hostname is currently reachable unless the deployment environment confirms it.

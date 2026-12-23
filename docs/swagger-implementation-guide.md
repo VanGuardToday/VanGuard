@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide explains how Swagger/OpenAPI documentation is implemented in the LumenPulse backend and provides best practices for maintaining and extending it.
+This guide explains how Swagger/OpenAPI documentation is implemented in the VanGuard backend and provides best practices for maintaining and extending it.
 
 ## Architecture
 
@@ -12,7 +12,7 @@ The Swagger configuration is set up in `src/main.ts`:
 
 ```typescript
 const config = new DocumentBuilder()
-  .setTitle('LumenPulse API')
+  .setTitle('VanGuard API')
   .setDescription('Comprehensive API documentation...')
   .setVersion('1.0')
   .addBearerAuth(
@@ -30,7 +30,7 @@ const config = new DocumentBuilder()
   .addTag('portfolio', 'Portfolio tracking and performance metrics')
   .addTag('stellar', 'Stellar blockchain integration')
   .addServer('http://localhost:3000', 'Development')
-  .addServer('https://api.lumenpulse.io', 'Production')
+  .addServer('https://api.vanguard.io', 'Production')
   .build();
 
 const document = SwaggerModule.createDocument(app, config);

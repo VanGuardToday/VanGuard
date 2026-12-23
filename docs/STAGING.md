@@ -15,7 +15,7 @@ One-time setup in the `staging` GitHub environment:
 | Secret | `STAGING_SSH_HOST`, `STAGING_SSH_KEY` (user `deploy`) |
 | Variable | `STAGING_API_URL` - public URL of the staging backend |
 
-On the host, `~/lumenpulse-staging/.env` holds the database, Redis, JWT and Stellar
+On the host, `~/vanguard-staging/.env` holds the database, Redis, JWT and Stellar
 settings. If `STAGING_SSH_HOST` is unset the deploy job is skipped.
 
 ## Pull-request previews

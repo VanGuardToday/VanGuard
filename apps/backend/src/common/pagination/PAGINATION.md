@@ -1,6 +1,6 @@
 # Pagination Contract
 
-All list endpoints across the LumenPulse backend share the same pagination
+All list endpoints across the VanGuard backend share the same pagination
 contract. This document describes the query parameters, the response envelope,
 and the cursor stability guarantees that clients can rely on.
 

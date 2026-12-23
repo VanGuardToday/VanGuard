@@ -20,7 +20,7 @@ inputs:
   root-workspace:
     description: >-
       Also run `npm install` at the repository root. Metro resolves
-      `apps/mobile` as a monorepo (via its `"lumenpulse": "file:../.."`
+      `apps/mobile` as a monorepo (via its `"vanguard": "file:../.."`
       dependency) and looks for `node_modules` at the root, so `expo export`
       and `expo start --web` fail with ENOENT without it. tsc and jest do not
       need it.

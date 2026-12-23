@@ -1,4 +1,4 @@
-# LumenPulse Documentation Index
+# VanGuard Documentation Index
 
 `docs/` holds everything a contributor or operator needs. This file is the entry
 point: it lists **every** document, says in one line what each one answers, and
@@ -151,7 +151,7 @@ The directory currently mixes three styles. This is the convention going forward
 | Durable reference or runbook | `SCREAMING_CASE.md` | `DEPLOYMENT.md` |
 | Area guide, living document | `kebab-case.md` | `backend-contributing.md` |
 | Architecture decision record | `adr/ADR-NNNN-kebab-case.md` | `adr/ADR-0002-transactional-outbox.md` |
-| Open questions and backlog | [GitHub Issues](https://github.com/Pulsefy/Lumenpulse/issues), not here | — |
+| Open questions and backlog | [GitHub Issues](https://github.com/Pulsefy/Vanguard/issues), not here | — |
 
 Two rules behind it:
 

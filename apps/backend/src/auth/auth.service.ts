@@ -185,7 +185,7 @@ export class AuthService implements OnModuleDestroy {
     })
       .addOperation(
         Operation.manageData({
-          name: 'LumenPulse auth',
+          name: 'VanGuard auth',
           value: Buffer.from(nonce),
           source: publicKey,
         }),
@@ -194,7 +194,7 @@ export class AuthService implements OnModuleDestroy {
         Operation.manageData({
           name: 'web_auth_domain',
           value: Buffer.from(
-            this.configService.get<string>('DOMAIN', 'lumenpulse.io'),
+            this.configService.get<string>('DOMAIN', 'vanguard.io'),
           ),
           source: this.serverKeypair.publicKey(),
         }),
@@ -814,7 +814,7 @@ export class AuthService implements OnModuleDestroy {
     }
 
     // Generate the otpauth URL for QR code
-    const appName = this.configService.get<string>('APP_NAME', 'Lumenpulse');
+    const appName = this.configService.get<string>('APP_NAME', 'Vanguard');
 
     // Generate a secret key
     const secret = speakeasy.generateSecret({

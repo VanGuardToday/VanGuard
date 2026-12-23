@@ -13,7 +13,7 @@ const requiredContracts = [
   'feature_flags',
   'idempotency_guard',
   'liquidity_pool',
-  'lumenpulse_curation',
+  'vanguard_curation',
   'notification_broker',
   'notification_interface',
   'protocol_registry',

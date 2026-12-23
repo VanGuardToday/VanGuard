@@ -2,7 +2,7 @@
 
 ## Overview
 
-The `backfill.py` script populates historical data for the LumenPulse analytics pipeline, ensuring fresh deployments have populated charts and analytics data.
+The `backfill.py` script populates historical data for the VanGuard analytics pipeline, ensuring fresh deployments have populated charts and analytics data.
 
 ## Features
 

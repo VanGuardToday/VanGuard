@@ -1,5 +1,5 @@
 /**
- * Theme type definitions for the Lumenpulse application
+ * Theme type definitions for the Vanguard application
  * 
  * This file contains all TypeScript interfaces and types related to the theme system,
  * including theme preferences, state management, and context values.
@@ -69,7 +69,7 @@ export interface ThemeProviderProps {
   /** Default theme to use if no preference is stored (defaults to 'system') */
   defaultTheme?: ThemePreference;
   
-  /** localStorage key for persisting theme preference (defaults to 'lumenpulse-theme-preference') */
+  /** localStorage key for persisting theme preference (defaults to 'vanguard-theme-preference') */
   storageKey?: string;
   
   /** Whether to enable smooth transitions when changing themes (defaults to true) */

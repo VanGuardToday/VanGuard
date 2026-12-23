@@ -43,7 +43,7 @@ const DEPLOY_TS_PATH = path.join(REPO_ROOT, "scripts", "deploy.ts");
 const SCRIPTS_PKG_PATH = path.join(REPO_ROOT, "scripts", "package.json");
 const SCRIPTS_LOCK_PATH = path.join(REPO_ROOT, "scripts", "package-lock.json");
 const ENV_EXAMPLE_PATH = path.join(REPO_ROOT, "scripts", ".env.example");
-const ISSUE_BASE = "https://github.com/Pulsefy/Lumenpulse/issues/";
+const ISSUE_BASE = "https://github.com/Pulsefy/Vanguard/issues/";
 
 const args = process.argv.slice(2);
 const MODE_CHECK = args.includes("--check");
@@ -212,7 +212,7 @@ function checkManifestCompleteness() {
   const keys = Object.keys(manifest.contracts).map(norm);
   // A crate is accounted for when a manifest key matches its package name or
   // directory name, allowing for the shorter public names used in the manifest
-  // (e.g. `lumenpulse_curation` for the `lumenpulse-community-curation` crate).
+  // (e.g. `vanguard_curation` for the `vanguard-community-curation` crate).
   const represented = (crate) => {
     const candidates = [norm(crate.pkg), norm(crate.name)];
     return keys.some((key) =>

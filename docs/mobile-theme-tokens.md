@@ -33,7 +33,7 @@ const { colors } = useTheme();
 | Preferences | `light`, `dark`, `system` | same |
 | Default | `system` | same |
 | Fallback when the OS reports nothing | `light` | same (`resolveTheme` in `lib/theme-preference.ts`) |
-| Storage | `localStorage['lumenpulse-theme-preference']` | `AsyncStorage['@theme_mode']` (kept from the old `ThemeContext` so existing user choices carry over) |
+| Storage | `localStorage['vanguard-theme-preference']` | `AsyncStorage['@theme_mode']` (kept from the old `ThemeContext` so existing user choices carry over) |
 | Invalid stored value | cleared, default used | same |
 | System changes | `matchMedia` listener | `useColorScheme()` re-renders live |
 

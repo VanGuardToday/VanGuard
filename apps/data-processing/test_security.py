@@ -220,7 +220,7 @@ def test_root_endpoint() -> bool:
 def main():
     """Run all security tests."""
     print("\n" + "🔒" * 35)
-    print("  LUMENPULSE DATA PROCESSING API SECURITY TEST SUITE")
+    print("  VANGUARD DATA PROCESSING API SECURITY TEST SUITE")
     print("🔒" * 35)
     
     print(f"\nConfiguration:")

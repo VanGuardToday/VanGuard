@@ -80,7 +80,7 @@ def test_evaluate_lag_alerts_publishes_metric_and_returns_alert():
     assert alerts[0]["alert_type"] == "indexer_lag"
     assert alerts[0]["metric"]["severity"] == "critical"
     lag_value = REGISTRY.get_sample_value(
-        "lumenpulse_indexer_lag_seconds",
+        "vanguard_indexer_lag_seconds",
         {"metric_name": "stellar_ledger_lag", "source": "stellar_horizon"},
     )
     assert lag_value == 400.0
@@ -88,17 +88,17 @@ def test_evaluate_lag_alerts_publishes_metric_and_returns_alert():
 
 def test_record_source_failure_updates_metrics():
     before = REGISTRY.get_sample_value(
-        "lumenpulse_source_failures_total",
+        "vanguard_source_failures_total",
         {"source": "news", "failure_type": "timeout"},
     ) or 0.0
 
     record_source_failure("news", "timeout", "request timed out")
 
     after = REGISTRY.get_sample_value(
-        "lumenpulse_source_failures_total",
+        "vanguard_source_failures_total",
         {"source": "news", "failure_type": "timeout"},
     )
-    health = REGISTRY.get_sample_value("lumenpulse_source_health", {"source": "news"})
+    health = REGISTRY.get_sample_value("vanguard_source_health", {"source": "news"})
 
     assert after == before + 1.0
     assert health == 0.0

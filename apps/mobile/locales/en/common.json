@@ -34,7 +34,7 @@
     },
     "register": {
       "title": "Create Account",
-      "subtitle": "Join Lumenpulse today",
+      "subtitle": "Join Vanguard today",
       "email_label": "Email",
       "email_placeholder": "Enter your email",
       "password_label": "Password",
@@ -72,7 +72,7 @@
     "cache": "Cache"
   },
   "home": {
-    "title": "Lumenpulse Mobile",
+    "title": "Vanguard Mobile",
     "subtitle": "Decentralized Crypto Insights",
     "api_status": "API Status:",
     "connected_to": "Connected to",
@@ -448,14 +448,14 @@
       "clear_image_cache_message": "Remove all cached images? They will be re-fetched when needed.",
       "image_cache_cleared": "Image cache cleared.",
       "how_caching_works": "How Caching Works",
-      "caching_info": "LumenPulse stores recent news, portfolio snapshots, and asset prices locally so the app works without a connection. Images are cached separately on disk with a 50 MB limit and automatically evict least-recently-used entries when the limit is reached.",
+      "caching_info": "VanGuard stores recent news, portfolio snapshots, and asset prices locally so the app works without a connection. Images are cached separately on disk with a 50 MB limit and automatically evict least-recently-used entries when the limit is reached.",
       "cache_status": "Network Status",
       "online": "Online",
       "offline": "Offline"
     },
     "data_privacy": {
       "title": "Data & Privacy",
-      "description": "Review everything LumenPulse stores on this device, clear it by category or all at once, and choose what diagnostics you share.",
+      "description": "Review everything VanGuard stores on this device, clear it by category or all at once, and choose what diagnostics you share.",
       "stored_data": "Stored on this device",
       "privacy_controls": "Privacy controls",
       "total_stored": "Total stored",
@@ -673,7 +673,7 @@
     "quorum_votes": "{{votesFor}} / {{quorumThreshold}} Votes",
     "verification_checklist": "Verification Requirements Checklist",
     "status": {
-      "verified": "Lumenpulse Verified",
+      "verified": "Vanguard Verified",
       "pending": "Pending Verification Review",
       "rejected": "Verification Rejected",
       "archived": "Archived Identity",

@@ -1,7 +1,7 @@
 /**
  * measure-deploy-cost.ts
  *
- * Measures what it costs (in XLM) to deploy the Lumenpulse contract suite and
+ * Measures what it costs (in XLM) to deploy the Vanguard contract suite and
  * breaks the figure down per contract, for three builds of each contract:
  *   raw        — the cargo release WASM as built. With the pinned toolchain
  *                most of these are rejected by the network (reference-types);

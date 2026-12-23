@@ -38,12 +38,12 @@ def _load_cache_metrics() -> Tuple[Any, Any]:
         from prometheus_client import Counter, Gauge
 
         operations = Counter(
-            "lumenpulse_cache_operations_total",
+            "vanguard_cache_operations_total",
             "Total number of cache lookup operations by outcome",
             ["namespace", "outcome"],
         )
         hit_rate = Gauge(
-            "lumenpulse_cache_hit_rate",
+            "vanguard_cache_hit_rate",
             "Ratio of cache hits to total cache lookups, per namespace",
             ["namespace"],
         )

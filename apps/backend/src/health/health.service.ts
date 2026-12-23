@@ -25,7 +25,7 @@ export interface ReleaseInfo {
   gitSha: string;
 }
 
-export interface LumenpulseHealthReport extends HealthCheckResult {
+export interface VanguardHealthReport extends HealthCheckResult {
   release?: ReleaseInfo;
   summary: 'healthy' | 'degraded' | 'down';
   dependencies: Record<string, DependencyStatus>;
@@ -45,7 +45,7 @@ export class HealthService {
     private readonly latencyBudgetHealthService: LatencyBudgetHealthService,
   ) {}
 
-  async getHealthReport(): Promise<LumenpulseHealthReport> {
+  async getHealthReport(): Promise<VanguardHealthReport> {
     const [database, redis, latencyBudget, coinGecko, exchangeRateApi, python] =
       await Promise.all([
         this.probe('database', true, () => this.dataSource.query('SELECT 1')),

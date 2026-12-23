@@ -30,7 +30,7 @@ if TYPE_CHECKING:
 
 _suppression_engine: AlertSuppressionEngine = None
 
-alert_logger = setup_logger("lumenpulse.ingestion_alerts")
+alert_logger = setup_logger("vanguard.ingestion_alerts")
 
 KNOWN_SOURCES = ("stellar_horizon", "news", "price_feed", "social")
 

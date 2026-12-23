@@ -1,4 +1,4 @@
-# Automated dependency updates for Lumenpulse.
+# Automated dependency updates for Vanguard.
 #
 # Issue #1716. Five dependency trees drift independently -- backend, webapp,
 # mobile, data-processing and the Rust workspace -- and until now none of them

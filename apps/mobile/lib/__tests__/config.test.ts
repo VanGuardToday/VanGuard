@@ -95,7 +95,7 @@ describe('config', () => {
       Object.defineProperty(environmentConfigs.mainnet, 'apiBaseUrl', {
         configurable: true,
         writable: true,
-        value: 'https://api.lumenpulse.example.com',
+        value: 'https://api.vanguard.example.com',
       });
 
       // Get the current mainnet config
@@ -141,7 +141,7 @@ describe('config', () => {
       Object.defineProperty(environmentConfigs.mainnet, 'apiBaseUrl', {
         configurable: true,
         writable: true,
-        value: 'https://api.lumenpulse.example.com',
+        value: 'https://api.vanguard.example.com',
       });
       Object.defineProperty(environmentConfigs.mainnet, 'sorobanRpcUrl', {
         configurable: true,

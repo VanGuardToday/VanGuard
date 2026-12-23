@@ -147,7 +147,7 @@ describe('Environment Switching and Cache Clearing', () => {
         lastConnectedEnvironment: 'testnet',
       };
       await AsyncStorage.setItem(
-        '@lumenpulse_wallet_metadata',
+        '@vanguard_wallet_metadata',
         JSON.stringify(walletSession),
       );
 
@@ -158,7 +158,7 @@ describe('Environment Switching and Cache Clearing', () => {
       await cacheManager.clear();
 
       // Verify wallet session is NOT cleared (it's stored separately)
-      const storedSession = await AsyncStorage.getItem('@lumenpulse_wallet_metadata');
+      const storedSession = await AsyncStorage.getItem('@vanguard_wallet_metadata');
       expect(storedSession).toBe(JSON.stringify(walletSession));
 
       // Verify cache is cleared

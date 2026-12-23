@@ -43,10 +43,10 @@ Every measurement is exported to Prometheus, so a stage cost is visible in
 
 | Metric | Type | Labels | Meaning |
 | --- | --- | --- | --- |
-| `lumenpulse_pipeline_stage_wall_seconds` | histogram | `stage` | Wall-clock seconds per stage run. |
-| `lumenpulse_pipeline_stage_cpu_seconds` | histogram | `stage` | CPU (user + system) seconds per stage run. |
-| `lumenpulse_pipeline_stage_peak_memory_bytes` | histogram | `stage` | Peak Python heap (delta) per stage run. |
-| `lumenpulse_pipeline_stage_runs_total` | counter | `stage`, `status` | Completed runs, `status` = `success` or `failed`. |
+| `vanguard_pipeline_stage_wall_seconds` | histogram | `stage` | Wall-clock seconds per stage run. |
+| `vanguard_pipeline_stage_cpu_seconds` | histogram | `stage` | CPU (user + system) seconds per stage run. |
+| `vanguard_pipeline_stage_peak_memory_bytes` | histogram | `stage` | Peak Python heap (delta) per stage run. |
+| `vanguard_pipeline_stage_runs_total` | counter | `stage`, `status` | Completed runs, `status` = `success` or `failed`. |
 
 A stage that raises is still measured: it is recorded with
 `status="failed"` and its error string (the exception still propagates).

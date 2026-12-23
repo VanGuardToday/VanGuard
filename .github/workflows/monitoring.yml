@@ -9,7 +9,7 @@ on:
       - 'monitoring/**'
       - 'prometheus.yml'
       - 'prometheus-rules.yml'
-      - 'lumenpulse-grafana-dashboard.json'
+      - 'vanguard-grafana-dashboard.json'
       - 'docker-compose.monitoring.yml'
       - 'scripts/test-monitoring.mjs'
       - '.github/workflows/monitoring.yml'
@@ -19,7 +19,7 @@ on:
       - 'monitoring/**'
       - 'prometheus.yml'
       - 'prometheus-rules.yml'
-      - 'lumenpulse-grafana-dashboard.json'
+      - 'vanguard-grafana-dashboard.json'
       - 'docker-compose.monitoring.yml'
 
 concurrency:

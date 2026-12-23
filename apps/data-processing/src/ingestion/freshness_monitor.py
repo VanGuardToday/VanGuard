@@ -62,7 +62,7 @@ from src.utils.metrics import (
     SOURCE_HEALTH,
 )
 
-logger = setup_logger("lumenpulse.freshness_monitor")
+logger = setup_logger("vanguard.freshness_monitor")
 _sla_suppression_engine: Optional[AlertSuppressionEngine] = None
 
 # ---------------------------------------------------------------------------

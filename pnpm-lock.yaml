@@ -318,7 +318,7 @@ importers:
       i18next:
         specifier: ^25.10.10
         version: 25.10.10(typescript@5.9.3)
-      lumenpulse:
+      vanguard:
         specifier: file:../..
         version: 'file:'
       react:
@@ -7069,7 +7069,7 @@ packages:
     peerDependencies:
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0-rc
 
-  'lumenpulse@file:':
+  'vanguard@file:':
     resolution: {directory: '', type: directory}
 
   luxon@3.7.2:
@@ -18486,7 +18486,7 @@ snapshots:
     dependencies:
       react: 18.2.0
 
-  'lumenpulse@file:': {}
+  'vanguard@file:': {}
 
   luxon@3.7.2: {}
 

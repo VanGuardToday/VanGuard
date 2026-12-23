@@ -8,7 +8,7 @@
     "idempotency-guard": 1048576,
     "liquidity-pool": 1048576,
     "lumen_token": 1048576,
-    "lumenpulse-community-curation": 1048576,
+    "vanguard-community-curation": 1048576,
     "matching_pool": 1048576,
     "notification-broker": 1048576,
     "notification_interface": 1048576,

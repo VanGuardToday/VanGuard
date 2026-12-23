@@ -1,7 +1,7 @@
 apiVersion: 1
 providers:
-  - name: lumenpulse
-    folder: LumenPulse
+  - name: vanguard
+    folder: VanGuard
     type: file
     disableDeletion: true
     options:

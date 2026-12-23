@@ -170,7 +170,7 @@ class LedgerCursorStore:
     ) -> None:
         resolved_url = db_url or os.getenv(
             "DATABASE_URL",
-            "postgresql://postgres:postgres@localhost:5432/lumenpulse",
+            "postgresql://postgres:postgres@localhost:5432/vanguard",
         )
 
         connect_args: dict = {}

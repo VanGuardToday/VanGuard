@@ -1,14 +1,14 @@
 # Distributed Tracing Architecture & Propagation (#1588)
 
 ## 1. Overview
-LumenPulse backend implements distributed tracing compliant with the **W3C Trace Context** specification (`traceparent` and `tracestate`). This enables observability across asynchronous job queues, database queries, and inter-service boundaries between NestJS backend and the Python data processing engine.
+VanGuard backend implements distributed tracing compliant with the **W3C Trace Context** specification (`traceparent` and `tracestate`). This enables observability across asynchronous job queues, database queries, and inter-service boundaries between NestJS backend and the Python data processing engine.
 
 ## 2. Specification & Standards
 - **Standard**: W3C Trace Context Level 1 (`00-<trace_id>-<parent_id>-<flags>`).
   - `trace_id`: 16-byte random hex (32 characters).
   - `span_id`: 8-byte random hex (16 characters).
   - `flags`: `01` (sampled), `00` (not sampled).
-- **Correlation ID Mapping**: Every span automatically captures `lumenpulse.correlation_id` (and `correlation_id`) linked to the request correlation ID (`X-Request-Id`).
+- **Correlation ID Mapping**: Every span automatically captures `vanguard.correlation_id` (and `correlation_id`) linked to the request correlation ID (`X-Request-Id`).
 - **Sampling**: Configurable via `TRACING_SAMPLE_RATE` (0.0 to 1.0) with a production default of **0.05 (5%)** low-rate sampling. Spans with errors are logged regardless of sampling status.
 
 ## 3. Span Coverage

@@ -1,4 +1,4 @@
-use lumenpulse_reentrancy_guard::ReentrancyGuard;
+use vanguard_reentrancy_guard::ReentrancyGuard;
 
 // ─── fund_pool() ─────────────────────────────────────────────────────────────
 //

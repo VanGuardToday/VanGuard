@@ -88,7 +88,7 @@ python scripts/init_database.py
 DATABASE_URL=postgresql://user:password@host:port/database
 DB_HOST=localhost
 DB_PORT=5432
-DB_NAME=lumenpulse
+DB_NAME=vanguard
 DB_USER=postgres
 DB_PASSWORD=postgres
 ```
@@ -319,7 +319,7 @@ pytest tests/integration/test_postgres_integration.py -v
 ### Manual Testing
 ```bash
 # 1. Set up database
-export DATABASE_URL="postgresql://postgres:postgres@localhost:5432/lumenpulse"
+export DATABASE_URL="postgresql://postgres:postgres@localhost:5432/vanguard"
 
 # 2. Initialize database
 python scripts/init_database.py

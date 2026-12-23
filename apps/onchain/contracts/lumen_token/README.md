@@ -1,6 +1,6 @@
 # Lumen Token Contract
 
-An implementation of the standard Soroban token interface tailored for the Lumenpulse network architecture. This asset handles standard supply minting, individual wallet balances, delegated authority allowances, frozen balances, and upgrades.
+An implementation of the standard Soroban token interface tailored for the Vanguard network architecture. This asset handles standard supply minting, individual wallet balances, delegated authority allowances, frozen balances, and upgrades.
 
 ---
 

@@ -118,21 +118,21 @@ export class MetricsService implements OnModuleInit {
 
     // Data-pipeline //
     this.articlesProcessedCounter = new Counter({
-      name: 'lumenpulse_articles_processed_total',
+      name: 'vanguard_articles_processed_total',
       help: 'Total crypto-news articles processed by the pipeline',
       labelNames: ['source', 'status'] as const,
       registers: [this.registry],
     });
 
     this.sentimentGauge = new Gauge({
-      name: 'lumenpulse_sentiment_score',
+      name: 'vanguard_sentiment_score',
       help: 'Rolling average sentiment score (-1 bearish → +1 bullish)',
       labelNames: ['source'] as const,
       registers: [this.registry],
     });
 
     this.modelInferenceHistogram = new Histogram({
-      name: 'lumenpulse_model_inference_duration_seconds',
+      name: 'vanguard_model_inference_duration_seconds',
       help: 'Wall-clock latency of ML model inference calls',
       labelNames: ['model', 'task'] as const,
       buckets: [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5],
@@ -140,14 +140,14 @@ export class MetricsService implements OnModuleInit {
     });
 
     this.anomaliesDetectedCounter = new Counter({
-      name: 'lumenpulse_anomalies_detected_total',
+      name: 'vanguard_anomalies_detected_total',
       help: 'Price / sentiment anomalies flagged by the detection model',
       labelNames: ['type', 'severity'] as const,
       registers: [this.registry],
     });
 
     this.fetchErrorsCounter = new Counter({
-      name: 'lumenpulse_fetch_errors_total',
+      name: 'vanguard_fetch_errors_total',
       help: 'Errors encountered while fetching news from external sources',
       labelNames: ['source', 'error_code'] as const,
       registers: [this.registry],
@@ -177,68 +177,68 @@ export class MetricsService implements OnModuleInit {
     });
 
     this.reconciliationDriftCounter = new Counter({
-      name: 'lumenpulse_reconciliation_drift_total',
+      name: 'vanguard_reconciliation_drift_total',
       help: 'Total reconciliation drift breaches by dataset and severity',
       labelNames: ['dataset', 'severity'] as const,
       registers: [this.registry],
     });
 
     this.reconciliationDriftDelta = new Gauge({
-      name: 'lumenpulse_reconciliation_drift_delta',
+      name: 'vanguard_reconciliation_drift_delta',
       help: 'Latest reconciliation drift delta observed by dataset and severity',
       labelNames: ['dataset', 'severity'] as const,
       registers: [this.registry],
     });
 
     this.reconciliationThreshold = new Gauge({
-      name: 'lumenpulse_reconciliation_threshold',
+      name: 'vanguard_reconciliation_threshold',
       help: 'Configured reconciliation drift threshold by dataset and severity',
       labelNames: ['dataset', 'severity'] as const,
       registers: [this.registry],
     });
 
     this.outboxRelayLag = new Gauge({
-      name: 'lumenpulse_outbox_relay_lag_seconds',
+      name: 'vanguard_outbox_relay_lag_seconds',
       help: 'Age in seconds of the oldest pending outbox event',
       registers: [this.registry],
     });
 
     this.outboxAttempts = new Counter({
-      name: 'lumenpulse_outbox_attempts_total',
+      name: 'vanguard_outbox_attempts_total',
       help: 'Outbox dispatch attempts by outcome',
       labelNames: ['status'] as const,
       registers: [this.registry],
     });
 
     this.outboxDeadLetterVolume = new Gauge({
-      name: 'lumenpulse_outbox_dead_letter_volume',
+      name: 'vanguard_outbox_dead_letter_volume',
       help: 'Current number of outbox events in the dead-letter queue',
       registers: [this.registry],
     });
 
     this.schedulerJobRuns = new Counter({
-      name: 'lumenpulse_scheduler_job_runs_total',
+      name: 'vanguard_scheduler_job_runs_total',
       help: 'Total scheduled-job runs by job and outcome status',
       labelNames: ['job', 'status'] as const,
       registers: [this.registry],
     });
 
     this.schedulerJobLastSuccess = new Gauge({
-      name: 'lumenpulse_scheduler_job_last_success_timestamp_seconds',
+      name: 'vanguard_scheduler_job_last_success_timestamp_seconds',
       help: 'Unix timestamp of the last successful run, per scheduled job',
       labelNames: ['job'] as const,
       registers: [this.registry],
     });
 
     this.schedulerJobLastFailure = new Gauge({
-      name: 'lumenpulse_scheduler_job_last_failure_timestamp_seconds',
+      name: 'vanguard_scheduler_job_last_failure_timestamp_seconds',
       help: 'Unix timestamp of the last failed run, per scheduled job',
       labelNames: ['job'] as const,
       registers: [this.registry],
     });
 
     this.schedulerJobDuration = new Histogram({
-      name: 'lumenpulse_scheduler_job_duration_seconds',
+      name: 'vanguard_scheduler_job_duration_seconds',
       help: 'Duration of completed scheduled-job runs, per job',
       labelNames: ['job'] as const,
       buckets: [1, 5, 10, 30, 60, 120, 300, 600, 1800, 3600],
@@ -246,7 +246,7 @@ export class MetricsService implements OnModuleInit {
     });
 
     this.schedulerLockContention = new Counter({
-      name: 'lumenpulse_scheduler_lock_contention_total',
+      name: 'vanguard_scheduler_lock_contention_total',
       help: 'Total advisory-lock acquisition failures, per scheduled job',
       labelNames: ['job'] as const,
       registers: [this.registry],

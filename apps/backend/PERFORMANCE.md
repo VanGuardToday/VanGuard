@@ -1,6 +1,6 @@
 # Backend Query Performance & Index Hardening
 
-This document covers the database index strategy, critical read-path performance expectations, and query profiling setup for the LumenPulse backend.
+This document covers the database index strategy, critical read-path performance expectations, and query profiling setup for the VanGuard backend.
 
 ## Index Strategy
 

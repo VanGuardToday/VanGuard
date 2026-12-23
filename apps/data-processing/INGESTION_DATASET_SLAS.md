@@ -17,11 +17,11 @@ dataset, and raises deduped `dataset_sla_breach` alerts through
 
 ## Metrics
 
-- `lumenpulse_ingestion_dataset_freshness_seconds{dataset}`
-- `lumenpulse_ingestion_dataset_completeness_ratio{dataset}`
-- `lumenpulse_ingestion_dataset_freshness_target_seconds{dataset}`
-- `lumenpulse_ingestion_dataset_completeness_target_ratio{dataset}`
-- `lumenpulse_ingestion_dataset_sla_breach{dataset,sla_type,severity}`
+- `vanguard_ingestion_dataset_freshness_seconds{dataset}`
+- `vanguard_ingestion_dataset_completeness_ratio{dataset}`
+- `vanguard_ingestion_dataset_freshness_target_seconds{dataset}`
+- `vanguard_ingestion_dataset_completeness_target_ratio{dataset}`
+- `vanguard_ingestion_dataset_sla_breach{dataset,sla_type,severity}`
 
 Completeness is exported as `-1` when a job cannot determine the current ratio.
 That is treated as a breach so missing measurement does not silently pass.

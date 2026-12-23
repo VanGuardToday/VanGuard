@@ -1,6 +1,6 @@
-# LumenPulse Project Registry Contract
+# VanGuard Project Registry Contract
 
-This Soroban smart contract handles the community-driven validation and vetting matrix for new projects submitted to the **LumenPulse** news aggregation and portfolio platform. 
+This Soroban smart contract handles the community-driven validation and vetting matrix for new projects submitted to the **VanGuard** news aggregation and portfolio platform. 
 
 By tracking user consensus weights across customizable evaluation modes, it prevents malicious listings or spam data streams from degrading the ecosystem analytics layers.
 

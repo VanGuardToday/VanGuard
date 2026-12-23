@@ -18,7 +18,7 @@ import { CacheService } from './cache.service';
           stores: [
             new Keyv({
               store: new KeyvRedis(`redis://${host}:${port}`),
-              namespace: 'lumenpulse',
+              namespace: 'vanguard',
             }),
           ],
           ttl,

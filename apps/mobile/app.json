@@ -14,9 +14,9 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.lumenpulse.mobile",
+      "bundleIdentifier": "com.vanguard.mobile",
       "infoPlist": {
-        "NSFaceIDUsageDescription": "Use Face ID to quickly and securely unlock Lumenpulse."
+        "NSFaceIDUsageDescription": "Use Face ID to quickly and securely unlock Vanguard."
       }
     },
     "android": {
@@ -26,7 +26,7 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.lumenpulse.mobile"
+      "package": "com.vanguard.mobile"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -37,7 +37,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow Lumenpulse to scan QR codes.",
+          "cameraPermission": "Allow Vanguard to scan QR codes.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }

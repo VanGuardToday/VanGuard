@@ -4,7 +4,7 @@
 
 > **Question:** "Why did the system flag this contribution in March?"
 
-This document traces one flagged Lumenpulse contribution (a negative-sentiment
+This document traces one flagged Vanguard contribution (a negative-sentiment
 flag on an XLM project post) end-to-end through the audit trail, showing
 exactly how to call the export API and how to read the assembled response.
 

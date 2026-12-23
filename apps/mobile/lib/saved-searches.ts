@@ -2,8 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ApiResponse, apiClient } from './api-client';
 import { mutationQueue, QueuedMutation, MutationReplayOutcome } from './mutation-queue';
 
-const SAVED_SEARCHES_CACHE_KEY = 'lumenpulse.saved-searches.cache';
-const SAVED_SEARCHES_ID_MAP_KEY = 'lumenpulse.saved-searches.id-map';
+const SAVED_SEARCHES_CACHE_KEY = 'vanguard.saved-searches.cache';
+const SAVED_SEARCHES_ID_MAP_KEY = 'vanguard.saved-searches.id-map';
 const CREATE_MUTATION = 'saved-searches.create';
 const UPDATE_MUTATION = 'saved-searches.update';
 const DELETE_MUTATION = 'saved-searches.delete';

@@ -37,7 +37,7 @@ Soroban gives every entry one of three tiers, chosen with `env.storage().instanc
 |------|---------|------------------|-------|
 | **`instance`** | Contract-global singleton config: `Admin`, `Paused`, counters, addresses of collaborating contracts, anything read on nearly every call. | **One TTL for the whole instance.** Extending it anywhere extends every instance-tier key at once. | Because it's shared, instance TTL is the highest-consequence tier to get wrong: letting it lapse doesn't just drop one record, it can brick every entrypoint that needs `Admin` or other instance config. |
 | **`persistent`** | Per-user or per-record data that must survive indefinitely while it's still relevant: balances, project/round/proposal records, registry entries, vote records. | **One TTL per key.** Each key must be extended individually. | This is the default choice for anything keyed by an id/address/tuple that the contract must not silently lose. |
-| **`temporary`** | Data that is *supposed* to lapse on its own: SEP-41 token allowances (bounded by their own `expiration_ledger`), anti-replay/idempotency receipts with a deliberately bounded dedup window, single-round vote-cast flags. | Entries vanish once their TTL runs out — there's no way to restore a temporary entry. | Choosing `temporary` is itself a policy decision (see below) — document *why* the data is allowed to expire in a comment next to the key definition, the way `lumenpulse-curation`'s `VotedFlag` and `lumen_token`'s `Allowance` already do. |
+| **`temporary`** | Data that is *supposed* to lapse on its own: SEP-41 token allowances (bounded by their own `expiration_ledger`), anti-replay/idempotency receipts with a deliberately bounded dedup window, single-round vote-cast flags. | Entries vanish once their TTL runs out — there's no way to restore a temporary entry. | Choosing `temporary` is itself a policy decision (see below) — document *why* the data is allowed to expire in a comment next to the key definition, the way `vanguard-curation`'s `VotedFlag` and `lumen_token`'s `Allowance` already do. |
 
 **Never move an existing key between tiers** as part of a TTL fix — that changes the storage layout of an already-deployed contract. Tier is an early design decision; only bump *discipline* is what this policy corrects.
 
@@ -69,7 +69,7 @@ Rules, by tier:
 | `feature_flags` | Admin, Paused, FlagList | Flag(Symbol) | — | 100_000 / 518_400 |
 | `idempotency-guard` | — | ExecutionReceipt | — | 120_960 / 241_920 (write-only bump by design — see the doc comment on `claim_request`: a bounded dedup window, not indefinite retention) |
 | `liquidity_pool` | Admin, Token0, Token1 | Reserve0, Reserve1, LPSupply, UserLPBalance, AccruedFees0, AccruedFees1, LastFeeAccrual | — | 100_000 / 518_400 |
-| `lumenpulse-curation` | Admin, DepositToken, ContributorRegistry, NextProjectId | Proposal, VoteRecord | VotedFlag *(intentionally un-bumped — see comment at the key's definition)* | 100_000 / 518_400 |
+| `vanguard-curation` | Admin, DepositToken, ContributorRegistry, NextProjectId | Proposal, VoteRecord | VotedFlag *(intentionally un-bumped — see comment at the key's definition)* | 100_000 / 518_400 |
 | `lumen_token` | Admin, Decimals, Name, Symbol, TSUPPLY | Balance, State | Allowance *(bumped to match its own `expiration_ledger` — see `write_allowance`)* | 100_000 / 518_400 |
 | `matching_pool` | Admin, Paused, ScopePaused(*), NextRoundId | Round, RoundPool, EligibleProject(*), ProjectContributions, ProjectContributor(*), ContributorAmount, MatchDistributed, RoundStatus, FinalizedAt, RoundCap, ContributorRoundTotal | — | 100_000 / 518_400 |
 | `notification_broker`¹ | Admin | Subscription, ListenersForSource | — | 100_000 / 518_400 (SDK 21 `.bump()` API) |
@@ -144,7 +144,7 @@ pub fn publish_widget_created(env: &Env, owner: Address, amount: i128) {
 }
 ```
 
-`treasury` and `lumenpulse-curation` (both under `contracts/*/src/events.rs`)
+`treasury` and `vanguard-curation` (both under `contracts/*/src/events.rs`)
 are the canonical, fully-adopted references for this pattern — copy their
 shape for new events rather than re-deriving it.
 
@@ -212,7 +212,7 @@ The short version, when you intentionally change an event:
 
    ```sh
    UPDATE_GOLDEN=1 cargo test -p treasury
-   UPDATE_GOLDEN=1 cargo test -p lumenpulse-community-curation
+   UPDATE_GOLDEN=1 cargo test -p vanguard-community-curation
    ```
 
    Regeneration refuses to overwrite an existing fixture at the same version,

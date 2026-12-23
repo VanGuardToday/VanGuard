@@ -11,7 +11,7 @@ services:
     mem_limit: 384m
     networks: [preview-proxy]
     labels:
-      lumenpulse.preview: "true"
+      vanguard.preview: "true"
       traefik.enable: "true"
       traefik.docker.network: preview-proxy
       traefik.http.routers.${PREVIEW_ID}.rule: Host(`${PREVIEW_HOST_NAME}`)

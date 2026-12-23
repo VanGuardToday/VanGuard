@@ -1,5 +1,5 @@
 {
-  "contract": "lumenpulse-curation",
+  "contract": "vanguard-curation",
   "data_xdr": "AAAAEQAAAAEAAAADAAAADwAAAARuYW1lAAAADgAAAApMdW1lbiBHcmlkAAAAAAAPAAAACnByb2plY3RfaWQAAAAAAAUAAAAAAAAAKgAAAA8AAAAIcHJvcG9zZXIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ==",
   "event": "project_proposed_event",
   "fields": {

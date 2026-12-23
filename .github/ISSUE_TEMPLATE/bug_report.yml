@@ -17,7 +17,7 @@ body:
     attributes:
       label: Before you file
       options:
-        - label: This is not a question about how to use Lumenpulse — those belong in a discussion.
+        - label: This is not a question about how to use Vanguard — those belong in a discussion.
         - label: I have searched the existing issues for this.
         - label: This is not a duplicate.
 
@@ -105,7 +105,7 @@ body:
         Every line that changes the outcome. Copy-paste from the machine rather than
         reconstructing from memory.
       value: |
-        - Lumenpulse commit / release:
+        - Vanguard commit / release:
         - Branch, if not `main`:
         - OS and version:
         - Runtime and version (Node / Python / Rust / Docker):

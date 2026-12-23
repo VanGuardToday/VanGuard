@@ -1,20 +1,20 @@
-# LumenPulse API Documentation Guide
+# VanGuard API Documentation Guide
 
 ## Overview
 
-This guide provides comprehensive information about the LumenPulse backend API, including authentication, endpoints, request/response formats, and best practices for integration.
+This guide provides comprehensive information about the VanGuard backend API, including authentication, endpoints, request/response formats, and best practices for integration.
 
 ## Base URLs
 
 - **Development**: `http://localhost:3000`
-- **Production**: `https://api.lumenpulse.io`
+- **Production**: `https://api.vanguard.io`
 
 ## Interactive Documentation
 
 The API includes interactive Swagger/OpenAPI documentation accessible at:
 
 - **Development**: `http://localhost:3000/api/docs`
-- **Production**: `https://api.lumenpulse.io/api/docs`
+- **Production**: `https://api.vanguard.io/api/docs`
 
 The Swagger UI allows you to:
 - Browse all available endpoints
@@ -26,7 +26,7 @@ The Swagger UI allows you to:
 
 ### Overview
 
-LumenPulse API supports two authentication methods:
+VanGuard API supports two authentication methods:
 
 1. **Email/Password Authentication** - Traditional login with JWT tokens
 2. **Stellar Wallet Authentication** - Passwordless authentication using Stellar wallet signatures
@@ -517,7 +517,7 @@ For API issues or questions:
 - Check the interactive docs at `/api/docs`
 - Review this documentation
 - Open an issue on GitHub
-- Join the [LumenPulse Discord](https://discord.gg/gBmApTNVV)
+- Join the [VanGuard Discord](https://discord.gg/gBmApTNVV)
 
 ## Changelog
 

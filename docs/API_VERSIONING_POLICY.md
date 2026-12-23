@@ -1,15 +1,15 @@
 # API Versioning Policy
 
-This document defines the versioning strategy, lifecycle management, and backward compatibility guarantees for the LumenPulse REST API.
+This document defines the versioning strategy, lifecycle management, and backward compatibility guarantees for the VanGuard REST API.
 
 ---
 
 ## 1. Versioning Scheme
 
-LumenPulse uses **URI Path Versioning** for all external and internal API contracts:
+VanGuard uses **URI Path Versioning** for all external and internal API contracts:
 
 ```
-https://api.lumenpulse.io/v1/...
+https://api.vanguard.io/v1/...
 ```
 
 - The current stable production API version is **`v1`**.

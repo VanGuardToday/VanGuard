@@ -2,7 +2,7 @@
 Named Entity Recognition service for news tagging.
 
 Uses spaCy for entity extraction and includes crypto-specific patterns so
-LumenPulse ecosystem entities are detected consistently.
+VanGuard ecosystem entities are detected consistently.
 
 The underlying spaCy model is ``pinned and vendored`` so that:
 

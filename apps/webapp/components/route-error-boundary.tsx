@@ -29,7 +29,7 @@ export function RouteErrorBoundary({
   useEffect(() => {
     if (typeof window !== "undefined") {
       // @ts-expect-error — intentional seam for future error-reporting hook (Issue 9)
-      window.__lumenpulse_reportError?.({
+      window.__vanguard_reportError?.({
         message: error.message,
         digest: error.digest,
         segment,

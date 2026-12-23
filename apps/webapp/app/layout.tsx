@@ -50,12 +50,12 @@ const poppins = Poppins({
 
 // Enhanced PWA Metadata
 export const metadata: Metadata = {
-  title: "LumenPulse - Decentralized Crypto News Platform",
+  title: "VanGuard - Decentralized Crypto News Platform",
   description: "Your trusted source for crypto news, trends, and insights powered by Stellar.",
   keywords: ["crypto", "blockchain", "Stellar", "DeFi", "news", "cryptocurrency", "Web3"],
-  authors: [{ name: "LumenPulse Team" }],
-  creator: "LumenPulse",
-  publisher: "LumenPulse",
+  authors: [{ name: "VanGuard Team" }],
+  creator: "VanGuard",
+  publisher: "VanGuard",
   formatDetection: {
     email: false,
     address: false,
@@ -66,31 +66,31 @@ export const metadata: Metadata = {
   // Favicon and Icons
   icons: {
     icon: [
-      { url: "/assets/lumenpulse-03.png", sizes: "71x71", type: "image/png" },
+      { url: "/assets/vanguard-03.png", sizes: "71x71", type: "image/png" },
       { url: "/assets/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
       { url: "/assets/icons/icon-512x512.png", sizes: "512x512", type: "image/png" },
     ],
     shortcut: [
-      { url: "/assets/lumenpulse-03.png", sizes: "71x71", type: "image/png" }
+      { url: "/assets/vanguard-03.png", sizes: "71x71", type: "image/png" }
     ],
     apple: [
-      { url: "/assets/lumenpulse-03.png", sizes: "71x71", type: "image/png" },
+      { url: "/assets/vanguard-03.png", sizes: "71x71", type: "image/png" },
       { url: "/assets/icons/icon-152x152.png", sizes: "152x152", type: "image/png" },
       { url: "/assets/icons/icon-180x180.png", sizes: "180x180", type: "image/png" },
     ],
   },
   // Open Graph
   openGraph: {
-    title: "LumenPulse - Decentralized Crypto News Platform",
+    title: "VanGuard - Decentralized Crypto News Platform",
     description: "Your trusted source for crypto news, trends, and insights powered by Stellar.",
-    url: "https://lumenpulse.app",
-    siteName: "LumenPulse",
+    url: "https://vanguard.app",
+    siteName: "VanGuard",
     images: [
       {
-        url: "/assets/lumenpulse-03.png",
+        url: "/assets/vanguard-03.png",
         width: 71,
         height: 71,
-        alt: "LumenPulse Logo",
+        alt: "VanGuard Logo",
       },
     ],
     locale: "en_US",
@@ -99,19 +99,19 @@ export const metadata: Metadata = {
   // Twitter
   twitter: {
     card: "summary_large_image",
-    title: "LumenPulse - Decentralized Crypto News Platform",
+    title: "VanGuard - Decentralized Crypto News Platform",
     description: "Your trusted source for crypto news, trends, and insights powered by Stellar.",
-    images: ["/assets/lumenpulse-03.png"],
-    creator: "@lumenpulse",
+    images: ["/assets/vanguard-03.png"],
+    creator: "@vanguard",
   },
   // PWA specific
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "LumenPulse",
+    title: "VanGuard",
     startupImage: [
       {
-        url: "/assets/lumenpulse-03.png",
+        url: "/assets/vanguard-03.png",
         media: "(device-width: 768px) and (device-height: 1024px)",
       },
     ],
@@ -131,10 +131,10 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={getThemeInitScriptHTML()} />
         
         {/* PWA Meta Tags */}
-        <meta name="application-name" content="LumenPulse" />
+        <meta name="application-name" content="VanGuard" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="LumenPulse" />
+        <meta name="apple-mobile-web-app-title" content="VanGuard" />
         <meta name="description" content="Your trusted source for crypto news, trends, and insights powered by Stellar." />
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
@@ -144,11 +144,11 @@ export default function RootLayout({
         <meta name="theme-color" content="#db74cf" />
         
         {/* Favicon */}
-        <link rel="icon" type="image/png" sizes="71x71" href="/assets/lumenpulse-03.png" />
-        <link rel="shortcut icon" href="/assets/lumenpulse-03.png" />
+        <link rel="icon" type="image/png" sizes="71x71" href="/assets/vanguard-03.png" />
+        <link rel="shortcut icon" href="/assets/vanguard-03.png" />
         
         {/* Apple Touch Icons */}
-        <link rel="apple-touch-icon" href="/assets/lumenpulse-03.png" />
+        <link rel="apple-touch-icon" href="/assets/vanguard-03.png" />
         <link rel="apple-touch-icon" sizes="152x152" href="/assets/icons/icon-152x152.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/icon-180x180.png" />
         
@@ -156,10 +156,10 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         
         {/* Splash Screens */}
-        <link rel="apple-touch-startup-image" href="/assets/lumenpulse-03.png" />
+        <link rel="apple-touch-startup-image" href="/assets/vanguard-03.png" />
         
         {/* Microsoft */}
-        <meta name="msapplication-TileImage" content="/assets/lumenpulse-03.png" />
+        <meta name="msapplication-TileImage" content="/assets/vanguard-03.png" />
       </head>
       <body
         className={`${inter.variable} ${orbitron.variable} ${spaceMono.variable} ${chakraPetch.variable} ${poppins.variable} font-inter bg-background text-foreground`}
