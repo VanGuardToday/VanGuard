@@ -24,15 +24,16 @@ const RegisterScreen = () => {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const { register } = useAuth();
+  const normalizedEmail = email.trim();
 
   const validateInputs = () => {
-    if (!email.trim()) {
+    if (!normalizedEmail) {
       Alert.alert(t('errors.error'), t('auth.register.errors.email_required'));
       return false;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (!emailRegex.test(normalizedEmail)) {
       Alert.alert(t('errors.error'), t('auth.register.errors.email_invalid'));
       return false;
     }
@@ -62,7 +63,7 @@ const RegisterScreen = () => {
 
     setLoading(true);
     try {
-      await register(email, password);
+      await register(normalizedEmail, password);
       router.replace('/');
     } catch (error: any) {
       console.error('Registration error:', error);
