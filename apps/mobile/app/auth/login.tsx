@@ -30,15 +30,16 @@ const LoginScreen = () => {
   // destination; we continue to it after a successful login.
   const { redirect } = useLocalSearchParams<{ redirect?: string }>();
   const continueTo = sanitizeRedirectPath(redirect) ?? '/';
+  const normalizedEmail = email.trim();
 
   const validateInputs = () => {
-    if (!email.trim()) {
+    if (!normalizedEmail) {
       Alert.alert(t('errors.error'), t('auth.login.errors.email_required'));
       return false;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (!emailRegex.test(normalizedEmail)) {
       Alert.alert(t('errors.error'), t('auth.login.errors.email_invalid'));
       return false;
     }
@@ -63,7 +64,7 @@ const LoginScreen = () => {
 
     setLoading(true);
     try {
-      await login(email, password);
+      await login(normalizedEmail, password);
       router.replace(continueTo as any);
     } catch (error: any) {
       console.error('Login error:', error);
